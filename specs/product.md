@@ -1,0 +1,99 @@
+# Producto
+
+> **Provisional** (2026-12-18). La parte de cobro espera respuestas de All Fresco. Investigación en [research.md](research.md).
+> **A** = acordado con Andrés · **P** = propuesta sin confirmar · **H** = hipótesis por validar con un cliente real.
+
+## TL;DR
+Bloque es un sistema administrativo para negocios. Empieza por las distribuidoras de Venezuela y después seguirá con Latinoamérica. El caso base es All Fresco, una marca de ajo que vende a supermercados y empieza con restaurantes. El dolor más probable es no saber quién debe, cuánto y por qué un pago no cuadra (**H**). Construimos primero la base: negocio, equipo, productos, clientes y pedidos.
+
+## Problema
+Todo es **H** hasta hablar con All Fresco:
+- Lo que deben los clientes está repartido entre Excel, WhatsApp y papeles.
+- Los pagos llegan tarde y sin decir qué facturas cubren.
+- Las devoluciones se descubren al cobrar, y no hay prueba de lo que se entregó.
+
+## Cliente
+- **Quién paga:** el dueño de una distribuidora pequeña en Venezuela (**H** el tamaño).
+- **Quién lo usa:** el dueño y sus vendedores. Falta saber si All Fresco tiene vendedores y si chofer y administración necesitan entrar.
+
+## Solución (primera versión)
+Se construye por módulos, en este orden. Ahora se hacen del 1 al 3. Del 4 al 6 esperan las respuestas de All Fresco. (**A**)
+
+| # | Módulo | Qué resuelve | Estado |
+|---|---|---|---|
+| 1 | Negocio y equipo | El dueño registra su negocio e invita a sus vendedores | Modelo acordado |
+| 2 | Productos | Nombre, presentación y precio. Crear productos aguanta cortes de luz y de internet | Por definir |
+| 3 | Clientes | Supermercados y restaurantes, con sus sucursales | Por definir |
+| 4 | Inventario básico | Cuánto hay disponible de cada producto. Después, lotes y merma | Espera a All Fresco |
+| 5 | Pedidos | Qué vendedor vendió qué y a quién. Se confirma solo si hay inventario, y aguanta cortes de internet | Espera a All Fresco |
+| 6 | Entregas, devoluciones y cobros | Qué se recibió, qué se debe y qué no cuadra | Espera a All Fresco |
+
+### Módulo 1: negocio y equipo
+**Modelo (A)**
+- **Usuario:** la persona que inicia sesión. Nombre, apellido y correo.
+- **Negocio:** nombre y tipo. Los datos fiscales (razón social, RIF, domicilio fiscal) se piden al activar la facturación (**P**).
+- **Miembro:** une a un usuario con un negocio y guarda su rol y su estado. Un usuario puede ser miembro de varios negocios con roles distintos.
+- **Invitación:** nombre, correo, rol, estado, caducidad y quién la envió. Existe antes que la cuenta del invitado.
+
+**Reglas**
+- El rol vive en Miembro, nunca en Usuario. (**A**)
+- El dueño también puede vender, sin un segundo perfil. (**A**)
+- Se entra con correo y un código OTP, sin contraseña. (**P**)
+- Al aceptar la invitación se crea el Miembro activo. Si la persona no tenía cuenta, también se crea su Usuario. (**A**)
+- La invitación solo la acepta el correo invitado. (**A**)
+- Caduca a los 7 días. Mientras esté pendiente y vigente, volver a invitar al mismo correo reenvía la misma, sin crear otra. (**A**)
+- Si caducó o se canceló, se crea una nueva. (**P**)
+- Un miembro que se va queda inactivo: no entra, y sus ventas siguen a su nombre. (**P**)
+- Un negocio siempre tiene al menos un dueño activo. (**P**)
+- Hay dos roles fijos, dueño y vendedor. El dueño accede a todo. Lo que puede hacer el vendedor se concreta en cada módulo. (**P**)
+
+## Operación de ejemplo
+María registra "Distribuidora Caracas" e invita a Luis, con su correo, como vendedor. Luis recibe "Distribuidora Caracas te invita como vendedor", entra con un código OTP y completa su nombre. Queda como vendedor activo.
+
+**Cuando sale mal:** Luis entra con otro correo. No puede aceptar, y ve que la invitación es para el correo al que se envió.
+
+## Diferencia
+**H:** pensado para quien vende fresco a cadenas, con cobro lento, devoluciones y merma. Los competidores que leímos se centran en bebidas y camiones. El módulo 1 no diferencia el producto: lo tiene cualquier sistema.
+
+## Reglas del país
+La primera versión **no emite facturas (P)**. Emitirlas exigirá un medio autorizado por el SENIAT cuando rija la nueva norma, hacia el 19-04-2027. Detalle en [research.md](research.md).
+
+## Común y propio de esta vertical
+| Parece común a cualquier negocio | Propio de las distribuidoras |
+|---|---|
+| Usuario, Negocio, Miembro, Invitación, Producto | Cliente que es otra empresa, con sucursales, crédito y entregas |
+
+## Fuera de alcance
+Todo es **P**:
+- Emitir facturas: depende de un proveedor autorizado.
+- Permisos editables por vendedor: bastan dos roles hasta que alguien lo pida.
+- Pantalla para cambiar de negocio: el modelo lo permite, la interfaz puede esperar.
+- Otros tipos de negocio: primero, distribución.
+
+## Negocio
+- **Precio:** sin definir. Referencia: Movilprofit publica 30 y 50 €/mes.
+- **Primer cliente:** All Fresco (**P**).
+- **Métrica de éxito:** sin definir.
+
+## Riesgos e hipótesis
+| Hipótesis | Si es falsa | Qué veríamos en el MVP |
+|---|---|---|
+| Cobrar y cuadrar pagos es el dolor principal | Hay que buscar otro dolor antes del módulo 6 | El dueño no mira quién le debe |
+| Pagarían por saber quién debe y cuánto | No hay producto que vender | Lo usan gratis, pero no pagan |
+| Las distribuidoras pequeñas tienen vendedores que usarían la app | El módulo 1 se queda solo con el dueño | Nadie envía invitaciones |
+
+## Preguntas abiertas
+- ¿All Fresco tiene vendedores, o vende solo el dueño?
+- ¿El chofer y administración necesitan su propio rol?
+- Las demás preguntas para All Fresco están en [research.md](research.md).
+
+## Mapa de specs
+Provisional hasta elegir stack y arquitectura.
+
+| Spec | Prefijo | Depende de |
+|---|---|---|
+| `01-business-and-team.md` | TEAM | |
+| `02-products.md` | PROD | 01 |
+| `03-clients.md` | CLI | 01 |
+| `04-inventory.md` | INV | 02 |
+| `05-orders.md` | ORD | 02, 03, 04 |

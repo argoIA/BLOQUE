@@ -1,0 +1,79 @@
+# Arquitectura
+
+> Decisiones que cuesta cambiar después. Las tecnologías están en [stack.md](stack.md).
+> **A** = acordado con Andrés · **P** = propuesta pendiente de su OK.
+
+## Decisiones
+
+### 1. Separar los datos de cada negocio
+| Decisión | Por qué | |
+|---|---|---|
+| Una sola base de datos. Todo cliente, producto y pedido pertenece a un negocio | Simple de mantener, y cada dato tiene dueño | A |
+| El servidor sabe quién eres por la sesión, nunca por un dato que envíe el navegador | Si no, cualquiera podría hacerse pasar por otro | P |
+| Cada petición dice en qué negocio estás, y el servidor comprueba que seas miembro activo | Evita mezclar negocios | A |
+| El negocio va en la URL | Permite tener dos negocios en dos pestañas | P |
+| Lo que no es de tu negocio responde "no encontrado" | No confirma que exista | A |
+| Todo lo que lleva un pedido es del mismo negocio que el pedido | María está en dos negocios y podría cruzarlos | P |
+| La base de datos repite el control (RLS) | Protege si el código se equivoca | P |
+
+### 2. Qué ve y hace cada rol
+| Decisión | Por qué | |
+|---|---|---|
+| El dueño ve y hace todo | Es su negocio | A |
+| El vendedor ve solo sus clientes y los pedidos de esos clientes | Cada uno lleva su cartera | A |
+| Cada cliente tiene un vendedor asignado. La lista del vendedor se calcula | Un solo sitio que actualizar | P |
+| Si un vendedor se va, sus clientes pasan a otro. Si el dueño no elige, pasan a él | Ningún cliente queda sin atender | A, y P el reparto por defecto |
+| Quien recibe un cliente ve sus pedidos anteriores. El autor de cada pedido no cambia | Necesita el historial, y lo vendido es historia | P |
+| El vendedor no cambia precios ni hace descuentos | Descuentos fuera del MVP | P los precios, A los descuentos |
+
+### 3. Dinero
+| Decisión | Por qué | |
+|---|---|---|
+| El pedido copia el precio al crearse. Un cambio posterior no lo toca | Se vendió a ese precio | A |
+| Precios y deudas en dólares. Los bolívares se calculan con la tasa del día | Fijarlos en bolívares obligaría a cambiarlos a diario | A |
+| Un pago guarda monto y moneda recibidos, fecha, tasa, fecha y fuente de la tasa, y equivalente en dólares | Se puede explicar un año después | A la tasa, P el resto |
+| Los importes nunca se guardan en coma flotante | Se pierden céntimos | P |
+
+### 4. Historial: qué no se borra
+| Decisión | Por qué | |
+|---|---|---|
+| Un pedido nunca se borra: se cancela con un motivo | Queda registro | A |
+| Un pedido entregado no se edita. Se corrige con una operación aparte | Lo entregado ya ocurrió | A |
+| Esa operación es un **ajuste** con tipo: `return` (volvió mercancía) o `correction` (se anotó mal) | Llamar devolución a un error falsearía las devoluciones del cliente | P |
+| Cada cambio de un pedido guarda quién, cuándo, qué cambió y la nota | Responde a "¿quién tocó esto?" | A |
+| La nota es obligatoria al cancelar, ajustar o archivar. Al editar un pedido pendiente es opcional | Pedirla siempre acaba en notas vacías | P |
+| Productos y clientes se archivan, no se borran: no salen en pedidos nuevos, pero siguen en los antiguos | Los pedidos viejos siguen completos | A los clientes, P los productos |
+| Archivar un producto no cancela sus pedidos pendientes. Se avisa al dueño y él decide | Puede quedar mercancía para cumplirlos | P |
+
+### 5. Cortes de luz y de internet
+| Decisión | Por qué | |
+|---|---|---|
+| Bloque necesita conexión. No es offline-first | Varios vendedores venden del mismo inventario a la vez | A |
+| Crear productos, clientes y pedidos aguanta cortes: lo creado se guarda en el dispositivo como "por enviar" y se sincroniza al volver la conexión | En Venezuela la luz y la señal fallan a menudo | A los productos y pedidos, P los clientes |
+| Lo "por enviar" se guarda en disco, no en memoria. Si se apaga el equipo, sigue ahí al volver a abrir la app | Un corte de luz apaga el ordenador | P |
+| La sincronización ocurre con la app abierta | Es lo que funciona en todos los dispositivos sin una app nativa (por comprobar) | P |
+| Entrar, registrarse e invitar sí necesitan conexión | Dependen de un correo | P |
+| Un pedido "por enviar" no está confirmado, y la pantalla lo dice claro | El teléfono no sabe qué queda en el almacén | A |
+| El servidor confirma los pedidos por orden de llegada, y solo si hay suficiente | Es el único que ve todo el inventario | A |
+| Si no alcanza, el pedido no se crea. El vendedor cambia las cantidades o lo descarta | Primero tiene que hablar con su cliente | A |
+| Confirmar un pedido y apartar su mercancía es una sola operación: ocurren las dos o ninguna | Dos pedidos no pueden llevarse las mismas cajas | P |
+| El identificador de lo creado se genera en el dispositivo | Si se envía dos veces, se guarda uno solo | P |
+
+### 6. Lo demás
+Todo es **P**:
+
+| Pregunta | Decisión | Qué nos haría cambiarla |
+|---|---|---|
+| ¿Dos personas cambian lo mismo? | Se rechaza el segundo cambio y se pide recargar | Que pase a menudo |
+| ¿Conexiones externas? | Solo el correo de invitación y el código de acceso | Facturación digital |
+| ¿Tamaño del primer año? | Hasta 20 negocios y 200 usuarios | Superarlo |
+| ¿Entornos? | `staging` y producción separados antes del primer usuario real | |
+
+## Módulos
+| Módulo | De qué se encarga | Usa a |
+|---|---|---|
+| `businesses` | Negocio, miembros e invitaciones | |
+| `products` | Productos y precio actual | `businesses` |
+| `clients` | Clientes y su vendedor asignado | `businesses` |
+| `inventory` | Cuánto hay disponible de cada producto | `products` |
+| `orders` | Pedidos, ajustes e historial | `clients`, `products`, `inventory` |

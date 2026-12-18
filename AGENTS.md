@@ -1,0 +1,34 @@
+# Bloque
+
+Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuela.
+
+## Dónde está cada cosa
+| Busco | Voy a |
+|---|---|
+| Qué construimos y qué no | `specs/product.md` |
+| Cómo se llama algo en código | `specs/glossary.md` |
+| Con qué está hecho y qué librerías usamos | `specs/stack.md` |
+| Decisiones de arquitectura | `specs/architecture.md` |
+| Cómo funciona el sector | `specs/research.md` |
+| En qué archivos vive una regla | Sección `## Code` de su spec |
+| Todo lo de un tema (reglas, endpoints, datos) | `apps/api/src/modules/{tema}/` |
+| Esquema de la base de datos | `supabase/migrations/` |
+| Pantallas | `apps/web/src/app/` |
+| Componentes | `apps/web/src/components/` |
+
+## Reglas
+- Método: skill `spec-first`. Spec → plan → OK → código.
+- Las specs mandan. Si cambia un comportamiento, cambia su spec en el mismo commit.
+- Una spec por sesión. Un componente o página a la vez.
+- Módulos 1 a 3 ahora. Del 4 al 6 esperan las respuestas de All Fresco.
+- Crear datos aguanta cortes de luz y de internet (`specs/architecture.md`).
+- Las pantallas se prototipan en Claude. A Paper solo pasa el resultado aprobado.
+- Nombres del glosario. Archivos, código y URLs en inglés; specs en español.
+- Máximo 200 líneas por archivo. Sin comentarios. Componentes agnósticos en `components/`.
+- Siempre `pnpm`, nunca `npm`.
+- Nada de "Fuera de alcance", dependencias nuevas ni cambios en remoto sin preguntar.
+- Respuestas en TL;DR.
+
+## Comandos
+- `pnpm dev` · `pnpm test` · `pnpm build`
+- `pnpm check`: lint, tipos y tests. Pasa antes de cada commit.
