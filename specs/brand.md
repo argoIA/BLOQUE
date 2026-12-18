@@ -1,0 +1,74 @@
+# Marca
+
+> Aprobada por Andrés el 2026-12-18. Contrastes medidos con la fórmula de WCAG 2, redondeados hacia abajo. AA pide 4,5 en texto.
+
+## TL;DR
+Grafito, blanco y un solo color propio: el verde tornasol del bloque. Archivo para el logo y los títulos, IBM Plex Sans para textos y cifras.
+
+## Idea
+- **Qué cuenta:** el primer bloque de un negocio exitoso son unas finanzas claras.
+- **Carácter:** experto moderno. Da confianza con el dinero, pero es joven y nada aburrido.
+- **Independiente** de Punteko, y sin atarse a la distribución ni al ajo.
+
+## Tipografía
+| Letra | Dónde | Valores | Por qué |
+|---|---|---|---|
+| Archivo | Logo | Peso 640, ancho 114 %, separación −0,012 em | Firme y ancha, sin verse gorda ni infantil |
+| Archivo | Títulos | Peso 600, ancho 106 %, separación −0,012 em | Une la app con el logo |
+| IBM Plex Sans | Textos, botones y cifras | Pesos 400, 500 y 600 | Distingue I, l y 1, y sus cifras miden lo mismo |
+
+- Los montos van siempre con `font-variant-numeric: tabular-nums` y alineados a la derecha.
+- Las dos tienen acentos y ñ, y licencia SIL OFL 1.1, que permite uso comercial en web: [Archivo](https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt) · [IBM Plex Sans](https://github.com/google/fonts/blob/main/ofl/ibmplexsans/OFL.txt).
+- Peso de descarga (caracteres latinos): unos 90 KB y 40 KB.
+
+## Colores
+### Neutros
+| Nombre | Valor | Uso | Contraste |
+|---|---|---|---|
+| Grafito | `#2b2f33` | Botón principal con letras blancas, sección actual, logo | 13,4 con blanco |
+| Grafito claro | `#4b5157` | Botón al pasar el cursor, inicio del degradado oscuro | 8,0 con blanco |
+| Tinta | `#1d2023` | Texto | 16,3 sobre blanco · 14,0 sobre fondo suave |
+| Texto secundario | `#5b6167` | Etiquetas, montos en bolívares | 6,2 sobre blanco · 5,3 sobre fondo suave |
+| Borde de control | `#858c93` | Borde de campos | 3,4 sobre blanco (pide 3) |
+| Línea | `#dfe2e5` | Separadores, solo decorativa | |
+| Fondo suave | `#eceef0` | Zonas de apoyo | |
+| Blanco | `#ffffff` | Fondo de la app | |
+
+### Verde tornasol
+`linear-gradient(135deg, #d6ff4f, #2fec7f 55%, #14cfa6)`. Si hace falta un verde plano: `#2fec7f`.
+
+- **Solo en:** el bloque del logo, la cabecera del teléfono y el dato de hoy en los gráficos.
+- **Encima va grafito.** Contraste: 11,7 en la lima, 8,6 en el verde y 6,7 en el turquesa.
+- **Nunca** como texto sobre blanco (1,5), en letras de botones ni como estado.
+
+### Estados
+Icono y texto, sin etiquetas de color. Solo tiene color lo que pide atención.
+
+| Estado | Color | Icono | Sobre blanco |
+|---|---|---|---|
+| Por enviar | `#0a598f` | Flecha arriba en círculo discontinuo | 7,3 |
+| Error, "No cuadra" | `#b3261e` | Exclamación en círculo | 6,5 |
+| Aviso | `#774800` | Triángulo | 7,7 |
+| Éxito, "Entregado" | `#1d2023` | Visto en círculo | 16,3 |
+| Pendiente | `#5b6167` | Reloj | 6,2 |
+
+- El éxito no es verde, para no confundirse con la marca.
+- "Por enviar" se repite arriba en un aviso con borde discontinuo. No es lo mismo que "Pendiente" (`glossary.md`).
+
+## Logo
+BLOQUE en mayúsculas, con un bloque en lugar de la O. El bloque solo es el icono. Sus tres caras van separadas y por el hueco se ve el fondo.
+
+| Archivo en `apps/web/public/brand/` | Cuándo |
+|---|---|
+| `logo.svg` | El logo, sobre fondo claro |
+| `icon.svg` | El bloque solo: pestaña del navegador y tamaños pequeños |
+
+- Solo existen estos dos. Otra versión (fondo oscuro, un solo color, icono en PNG) se crea cuando una pantalla la necesite.
+- Las letras son trazados: no hace falta tener la fuente.
+- Espacio libre alrededor: al menos medio bloque.
+- No cambiar los colores, no juntar las caras, no inclinar y no añadir sombras.
+
+## Pendiente
+- **Marca registrada:** nadie la ha buscado. Un cubo es una forma común en tecnología, así que hay que consultar el nombre y el símbolo antes de usarlos en público.
+- **A pleno sol:** falta probar letras y colores en un teléfono modesto en la calle.
+- **Tokens de Tailwind:** sin configurar. Se hará con el OK de Andrés.

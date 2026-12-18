@@ -9,6 +9,7 @@ Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuel
 | Cómo se llama algo en código | `specs/glossary.md` |
 | Con qué está hecho y qué librerías usamos | `specs/stack.md` |
 | Decisiones de arquitectura | `specs/architecture.md` |
+| Tipografía, colores y logo | `specs/brand.md` |
 | Cómo funciona el sector | `specs/research.md` |
 | En qué archivos vive una regla | Sección `## Code` de su spec |
 | Todo lo de un tema (reglas, endpoints, datos) | `apps/api/src/modules/{tema}/` |

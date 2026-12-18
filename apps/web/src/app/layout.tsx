@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bloque",
+  title: "BLOQUE",
   description: "Sistema administrativo para tu negocio",
+  icons: { icon: "/brand/icon.svg" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
