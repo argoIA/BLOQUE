@@ -20,6 +20,7 @@
 | Librería | Para qué | Por qué no hacerlo a mano | Alternativa descartada |
 |---|---|---|---|
 | `zod` 4 | Validar lo que entra en la API | Valida y genera los tipos a la vez | Validación propia |
+| `@hono/node-server` 2 | Arrancar la API en local con Node | Pieza oficial de Hono | Adaptador propio sobre `node:http` |
 | `@hono/zod-validator` | Unir Zod con Hono | Los tipos llegan hasta la web | |
 | `@supabase/supabase-js`, `@supabase/ssr` | Datos y sesión | Cliente oficial; las cookies de sesión son delicadas | |
 | `vitest` 5 | Tests de las reglas de negocio | | |

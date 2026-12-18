@@ -27,9 +27,10 @@ Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuel
 - Nombres del glosario. Archivos, código y URLs en inglés; specs en español.
 - Máximo 200 líneas por archivo. Sin comentarios. Componentes agnósticos en `components/`.
 - Siempre `pnpm`, nunca `npm`.
+- Antes de escribir código de Next.js, lee su guía en `apps/web/node_modules/next/dist/docs/`.
 - Nada de "Fuera de alcance", dependencias nuevas ni cambios en remoto sin preguntar.
 - Respuestas en TL;DR.
 
 ## Comandos
-- `pnpm dev` · `pnpm test` · `pnpm build`
+- `pnpm dev`: web en el puerto 4000 y API en el 4001 · `pnpm test` · `pnpm build`
 - `pnpm check`: lint, tipos y tests. Pasa antes de cada commit.
