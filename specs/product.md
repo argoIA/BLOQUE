@@ -21,7 +21,7 @@ Se construye por módulos, en este orden. Ahora se hacen del 1 al 3. Del 4 al 6 
 
 | # | Módulo | Qué resuelve | Estado |
 |---|---|---|---|
-| 1 | Negocio y equipo | El dueño registra su negocio e invita a sus vendedores | Modelo acordado |
+| 1 | Negocio y equipo | El dueño registra su negocio e invita a sus vendedores | Spec aprobada |
 | 2 | Productos | Nombre, presentación y precio. Crear productos aguanta cortes de luz y de internet | Por definir |
 | 3 | Clientes | Supermercados y restaurantes, con sus sucursales | Por definir |
 | 4 | Inventario básico | Cuánto hay disponible de cada producto. Después, lotes y merma | Espera a All Fresco |
@@ -31,21 +31,23 @@ Se construye por módulos, en este orden. Ahora se hacen del 1 al 3. Del 4 al 6 
 ### Módulo 1: negocio y equipo
 **Modelo (A)**
 - **Usuario:** la persona que inicia sesión. Nombre, apellido y correo.
-- **Negocio:** nombre y tipo. Los datos fiscales (razón social, RIF, domicilio fiscal) se piden al activar la facturación (**P**).
+- **Negocio:** nombre, tipo y datos fiscales opcionales (razón social, RIF y domicilio fiscal). Son opcionales porque muchos negocios empiezan sin registro fiscal. (**A**)
 - **Miembro:** une a un usuario con un negocio y guarda su rol y su estado. Un usuario puede ser miembro de varios negocios con roles distintos.
 - **Invitación:** nombre, correo, rol, estado, caducidad y quién la envió. Existe antes que la cuenta del invitado.
 
-**Reglas**
+**Reglas** (detalle en [01-business-and-team.md](01-business-and-team.md))
 - El rol vive en Miembro, nunca en Usuario. (**A**)
 - El dueño también puede vender, sin un segundo perfil. (**A**)
-- Se entra con correo y un código OTP, sin contraseña. (**P**)
+- Se entra con correo y un código OTP, sin contraseña. (**A**)
 - Al aceptar la invitación se crea el Miembro activo. Si la persona no tenía cuenta, también se crea su Usuario. (**A**)
 - La invitación solo la acepta el correo invitado. (**A**)
 - Caduca a los 7 días. Mientras esté pendiente y vigente, volver a invitar al mismo correo reenvía la misma, sin crear otra. (**A**)
-- Si caducó o se canceló, se crea una nueva. (**P**)
-- Un miembro que se va queda inactivo: no entra, y sus ventas siguen a su nombre. (**P**)
-- Un negocio siempre tiene al menos un dueño activo. (**P**)
-- Hay dos roles fijos, dueño y vendedor. El dueño accede a todo. Lo que puede hacer el vendedor se concreta en cada módulo. (**P**)
+- Si caducó o se canceló, se crea una nueva. (**A**)
+- Un miembro que se va queda inactivo: no entra, y sus ventas siguen a su nombre. (**A**)
+- Un negocio siempre tiene al menos un dueño activo. (**A**)
+- Hay dos roles fijos, dueño y vendedor. Los socios son dueños. El dueño accede a todo. Lo que puede hacer el vendedor se concreta en cada módulo. (**A**)
+- Un dueño puede hacer dueño a un vendedor desde la aplicación, sin otra invitación. (**A**)
+- Ningún dueño le quita el rol ni el acceso a otro: cada dueño renuncia desde su propia sesión. (**A**)
 
 ## Operación de ejemplo
 María registra "Distribuidora Caracas" e invita a Luis, con su correo, como vendedor. Luis recibe "Distribuidora Caracas te invita como vendedor", entra con un código OTP y completa su nombre. Queda como vendedor activo.
@@ -56,7 +58,7 @@ María registra "Distribuidora Caracas" e invita a Luis, con su correo, como ven
 **H:** pensado para quien vende fresco a cadenas, con cobro lento, devoluciones y merma. Los competidores que leímos se centran en bebidas y camiones. El módulo 1 no diferencia el producto: lo tiene cualquier sistema.
 
 ## Reglas del país
-La primera versión **no emite facturas (P)**. Emitirlas exigirá un medio autorizado por el SENIAT cuando rija la nueva norma, hacia el 19-04-2027. Detalle en [research.md](research.md).
+La primera versión **no emite facturas (A)**. Emitirlas exigirá un medio autorizado por el SENIAT cuando rija la nueva norma, hacia el 19-04-2027. Detalle en [research.md](research.md).
 
 ## Común y propio de esta vertical
 | Parece común a cualquier negocio | Propio de las distribuidoras |
@@ -65,8 +67,8 @@ La primera versión **no emite facturas (P)**. Emitirlas exigirá un medio autor
 
 ## Fuera de alcance
 Todo es **P**:
-- Emitir facturas: depende de un proveedor autorizado.
-- Permisos editables por vendedor: bastan dos roles hasta que alguien lo pida.
+- Emitir facturas: depende de un proveedor autorizado. La facturación electrónica va después del MVP (**A**).
+- Permisos editables por vendedor: bastan dos roles hasta que alguien lo pida. Después del MVP, probablemente habrá un rol de contable, con acceso a las finanzas y no a los usuarios (**H**).
 - Pantalla para cambiar de negocio: el modelo lo permite, la interfaz puede esperar.
 - Otros tipos de negocio: primero, distribución.
 
@@ -92,7 +94,7 @@ Provisional hasta elegir stack y arquitectura.
 
 | Spec | Prefijo | Depende de |
 |---|---|---|
-| `01-business-and-team.md` | TEAM | |
+| [`01-business-and-team.md`](01-business-and-team.md) | TEAM | |
 | `02-products.md` | PROD | 01 |
 | `03-clients.md` | CLI | 01 |
 | `04-inventory.md` | INV | 02 |

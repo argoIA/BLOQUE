@@ -5,9 +5,12 @@
 | El usuario dice | Código | Tabla | Qué es | No confundir con |
 |---|---|---|---|---|
 | Negocio | `Business` | `businesses` | La distribuidora que usa Bloque. Es quien nos paga | `Client`: a quien le vende el negocio, aunque también sea una empresa |
+| Razón social | `legalName` | | Nombre legal del negocio | Nombre comercial (`name`): el que ven el equipo y los invitados |
+| RIF | `taxId` | | Identificador fiscal del negocio en Venezuela. Opcional. Una letra y 9 números | |
+| Domicilio fiscal | `fiscalAddress` | | Dirección del negocio ante el SENIAT | |
 | Usuario | `User` | `users` | La persona que inicia sesión | `Member`: esa persona dentro de un negocio concreto |
 | Miembro, equipo | `Member` | `members` | Une a un usuario con un negocio. Guarda rol y estado | `User` |
-| Dueño | rol `owner` | | Miembro con acceso a todo. También puede vender | Un tipo de usuario: el rol depende del negocio |
+| Dueño, socio | rol `owner` | | Miembro con acceso a todo. También puede vender | Un tipo de usuario: el rol depende del negocio |
 | Vendedor | rol `seller` | | Miembro que vende para el negocio | `Client` |
 | Invitación | `Invitation` | `invitations` | Propuesta a un correo para unirse a un negocio con un rol. Guarda quién la envió | `Member`: solo existe cuando se acepta |
 | Cliente | `Client` | `clients` | La empresa que compra al negocio: un supermercado o un restaurante | `Business`: nuestro cliente |

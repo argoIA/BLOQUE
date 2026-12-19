@@ -1,0 +1,150 @@
+# 01 · Negocio y equipo
+
+> Un dueño registra su negocio e invita a su equipo. Parte de [product.md](product.md).
+> Aprobada por Andrés el 2026-12-19.
+
+## Objetivo
+María registra Distribuidora Caracas e invita a Luis. Luis entra con su correo, acepta y queda como vendedor activo.
+
+## Reglas: entrar
+
+### TEAM-01 · Se entra con el correo y un código, sin contraseña
+Se envía un código de 6 dígitos al correo. Con el código correcto, la persona entra.
+
+### TEAM-02 · El código caduca a los 10 minutos
+Un código incorrecto o caducado no deja entrar, y la pantalla ofrece pedir otro.
+
+### TEAM-03 · Se puede pedir otro código pasados 60 segundos
+Antes de ese tiempo no se envía, y la pantalla muestra cuánto falta.
+
+### TEAM-04 · La primera vez se piden nombre y apellido
+Sin ellos no se puede crear un negocio ni aceptar una invitación.
+
+## Reglas: negocio
+
+### TEAM-05 · Para registrar un negocio basta su nombre comercial
+Sin él no se crea. El tipo es siempre "distribuidora" y no se pregunta.
+
+### TEAM-06 · Si se escribe un RIF, debe tener un formato válido
+Una letra (V, E, J, P, G o C) y 9 números, como `J-00006372-9`. Se acepta con o sin guiones y en minúscula, y se guarda siempre igual. Con otro formato no se guarda.
+
+### TEAM-07 · Quien crea el negocio es su dueño
+Queda como miembro activo con rol de dueño.
+
+### TEAM-08 · Repetir el envío no crea dos negocios
+Si el registro se envía dos veces, se crea un solo negocio.
+
+### TEAM-25 · Los datos fiscales son opcionales
+Razón social, RIF y domicilio fiscal se piden al registrar el negocio, pero se pueden dejar vacíos y completar después.
+
+### TEAM-26 · Si el último número del RIF no cuadra, se avisa y se deja guardar
+Ese número se calcula a partir de los demás y sirve para detectar errores al escribir. No bloquea porque no encontramos el cálculo en una fuente oficial.
+
+## Reglas: permisos
+
+### TEAM-09 · Solo un dueño activo gestiona el negocio y el equipo
+Gestionar es editar el negocio, invitar, cancelar invitaciones, cambiar roles y dar de baja, con el límite de TEAM-28. A un vendedor, el servidor se lo rechaza aunque no use la pantalla.
+
+### TEAM-10 · Cada persona edita solo su propio nombre
+Nadie edita el nombre de otra persona, tampoco el dueño.
+
+## Reglas: invitar
+
+### TEAM-11 · Invitar exige nombre, correo y rol
+El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio invita y con qué rol. El correo se compara sin distinguir mayúsculas.
+
+### TEAM-12 · La invitación caduca a los 7 días
+
+### TEAM-13 · Volver a invitar a un correo con invitación vigente reenvía la misma
+Conserva su rol, y los 7 días vuelven a empezar. Para cambiar el rol, se cancela y se invita de nuevo.
+
+### TEAM-14 · No se invita a quien ya es miembro activo
+No se envía nada y se avisa al dueño.
+
+### TEAM-15 · Si la invitación caducó o se canceló, invitar crea una nueva
+La anterior no vuelve a ser válida.
+
+### TEAM-16 · Solo se cancela una invitación pendiente
+Una aceptada no se cancela: se da de baja al miembro.
+
+## Reglas: aceptar
+
+### TEAM-17 · Aceptar convierte al invitado en miembro activo
+Recibe el rol de la invitación.
+
+### TEAM-18 · Solo acepta el correo invitado
+Con otro correo no se acepta, y la invitación sigue vigente. Se lee: "Esta invitación es para otro correo. Entra con el correo que la recibió".
+
+### TEAM-19 · Una invitación caducada o cancelada no se acepta
+Se lee: "Esta invitación ya no es válida. Pide otra al dueño del negocio".
+
+### TEAM-20 · Aceptar dos veces no crea dos miembros
+La segunda vez, la persona entra al negocio sin ver un error.
+
+## Reglas: cambiar de rol
+
+### TEAM-27 · Un dueño puede hacer dueño a un vendedor activo desde la aplicación
+No hace falta otra invitación. El cambio vale desde la siguiente petición de esa persona, y lo que hizo antes sigue a su nombre.
+
+### TEAM-28 · Nadie le quita el rol ni el acceso a otro dueño
+Solo el propio dueño, desde su sesión, puede pasar a vendedor o darse de baja. Si otro dueño lo intenta, el servidor lo rechaza.
+
+## Reglas: irse y volver
+
+### TEAM-21 · Dar de baja deja al miembro inactivo
+Pierde el acceso desde su siguiente petición. No se borra, y sigue como autor de lo que hizo.
+
+### TEAM-22 · La baja afecta solo a ese negocio
+Si Luis está también en Distribuidora Valencia, allí sigue activo.
+
+### TEAM-23 · Quien vuelve recupera su mismo miembro
+Se le invita otra vez. Al aceptar, queda activo con su historial y con el rol de la nueva invitación.
+
+### TEAM-24 · Un negocio tiene siempre al menos un dueño activo
+El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene que hacer dueño a un vendedor o invitar a otra persona como dueña.
+
+| Situación | Resultado |
+|---|---|
+| La invitación de dueño sigue pendiente | No cuenta: no puede irse hasta que se acepte |
+| Los dos últimos dueños se van a la vez | Solo se acepta la primera baja |
+
+## Fuera de alcance
+- Emitir facturas: va después del MVP. Entonces los datos fiscales serán necesarios para facturar.
+- Comprobar el RIF con el SENIAT o impedir que dos negocios usen el mismo.
+- Reasignar los clientes de un vendedor que se va: va en `03-clients.md`.
+- Más roles, como contable. Se prevé añadirlos después del MVP.
+- Cambiar el correo de un usuario o eliminar su cuenta. Por ahora, solo se da de baja en un negocio.
+- Quitar a un dueño que perdió su correo o no quiere irse. Se resuelve a mano con soporte.
+- Pantalla para cambiar de negocio.
+
+## Code
+| Regla | Archivos |
+|---|---|
+| TEAM-01 | pendiente |
+| TEAM-02 | pendiente |
+| TEAM-03 | pendiente |
+| TEAM-04 | pendiente |
+| TEAM-05 | pendiente |
+| TEAM-06 | pendiente |
+| TEAM-07 | pendiente |
+| TEAM-08 | pendiente |
+| TEAM-09 | pendiente |
+| TEAM-10 | pendiente |
+| TEAM-11 | pendiente |
+| TEAM-12 | pendiente |
+| TEAM-13 | pendiente |
+| TEAM-14 | pendiente |
+| TEAM-15 | pendiente |
+| TEAM-16 | pendiente |
+| TEAM-17 | pendiente |
+| TEAM-18 | pendiente |
+| TEAM-19 | pendiente |
+| TEAM-20 | pendiente |
+| TEAM-21 | pendiente |
+| TEAM-22 | pendiente |
+| TEAM-23 | pendiente |
+| TEAM-24 | pendiente |
+| TEAM-25 | pendiente |
+| TEAM-26 | pendiente |
+| TEAM-27 | pendiente |
+| TEAM-28 | pendiente |
