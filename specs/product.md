@@ -14,7 +14,7 @@ Todo es **H** hasta hablar con All Fresco:
 
 ## Cliente
 - **Quién paga:** el dueño de una distribuidora pequeña en Venezuela (**H** el tamaño).
-- **Quién lo usa:** el dueño y sus vendedores. Falta saber si All Fresco tiene vendedores y si chofer y administración necesitan entrar.
+- **Quién lo usa:** el dueño y sus vendedores. All Fresco tiene vendedores. Un negocio sin ellos funciona igual: vende el dueño (**A**). Falta saber si chofer y administración necesitan entrar.
 
 ## Solución (primera versión)
 Se construye por módulos, en este orden. Ahora se hacen del 1 al 3. Del 4 al 6 esperan las respuestas de All Fresco. (**A**)
@@ -85,7 +85,6 @@ Todo es **P**:
 | Las distribuidoras pequeñas tienen vendedores que usarían la app | El módulo 1 se queda solo con el dueño | Nadie envía invitaciones |
 
 ## Preguntas abiertas
-- ¿All Fresco tiene vendedores, o vende solo el dueño?
 - ¿El chofer y administración necesitan su propio rol?
 - Las demás preguntas para All Fresco están en [research.md](research.md).
 
