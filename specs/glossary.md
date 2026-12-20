@@ -27,6 +27,6 @@
 | Entidad | Estados |
 |---|---|
 | `Member` | `active`, `inactive` |
-| `Invitation` | `pending`, `accepted`, `cancelled`, `expired` |
+| `Invitation` | `pending`, `accepted`, `cancelled`. `expired` no se guarda: se calcula con `expires_at` |
 | `Order` | `pending`, `delivered`, `cancelled` |
 | `Product`, `Client` | `active`, `archived` |

@@ -33,7 +33,7 @@ Se construye por módulos, en este orden. Ahora se hacen del 1 al 3. Del 4 al 6 
 - **Usuario:** la persona que inicia sesión. Nombre, apellido y correo.
 - **Negocio:** nombre, tipo y datos fiscales opcionales (razón social, RIF y domicilio fiscal). Son opcionales porque muchos negocios empiezan sin registro fiscal. (**A**)
 - **Miembro:** une a un usuario con un negocio y guarda su rol y su estado. Un usuario puede ser miembro de varios negocios con roles distintos.
-- **Invitación:** nombre, correo, rol, estado, caducidad y quién la envió. Existe antes que la cuenta del invitado.
+- **Invitación:** correo, rol, estado, caducidad y quién la envió. Existe antes que la cuenta del invitado.
 
 **Reglas** (detalle en [01-business-and-team.md](01-business-and-team.md))
 - El rol vive en Miembro, nunca en Usuario. (**A**)

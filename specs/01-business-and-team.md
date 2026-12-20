@@ -50,7 +50,7 @@ Nadie edita el nombre de otra persona, tampoco el dueño.
 
 ## Reglas: invitar
 
-### TEAM-11 · Invitar exige nombre, correo y rol
+### TEAM-11 · Invitar exige correo y rol
 El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio invita y con qué rol. El correo se compara sin distinguir mayúsculas.
 
 ### TEAM-12 · La invitación caduca a los 7 días
@@ -124,25 +124,25 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-02 | pendiente |
 | TEAM-03 | pendiente |
 | TEAM-04 | pendiente |
-| TEAM-05 | pendiente |
-| TEAM-06 | pendiente |
+| TEAM-05 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
+| TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-07 | pendiente |
-| TEAM-08 | pendiente |
+| TEAM-08 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-09 | pendiente |
 | TEAM-10 | pendiente |
-| TEAM-11 | pendiente |
+| TEAM-11 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-12 | pendiente |
-| TEAM-13 | pendiente |
+| TEAM-13 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-14 | pendiente |
-| TEAM-15 | pendiente |
+| TEAM-15 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-16 | pendiente |
 | TEAM-17 | pendiente |
 | TEAM-18 | pendiente |
 | TEAM-19 | pendiente |
-| TEAM-20 | pendiente |
+| TEAM-20 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-21 | pendiente |
 | TEAM-22 | pendiente |
-| TEAM-23 | pendiente |
+| TEAM-23 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-24 | pendiente |
 | TEAM-25 | pendiente |
 | TEAM-26 | pendiente |
