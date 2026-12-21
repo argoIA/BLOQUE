@@ -16,6 +16,8 @@ Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuel
 | Esquema de la base de datos | `supabase/migrations/` |
 | Pantallas | `apps/web/src/app/` |
 | Componentes | `apps/web/src/components/` |
+| Reglas de accesibilidad (WCAG 2.2, nivel AA) | [WCAG Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) |
+| Cómo hacer accesible un componente (teclado, ARIA) | [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) |
 
 ## Reglas
 - Método: skill `spec-first`. Spec → plan → OK → código.
@@ -24,6 +26,7 @@ Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuel
 - Módulos 1 a 3 ahora. Del 4 al 6 esperan las respuestas de All Fresco.
 - Crear datos aguanta cortes de luz y de internet (`specs/architecture.md`).
 - Componentes y pantallas se diseñan y aprueban en Claude Design. En este proyecto no se usa Paper.
+- Accesibilidad siempre: cada componente y cada pantalla se diseñan y se programan pensando en ella (teclado, foco, lector de pantalla, contraste, zoom, alto contraste y movimiento reducido). Objetivo: WCAG 2.2 nivel AA. Antes de programar, se revisa y se corrige el diseño si hace falta.
 - Nombres del glosario. Archivos, código y URLs en inglés; specs en español.
 - Máximo 200 líneas por archivo. Sin comentarios. Componentes agnósticos en `components/`: uno por carpeta en PascalCase con su `index.tsx` (`components/Button/index.tsx`). El nombre en PascalCase lo comprueba ESLint.
 - Colores por su token semántico (`bg-action`), nunca por su valor ni por el nombre de la marca.

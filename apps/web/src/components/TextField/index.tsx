@@ -45,12 +45,14 @@ export function TextField({ label, hint, error, success, id, disabled, ...props 
           <Icon name="status-success" size={22} className="absolute top-[19px] right-4 text-success" />
         )}
       </div>
-      {message && (
-        <p id={messageId} aria-live="polite" className={`mt-2 flex gap-2 text-sm/5 ${tone}`}>
-          <Icon name={icon} size={18} className="mt-px shrink-0" />
-          <span>{message}</span>
-        </p>
-      )}
+      <p id={messageId} aria-live="polite" className={`mt-2 flex gap-2 text-sm/5 empty:hidden ${tone}`}>
+        {message && (
+          <>
+            <Icon name={icon} size={18} className="mt-px shrink-0" />
+            <span>{message}</span>
+          </>
+        )}
+      </p>
     </div>
   );
 }
