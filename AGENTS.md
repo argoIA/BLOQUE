@@ -32,5 +32,6 @@ Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuel
 - Respuestas en TL;DR.
 
 ## Comandos
-- `pnpm dev`: web en el puerto 4000 y API en el 4001 · `pnpm test` · `pnpm build`
+- `pnpm dev`: Supabase local, web en el puerto 4000 y API en el 4001. Necesita Docker abierto · `pnpm test` · `pnpm build`
+- `pnpm db:reset`: borra la base local y aplica las migraciones · `pnpm db:stop`: apaga Supabase y conserva los datos
 - `pnpm check`: lint, tipos y tests. Pasa antes de cada commit.

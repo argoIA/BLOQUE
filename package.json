@@ -7,7 +7,9 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev": "supabase start && pnpm --parallel --filter \"./apps/*\" dev",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
     "build": "pnpm --filter @bloque/web build",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "pnpm -r typecheck",
