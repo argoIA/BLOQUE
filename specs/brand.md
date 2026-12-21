@@ -10,6 +10,19 @@ Grafito, blanco y un solo color propio: el verde tornasol del bloque. Archivo pa
 - **Carácter:** experto moderno. Da confianza con el dinero, pero es joven y nada aburrido.
 - **Independiente** de Punteko, y sin atarse a la distribución ni al ajo.
 
+## Tokens
+En código los colores se usan por su papel, nunca por su nombre: `bg-action`, no `bg-graphite`. Viven en `apps/web/src/app/globals.css`.
+
+| Token | Valor |
+|---|---|
+| `surface` · `surface-muted` | Blanco · Fondo suave |
+| `content` · `content-muted` · `content-disabled` | Tinta · Texto secundario · Borde de control |
+| `line` · `line-strong` | Línea · Borde de control |
+| `action` · `action-hover` · `action-active` · `action-disabled` | Grafito · Grafito claro · Tinta · Línea |
+| `on-action` · `on-action-disabled` | Blanco · Texto secundario |
+| `focus` | Grafito |
+| `error` · `warning` · `success` · `pending` · `to-send` | Colores de estado |
+
 ## Tipografía
 | Letra | Dónde | Valores | Por qué |
 |---|---|---|---|
@@ -37,7 +50,7 @@ Grafito, blanco y un solo color propio: el verde tornasol del bloque. Archivo pa
 ### Verde tornasol
 `linear-gradient(135deg, #d6ff4f, #2fec7f 55%, #14cfa6)`. Si hace falta un verde plano: `#2fec7f`.
 
-- **Solo en:** el bloque del logo, la cabecera del teléfono y el dato de hoy en los gráficos.
+- **Solo en:** el bloque del logo, la cabecera del teléfono, la base de bloques del arte de entrada y el dato de hoy en los gráficos.
 - **Encima va grafito.** Contraste: 11,7 en la lima, 8,6 en el verde y 6,7 en el turquesa.
 - **Nunca** como texto sobre blanco (1,5), en letras de botones ni como estado.
 
@@ -46,14 +59,27 @@ Icono y texto, sin etiquetas de color. Solo tiene color lo que pide atención.
 
 | Estado | Color | Icono | Sobre blanco |
 |---|---|---|---|
-| Por enviar | `#0a598f` | Flecha arriba en círculo discontinuo | 7,3 |
-| Error, "No cuadra" | `#b3261e` | Exclamación en círculo | 6,5 |
+| Por enviar | `#0a598f` | Flecha arriba en hexágono discontinuo | 7,3 |
+| Error, "No cuadra" | `#b3261e` | Exclamación en hexágono | 6,5 |
 | Aviso | `#774800` | Triángulo | 7,7 |
-| Éxito, "Entregado" | `#1d2023` | Visto en círculo | 16,3 |
-| Pendiente | `#5b6167` | Reloj | 6,2 |
+| Éxito, "Entregado" | `#0b6e3a` | Visto en hexágono | 6,3 · 5,4 sobre fondo suave |
+| Pendiente | `#5b6167` | Reloj en hexágono | 6,2 |
 
-- El éxito no es verde, para no confundirse con la marca.
+- El éxito es verde en todas las pantallas. Es un verde oscuro propio, no el tornasol, que como texto no se lee (1,5).
 - "Por enviar" se repite arriba en un aviso con borde discontinuo. No es lo mismo que "Pendiente" (`glossary.md`).
+
+## Forma
+- Radio de 4 px en botones, campos, avisos y tarjetas. Bloque es una herramienta precisa: esquinas casi rectas.
+- Campos y botones principales miden 60 px de alto, con letra de 18 px; las cajitas del código, 68 px. Se usa con el pulgar, a veces en la calle.
+
+## Iconos
+Propios, de trazo, como un dibujo técnico.
+- Cuadrícula de 24 y trazo de 1,75. El trazo crece con el icono, así el punto sigue siendo cuadrado.
+- Puntas rectas y esquinas en ángulo: nada redondeado. Los puntos son cuadrados, del mismo ancho que el trazo, con aire entre la barra y el punto.
+- Los estados van dentro del hexágono del bloque, no en un círculo. Las acciones (volver, cerrar, añadir) van sin contenedor.
+- Toman el color del texto que acompañan.
+- Una línea que muere en la punta de una flecha o dentro de otro trazo lleva punta plana, para que no asome.
+- El hexágono discontinuo empieza a mitad de lado: así cada esquina queda entera.
 
 ## Logo
 BLOQUE en mayúsculas, con un bloque en lugar de la O. El bloque solo es el icono. Sus tres caras van separadas y por el hueco se ve el fondo.
@@ -71,4 +97,3 @@ BLOQUE en mayúsculas, con un bloque en lugar de la O. El bloque solo es el icon
 ## Pendiente
 - **Marca registrada:** nadie la ha buscado. Un cubo es una forma común en tecnología, así que hay que consultar el nombre y el símbolo antes de usarlos en público.
 - **A pleno sol:** falta probar letras y colores en un teléfono modesto en la calle.
-- **Tokens de Tailwind:** sin configurar. Se hará con el OK de Andrés.

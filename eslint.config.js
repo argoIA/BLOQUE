@@ -12,6 +12,16 @@ export default defineConfig([
     files: ["apps/web/**/*.{ts,tsx}"],
     extends: [nextVitals, tseslint.configs.recommended],
     settings: { next: { rootDir: "apps/web" }, react: { version: "19" } },
+    rules: { "react/jsx-pascal-case": "error" },
+  },
+  {
+    files: ["apps/web/src/components/**/*.tsx", "apps/web/src/app/**/components/**/*.tsx"],
+    rules: {
+      "@typescript-eslint/naming-convention": [
+        "error",
+        { selector: "function", modifiers: ["exported"], format: ["PascalCase"] },
+      ],
+    },
   },
   {
     files: ["**/*.{js,ts,tsx}"],

@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
+}
+
+@theme {
+  --color-*: initial;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eceef0;
+  --color-content: #1d2023;
+  --color-content-muted: #5b6167;
+  --color-content-disabled: #858c93;
+  --color-line: #dfe2e5;
+  --color-line-strong: #858c93;
+  --color-action: #2b2f33;
+  --color-action-hover: #4b5157;
+  --color-action-active: #1d2023;
+  --color-action-disabled: #dfe2e5;
+  --color-on-action: #ffffff;
+  --color-on-action-disabled: #5b6167;
+  --color-focus: #2b2f33;
+  --color-error: #b3261e;
+  --color-warning: #774800;
+  --color-success: #0b6e3a;
+  --color-pending: #5b6167;
+  --color-to-send: #0a598f;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-content);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@keyframes block-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.block-loader path {
+  stroke-dasharray: 1 1;
+  animation: block-draw 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block-loader path {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

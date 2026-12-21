@@ -23,10 +23,12 @@ Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuel
 - Una spec por sesión. Un componente o página a la vez.
 - Módulos 1 a 3 ahora. Del 4 al 6 esperan las respuestas de All Fresco.
 - Crear datos aguanta cortes de luz y de internet (`specs/architecture.md`).
-- Las pantallas se prototipan en Claude. A Paper solo pasa el resultado aprobado.
+- Componentes y pantallas se diseñan y aprueban en Claude Design. En este proyecto no se usa Paper.
 - Nombres del glosario. Archivos, código y URLs en inglés; specs en español.
-- Máximo 200 líneas por archivo. Sin comentarios. Componentes agnósticos en `components/`.
+- Máximo 200 líneas por archivo. Sin comentarios. Componentes agnósticos en `components/`: uno por carpeta en PascalCase con su `index.tsx` (`components/Button/index.tsx`). El nombre en PascalCase lo comprueba ESLint.
+- Colores por su token semántico (`bg-action`), nunca por su valor ni por el nombre de la marca.
 - Siempre `pnpm`, nunca `npm`.
+- Hasta tener un MVP estable, todo se commitea en `main`, sin ramas.
 - Antes de escribir código de Next.js, lee su guía en `apps/web/node_modules/next/dist/docs/`.
 - Nada de "Fuera de alcance", dependencias nuevas ni cambios en remoto sin preguntar.
 - Respuestas en TL;DR.
