@@ -101,3 +101,28 @@ body {
     animation: none;
   }
 }
+
+.dot-grid {
+  background-color: var(--color-surface-muted);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-line-strong) 35%, transparent) 1.1px,
+    transparent 1.4px
+  );
+  background-size: 18px 18px;
+}
+
+@keyframes digit-roll {
+  from {
+    transform: translateY(-50%);
+  }
+}
+
+.rolling-digit {
+  animation: digit-roll 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rolling-digit {
+    animation: none;
+  }
+}

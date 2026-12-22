@@ -14,7 +14,7 @@
 | El negocio va en la URL | Permite tener dos negocios en dos pestañas | P |
 | Lo que no es de tu negocio responde "no encontrado" | No confirma que exista | A |
 | Todo lo que lleva un pedido es del mismo negocio que el pedido | María está en dos negocios y podría cruzarlos | P |
-| La base de datos repite el control (RLS) | Protege si el código se equivoca | P |
+| La base de datos repite el control (RLS): solo un miembro activo opera sobre los datos de su negocio | Protege si el código se equivoca | A |
 
 ### 2. Qué ve y hace cada rol
 | Decisión | Por qué | |

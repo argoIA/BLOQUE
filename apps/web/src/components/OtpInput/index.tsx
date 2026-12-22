@@ -46,9 +46,11 @@ export function OtpInput({
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     if (busy) return;
-    const digits = event.target.value.replace(/\D/g, "").slice(0, length);
+    const typed = event.target.value.replace(/\D/g, "");
+    const digits = typed.length >= length * 2 ? typed.slice(-length) : typed.slice(0, length);
+    if (digits === value) return;
     onChange(digits);
-    if (digits.length === length && value.length < length) onComplete?.(digits);
+    if (digits.length === length) onComplete?.(digits);
   }
 
   function keepCaretAtEnd(event: SyntheticEvent<HTMLInputElement>) {

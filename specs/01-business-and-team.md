@@ -20,6 +20,9 @@ Antes de ese tiempo no se envía, y la pantalla muestra cuánto falta.
 ### TEAM-04 · La primera vez se piden nombre y apellido
 Sin ellos no se puede crear un negocio ni aceptar una invitación.
 
+### TEAM-29 · La sesión no caduca sola
+Dura hasta que la persona la cierra o se revoca. Lo que corta el acceso a un negocio es la baja (TEAM-21), no el paso del tiempo.
+
 ## Reglas: negocio
 
 ### TEAM-05 · Para registrar un negocio basta su nombre comercial
@@ -120,9 +123,9 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 ## Code
 | Regla | Archivos |
 |---|---|
-| TEAM-01 | pendiente |
-| TEAM-02 | pendiente |
-| TEAM-03 | pendiente |
+| TEAM-01 | `apps/web/src/app/login/`, `apps/web/src/lib/supabase/`, `supabase/templates/login-code.html` |
+| TEAM-02 | `supabase/config.jsonc` (`otp_expiry`), `apps/web/src/app/login/authErrors.ts` |
+| TEAM-03 | `supabase/config.jsonc` (`max_frequency`), `apps/web/src/app/login/countdown.ts`, `apps/web/src/app/login/components/ResendCode/` |
 | TEAM-04 | pendiente |
 | TEAM-05 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
@@ -148,3 +151,4 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-26 | pendiente |
 | TEAM-27 | pendiente |
 | TEAM-28 | pendiente |
+| TEAM-29 | `apps/web/src/proxy.ts`, `apps/web/src/lib/supabase/` |
