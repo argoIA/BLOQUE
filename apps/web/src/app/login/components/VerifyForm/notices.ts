@@ -1,5 +1,5 @@
 export const notices = {
-  sent: { tone: "success", title: "Te enviamos otro código.", text: "El anterior ya no sirve." },
+  sent: { tone: "success", title: "Te enviamos otro código.", text: "Usa el más reciente, el anterior ya no sirve." },
   "send-failed": {
     tone: "error",
     title: "No pudimos enviar el código.",

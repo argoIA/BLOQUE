@@ -77,3 +77,7 @@ Todo es **P**:
 | `clients` | Clientes y su vendedor asignado | `businesses` |
 | `inventory` | Cuánto hay disponible de cada producto | `products` |
 | `orders` | Pedidos, ajustes e historial | `clients`, `products`, `inventory` |
+
+## Antes de publicar
+- **Correo:** configurar Resend con un dominio propio y pasar al Supabase remoto los ajustes de `supabase/config.jsonc`: caducidad del código, espera entre envíos y plantilla del correo.
+- **Límite de intentos por IP:** Supabase cuenta por IP los códigos que se piden y se comprueban, y todas las peticiones salen desde la IP de nuestro servidor. Sin resolverlo, unos usuarios pueden bloquear a otros.
