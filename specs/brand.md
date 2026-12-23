@@ -22,6 +22,7 @@ En código los colores se usan por su papel, nunca por su nombre: `bg-action`, n
 | `on-action` · `on-action-disabled` | Blanco · Texto secundario |
 | `focus` | Grafito |
 | `error` · `warning` · `success` · `pending` · `to-send` | Colores de estado |
+| `profile-*` · `on-profile` | Color de perfil · Blanco |
 
 ## Tipografía
 | Letra | Dónde | Valores | Por qué |
@@ -67,6 +68,21 @@ Icono y texto, sin etiquetas de color. Solo tiene color lo que pide atención.
 
 - El éxito es verde en todas las pantallas. Es un verde oscuro propio, no el tornasol, que como texto no se lee (1,5).
 - "Por enviar" se repite arriba en un aviso con borde discontinuo. No es lo mismo que "Pendiente" (`glossary.md`).
+
+### Color de perfil
+El fondo de las iniciales de cada persona. Solo para personas: ninguno repite un color de estado. Encima van letras blancas.
+
+| Nombre | Token | Valor | Contraste con blanco |
+|---|---|---|---|
+| Violeta | `profile-violet` | `#7a4fd0` | 5,4 |
+| Índigo | `profile-indigo` | `#34307e` | 11,2 |
+| Petróleo | `profile-teal` | `#0f7285` | 5,5 |
+| Ciruela | `profile-plum` | `#6a1f5c` | 10,7 |
+| Fucsia | `profile-fuchsia` | `#c42d86` | 5,1 |
+| Naranja | `profile-orange` | `#bf4d0b` | 4,9 |
+
+- Son seis porque con más, algunos se confunden con daltonismo. Comprobados simulando protanopia y deuteranopia.
+- El color nunca identifica solo a una persona: su nombre va siempre al lado.
 
 ## Forma
 - Radio de 4 px en botones, campos, avisos y tarjetas. Bloque es una herramienta precisa: esquinas casi rectas.

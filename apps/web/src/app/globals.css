@@ -26,6 +26,13 @@
   --color-success: #0b6e3a;
   --color-pending: #5b6167;
   --color-to-send: #0a598f;
+  --color-profile-violet: #7a4fd0;
+  --color-profile-indigo: #34307e;
+  --color-profile-teal: #0f7285;
+  --color-profile-plum: #6a1f5c;
+  --color-profile-fuchsia: #c42d86;
+  --color-profile-orange: #bf4d0b;
+  --color-on-profile: #ffffff;
 }
 
 body {

@@ -9,6 +9,7 @@
 | RIF | `taxId` | | Identificador fiscal del negocio en Venezuela. Opcional. Una letra y 9 números | |
 | Domicilio fiscal | `fiscalAddress` | | Dirección del negocio ante el SENIAT | |
 | Usuario | `User` | `users` | La persona que inicia sesión | `Member`: esa persona dentro de un negocio concreto |
+| Color de perfil | `profileColor` | | Fondo de las iniciales de una persona. Se guarda en `users` y es el mismo en todos sus negocios | |
 | Miembro, equipo | `Member` | `members` | Une a un usuario con un negocio. Guarda rol y estado | `User` |
 | Dueño, socio | rol `owner` | | Miembro con acceso a todo. También puede vender | Un tipo de usuario: el rol depende del negocio |
 | Vendedor | rol `seller` | | Miembro que vende para el negocio | `Client` |

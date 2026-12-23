@@ -23,6 +23,9 @@ Sin ellos no se puede crear un negocio ni aceptar una invitación.
 ### TEAM-29 · La sesión no caduca sola
 Dura hasta que la persona la cierra o se revoca. Lo que corta el acceso a un negocio es la baja (TEAM-21), no el paso del tiempo.
 
+### TEAM-30 · Cada persona elige su color de perfil
+Es el fondo de sus iniciales. Se elige entre seis, junto al nombre, y ya viene uno puesto. Dos personas pueden tener el mismo, así que el nombre va siempre al lado de las iniciales.
+
 ## Reglas: negocio
 
 ### TEAM-05 · Para registrar un negocio basta su nombre comercial
@@ -50,6 +53,9 @@ Gestionar es editar el negocio, invitar, cancelar invitaciones, cambiar roles y 
 
 ### TEAM-10 · Cada persona edita solo su propio nombre
 Nadie edita el nombre de otra persona, tampoco el dueño.
+
+### TEAM-31 · Los miembros de un negocio se ven entre ellos
+Ven el nombre y el color de perfil de los demás, sea cual sea su rol. Lo que se limita por rol es el acceso a los módulos.
 
 ## Reglas: invitar
 
@@ -152,3 +158,5 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-27 | pendiente |
 | TEAM-28 | pendiente |
 | TEAM-29 | `apps/web/src/proxy.ts`, `apps/web/src/lib/supabase/` |
+| TEAM-30 | `apps/web/src/components/Avatar/`, `apps/web/src/components/AvatarColorPicker/` (falta guardarlo) |
+| TEAM-31 | pendiente |
