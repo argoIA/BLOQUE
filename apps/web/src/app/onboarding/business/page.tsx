@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Icon } from "@/components/Icon";
 import { readSession } from "@/lib/supabase/server";
-import { SessionFooter } from "../components/SessionFooter";
-import { readProfile } from "../profileData";
+import { OnboardingScreen } from "../components/OnboardingScreen";
+import { readProgress } from "../progress";
+import { BusinessForm } from "./components/BusinessForm";
 
 export const metadata: Metadata = { title: "Tu negocio · Bloque" };
 
@@ -11,18 +13,27 @@ export default async function BusinessPage() {
   const session = await readSession();
   if (!session) redirect("/login");
 
-  const profile = await readProfile(session.token);
-  if (!profile) redirect("/onboarding/profile");
+  const { next } = await readProgress(session.token);
+  if (next !== "/onboarding/business") redirect(next);
 
   return (
-    <main className="mx-auto flex max-w-112 flex-col gap-2 px-6 py-20">
-      <p className="text-sm/5 text-content-muted">Paso 2 de 2</p>
-      <h1 className="font-display text-3xl/9 font-semibold tracking-[-0.012em] [font-stretch:106%]">Tu negocio</h1>
-      <p className="text-base/6 text-content-muted">Hola, {profile.firstName}. Aquí irá el registro de tu negocio.</p>
-      <Link href="/onboarding/profile" className="flex min-h-11 items-center self-start underline underline-offset-3">
-        Cambiar tu perfil
-      </Link>
-      <SessionFooter email={session.email} />
-    </main>
+    <OnboardingScreen
+      title="Tu negocio"
+      step={2}
+      question="¿Cómo se llama tu negocio?"
+      email={session.email}
+      message="Con este bloque, tu negocio está listo para empezar."
+      back={
+        <Link
+          href="/onboarding/profile"
+          className="-mt-2 mb-2 -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2 text-base/[22px] font-medium underline underline-offset-3 hover:bg-surface-muted hover:text-action-hover"
+        >
+          <Icon name="arrow-left" size={18} />
+          Volver a tu perfil
+        </Link>
+      }
+    >
+      <BusinessForm userId={session.userId} newId={crypto.randomUUID()} />
+    </OnboardingScreen>
   );
 }

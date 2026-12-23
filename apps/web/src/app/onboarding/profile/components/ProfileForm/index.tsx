@@ -42,7 +42,7 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
     startTransition(async () => {
       const result = await saveProfile(profile).catch((): SaveResult => "failed");
       setStatus(result);
-      if (result === "saved") router.push("/onboarding/business");
+      if (result === "saved") router.push("/onboarding");
       if (result === "signed-out") router.replace("/login");
     });
   }
@@ -51,7 +51,7 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
     <form method="post" noValidate onSubmit={handleSubmit} className="mt-6 flex flex-col">
       <div className="grid gap-x-4 gap-y-5 lg:grid-cols-2">
         <TextField
-          label="Nombre"
+          label="Nombre (requerido)"
           name="firstName"
           autoComplete="given-name"
           autoCapitalize="words"
@@ -66,7 +66,7 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
           error={missing.firstName ? "Escribe tu nombre." : undefined}
         />
         <TextField
-          label="Apellido"
+          label="Apellido (requerido)"
           name="lastName"
           autoComplete="family-name"
           autoCapitalize="words"

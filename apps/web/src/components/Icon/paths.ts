@@ -22,6 +22,7 @@ export const iconPaths = {
   mail: [{ d: "M3 5.5h18v13H3Z" }, { d: "M3.5 6.25 12 12.5l8.5-6.25", butt: true }],
   user: [{ d: "M8.5 4.5h7v7h-7Z" }, { d: "M4 20.5v-3l3-2.5h10l3 2.5v3" }],
   plus: [{ d: "M12 4.5v15M4.5 12h15" }],
+  minus: [{ d: "M4.5 12h15" }],
 } satisfies Record<string, IconPath[]>;
 
 export type IconName = keyof typeof iconPaths;
