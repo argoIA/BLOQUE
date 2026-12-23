@@ -24,7 +24,7 @@ Sin ellos no se puede crear un negocio ni aceptar una invitación.
 Dura hasta que la persona la cierra o se revoca. Lo que corta el acceso a un negocio es la baja (TEAM-21), no el paso del tiempo.
 
 ### TEAM-30 · Cada persona elige su color de perfil
-Es el fondo de sus iniciales. Se elige entre seis, junto al nombre, y ya viene uno puesto. Dos personas pueden tener el mismo, así que el nombre va siempre al lado de las iniciales.
+Es el fondo de sus iniciales. Se elige entre seis, junto al nombre, y ya viene uno puesto, que cambia según la persona. Dos personas pueden tener el mismo, así que el nombre va siempre al lado de las iniciales.
 
 ## Reglas: negocio
 
@@ -132,7 +132,7 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-01 | `apps/web/src/app/login/`, `apps/web/src/lib/supabase/`, `supabase/templates/login-code.html` |
 | TEAM-02 | `supabase/config.jsonc` (`otp_expiry`), `apps/web/src/app/login/authErrors.ts` |
 | TEAM-03 | `supabase/config.jsonc` (`max_frequency`), `apps/web/src/app/login/countdown.ts`, `apps/web/src/app/login/components/ResendCode/` |
-| TEAM-04 | pendiente |
+| TEAM-04 | `apps/web/src/app/onboarding/`, `apps/api/src/modules/users/` (falta exigirlo al crear un negocio y al aceptar una invitación) |
 | TEAM-05 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-07 | pendiente |
@@ -158,5 +158,5 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-27 | pendiente |
 | TEAM-28 | pendiente |
 | TEAM-29 | `apps/web/src/proxy.ts`, `apps/web/src/lib/supabase/` |
-| TEAM-30 | `apps/web/src/components/Avatar/`, `apps/web/src/components/AvatarColorPicker/` (falta guardarlo) |
+| TEAM-30 | `apps/web/src/components/Avatar/`, `apps/web/src/components/AvatarColorPicker/`, `apps/web/src/app/onboarding/profile/`, `apps/api/src/modules/users/`, `supabase/migrations/20261223210000_add_profile_to_users.sql` |
 | TEAM-31 | pendiente |

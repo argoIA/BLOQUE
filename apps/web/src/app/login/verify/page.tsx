@@ -8,7 +8,7 @@ import { readPendingLogin } from "../pendingLogin";
 export const metadata: Metadata = { title: "Revisa tu correo · Bloque" };
 
 export default async function VerifyPage() {
-  if (await hasSession()) redirect("/onboarding/profile");
+  if (await hasSession()) redirect("/onboarding");
   const pending = await readPendingLogin();
   if (!pending) redirect("/login");
 

@@ -7,7 +7,7 @@ import { readPendingLogin } from "./pendingLogin";
 export const metadata: Metadata = { title: "Entra a Bloque" };
 
 export default async function LoginPage() {
-  if (await hasSession()) redirect("/onboarding/profile");
+  if (await hasSession()) redirect("/onboarding");
   const pending = await readPendingLogin();
 
   return (

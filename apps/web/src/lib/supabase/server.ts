@@ -18,8 +18,17 @@ export async function createClient({ readOnly = false } = {}) {
   });
 }
 
-export async function hasSession() {
-  const supabase = await createClient({ readOnly: true });
+export async function readSession({ readOnly = true } = {}) {
+  const supabase = await createClient({ readOnly });
   const { data } = await supabase.auth.getClaims();
-  return Boolean(data);
+  if (!data) return null;
+
+  const { data: current } = await supabase.auth.getSession();
+  if (!current.session) return null;
+
+  return { userId: data.claims.sub, email: data.claims.email ?? "", token: current.session.access_token };
+}
+
+export async function hasSession() {
+  return Boolean(await readSession());
 }

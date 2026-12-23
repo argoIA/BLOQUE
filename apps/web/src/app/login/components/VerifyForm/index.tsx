@@ -35,7 +35,7 @@ export function VerifyForm({ email, initialSeconds }: { email: string; initialSe
       const result = await verifyCode(value).catch((): VerifyResult => "failed");
       if (result === "verified") {
         setVerified(true);
-        router.replace("/onboarding/profile");
+        router.replace("/onboarding");
       } else if (result === "missing-email") {
         router.replace("/login");
       } else if (result === "rejected") {
