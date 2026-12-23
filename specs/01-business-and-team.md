@@ -135,8 +135,8 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-04 | `apps/web/src/app/onboarding/`, `apps/api/src/modules/users/` (falta exigirlo al crear un negocio y al aceptar una invitación) |
 | TEAM-05 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
 | TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
-| TEAM-07 | pendiente |
-| TEAM-08 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
+| TEAM-07 | `supabase/migrations/20261223220000_register_businesses.sql` (falta la API) |
+| TEAM-08 | `supabase/migrations/20261223220000_register_businesses.sql` (falta la API) |
 | TEAM-09 | pendiente |
 | TEAM-10 | `supabase/migrations/20261223210000_add_profile_to_users.sql`, `apps/api/src/lib/session.ts`, `apps/api/src/modules/users/` |
 | TEAM-11 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
