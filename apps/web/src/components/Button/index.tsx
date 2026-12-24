@@ -29,7 +29,7 @@ const variants = {
     disabled: "text-content-disabled",
   },
   danger: {
-    idle: "-mx-2 min-h-12 self-stretch gap-1.5 px-2 text-base/[22px] font-medium",
+    idle: "min-h-12 w-full gap-1.5 px-3 text-base/[22px] font-medium",
     enabled: "cursor-pointer text-danger enabled:hover:bg-surface-muted enabled:active:bg-line",
     loading: "cursor-progress text-danger",
     disabled: "text-content-disabled",

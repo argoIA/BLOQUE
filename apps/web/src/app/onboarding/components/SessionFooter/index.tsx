@@ -6,7 +6,9 @@ export function SessionFooter({ email }: { email: string }) {
       <p>
         Entraste como <strong className="font-semibold wrap-anywhere text-content">{email}</strong>
       </p>
-      <SignOutButton />
+      <div className="-mx-3">
+        <SignOutButton />
+      </div>
     </div>
   );
 }

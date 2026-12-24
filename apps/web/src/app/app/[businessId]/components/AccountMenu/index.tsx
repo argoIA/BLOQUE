@@ -21,12 +21,12 @@ export function AccountMenu({ firstName, lastName, profileColor, email }: Accoun
       <div
         id="account"
         popover="auto"
-        className="absolute inset-auto top-19 right-4 w-70 max-w-[calc(100vw-2rem)] rounded-sm border border-line bg-surface px-5 pt-5 pb-3 text-content shadow-[0_8px_24px_rgb(29_32_35/0.16)] lg:top-22 lg:right-12"
+        className="absolute inset-auto top-19 right-4 w-70 max-w-[calc(100vw-2rem)] rounded-sm border border-line bg-surface p-1.5 text-content shadow-[0_8px_24px_rgb(29_32_35/0.16)] lg:top-22 lg:right-12"
       >
-        <p className="text-base/[22px] font-semibold wrap-anywhere">
+        <p className="px-3 pt-3 text-base/[22px] font-semibold wrap-anywhere">
           {firstName} {lastName}
         </p>
-        <p className="mt-1 mb-4 text-sm/5 wrap-anywhere text-content-muted">{email}</p>
+        <p className="mt-1 mb-3 px-3 text-sm/5 wrap-anywhere text-content-muted">{email}</p>
         <SignOutButton />
       </div>
     </>
