@@ -9,7 +9,7 @@ María registra Distribuidora Caracas e invita a Luis. Luis entra con su correo,
 ## Reglas: entrar
 
 ### TEAM-01 · Se entra con el correo y un código, sin contraseña
-Se envía un código de 6 dígitos al correo. Con el código correcto, la persona entra.
+Se envía un código de 6 dígitos al correo. Con el código correcto, la persona entra. Ninguna cuenta guarda una contraseña, aunque alguien intente ponerla sin pasar por Bloque.
 
 ### TEAM-02 · El código caduca a los 10 minutos
 Un código incorrecto o caducado no deja entrar, y la pantalla ofrece pedir otro.
@@ -142,7 +142,7 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 ## Code
 | Regla | Archivos |
 |---|---|
-| TEAM-01 | `apps/web/src/app/login/`, `apps/web/src/lib/supabase/`, `supabase/templates/login-code.html` |
+| TEAM-01 | `apps/web/src/app/login/`, `apps/web/src/lib/supabase/`, `supabase/templates/login-code.html`, `supabase/migrations/20261224200000_block_passwords.sql` |
 | TEAM-02 | `supabase/config.jsonc` (`otp_expiry`), `apps/web/src/app/login/authErrors.ts` |
 | TEAM-03 | `supabase/config.jsonc` (`max_frequency`), `apps/web/src/app/login/countdown.ts`, `apps/web/src/app/login/components/ResendCode/` |
 | TEAM-04 | `apps/web/src/app/onboarding/`, `apps/api/src/modules/users/`, `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/`, `supabase/migrations/20261224180000_accept_invitations.sql` |
