@@ -79,5 +79,6 @@ Todo es **P**:
 | `orders` | Pedidos, ajustes e historial | `clients`, `products`, `inventory` |
 
 ## Antes de publicar
-- **Correo:** configurar Resend con un dominio propio y pasar al Supabase remoto los ajustes de `supabase/config.jsonc`: caducidad del código, espera entre envíos y plantilla del correo. Las invitaciones solo se envían al buzón local (`apps/api/src/lib/mail.ts`): falta enviarlas con Resend.
+- **Correo:** configurar Resend con un dominio propio y pasar al Supabase remoto los ajustes de `supabase/config.jsonc`: caducidad del código, espera entre envíos, confirmación del correo y plantilla. Las invitaciones solo se envían al buzón local (`apps/api/src/lib/mail.ts`): falta enviarlas con Resend.
 - **Límite de intentos por IP:** Supabase cuenta por IP los códigos que se piden y se comprueban, y todas las peticiones salen desde la IP de nuestro servidor. Sin resolverlo, unos usuarios pueden bloquear a otros.
+- **Contraseñas:** Supabase deja crear una cuenta con contraseña aunque Bloque no las use. Si alguien registra así un correo ajeno y su dueño entra con ese mismo código, la contraseña queda activa. Hay que impedirlo.

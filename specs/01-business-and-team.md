@@ -30,7 +30,8 @@ Es el fondo de sus iniciales. Se elige entre seis, junto al nombre, y ya viene u
 | Situación | Llega a |
 |---|---|
 | No ha puesto su nombre | Tu perfil |
-| Tiene nombre y ningún negocio | Tu negocio |
+| Tiene nombre, ningún negocio y una invitación vigente a su correo | Su invitación |
+| Tiene nombre, ningún negocio y ninguna invitación vigente | Tu negocio |
 | Tiene nombre y negocio | La aplicación |
 
 Quien ya tiene negocio no vuelve a los pasos del registro.
@@ -91,7 +92,7 @@ Una aceptada no se cancela: se da de baja al miembro.
 ## Reglas: aceptar
 
 ### TEAM-17 · Aceptar convierte al invitado en miembro activo
-Recibe el rol de la invitación.
+Recibe el rol de la invitación, que no se puede cambiar al aceptar. Primero entra con su correo y pone su nombre; aceptar es el último paso.
 
 ### TEAM-18 · Solo acepta el correo invitado
 Con otro correo no se acepta, y la invitación sigue vigente. Se lee: "Esta invitación es para otro correo. Entra con el correo que la recibió".
@@ -100,7 +101,7 @@ Con otro correo no se acepta, y la invitación sigue vigente. Se lee: "Esta invi
 Se lee: "Esta invitación ya no es válida. Pide otra al dueño del negocio".
 
 ### TEAM-20 · Aceptar dos veces no crea dos miembros
-La segunda vez, la persona entra al negocio sin ver un error.
+La segunda vez, la persona entra al negocio sin ver un error. Si ya le dieron de baja, la invitación aceptada no le devuelve el acceso: necesita otra.
 
 ## Reglas: cambiar de rol
 
@@ -144,7 +145,7 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-01 | `apps/web/src/app/login/`, `apps/web/src/lib/supabase/`, `supabase/templates/login-code.html` |
 | TEAM-02 | `supabase/config.jsonc` (`otp_expiry`), `apps/web/src/app/login/authErrors.ts` |
 | TEAM-03 | `supabase/config.jsonc` (`max_frequency`), `apps/web/src/app/login/countdown.ts`, `apps/web/src/app/login/components/ResendCode/` |
-| TEAM-04 | `apps/web/src/app/onboarding/`, `apps/api/src/modules/users/`, `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/` (falta exigirlo al aceptar una invitación) |
+| TEAM-04 | `apps/web/src/app/onboarding/`, `apps/api/src/modules/users/`, `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/`, `supabase/migrations/20261224180000_accept_invitations.sql` |
 | TEAM-05 | `supabase/migrations/20261220204927_create_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
 | TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
 | TEAM-07 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/` |
@@ -152,18 +153,18 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-09 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` (invitar y cancelar; falta editar el negocio, cambiar roles y dar de baja) |
 | TEAM-10 | `supabase/migrations/20261223210000_add_profile_to_users.sql`, `apps/api/src/lib/session.ts`, `apps/api/src/modules/users/` |
 | TEAM-11 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/`, `apps/api/src/lib/mail.ts` (falta la pantalla y el envío en producción) |
-| TEAM-12 | `supabase/migrations/20261224120000_invite_members.sql` (falta rechazarla al aceptar) |
+| TEAM-12 | `supabase/migrations/20261224120000_invite_members.sql`, `supabase/migrations/20261224180000_accept_invitations.sql` |
 | TEAM-13 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-14 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-15 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-16 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
-| TEAM-17 | pendiente |
-| TEAM-18 | pendiente |
-| TEAM-19 | pendiente |
-| TEAM-20 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
+| TEAM-17 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/` (falta la pantalla) |
+| TEAM-18 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `supabase/config.jsonc` (`enable_confirmations`) (falta la pantalla) |
+| TEAM-19 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/` (falta la pantalla) |
+| TEAM-20 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-21 | pendiente |
 | TEAM-22 | pendiente |
-| TEAM-23 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
+| TEAM-23 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-24 | pendiente |
 | TEAM-25 | `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` (falta la pantalla para completarlos después) |
 | TEAM-26 | `apps/web/src/app/onboarding/business/taxId.ts` |
@@ -172,5 +173,5 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-29 | `apps/web/src/proxy.ts`, `apps/web/src/lib/supabase/` |
 | TEAM-30 | `apps/web/src/components/Avatar/`, `apps/web/src/components/AvatarColorPicker/`, `apps/web/src/app/onboarding/profile/`, `apps/api/src/modules/users/`, `supabase/migrations/20261223210000_add_profile_to_users.sql` |
 | TEAM-31 | pendiente |
-| TEAM-32 | `apps/web/src/app/onboarding/nextStep.ts`, `apps/web/src/app/onboarding/progress.ts`, `apps/web/src/app/app/` |
+| TEAM-32 | `apps/web/src/app/onboarding/nextStep.ts`, `apps/web/src/app/onboarding/progress.ts`, `apps/web/src/app/app/`, `apps/api/src/modules/businesses/` (falta llevar a la invitación) |
 | TEAM-33 | `apps/web/src/lib/drafts.ts`, `apps/web/src/app/onboarding/business/businessDraft.ts`, `apps/web/src/app/login/components/SignOutButton/` |
