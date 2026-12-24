@@ -15,12 +15,13 @@ En código los colores se usan por su papel, nunca por su nombre: `bg-action`, n
 
 | Token | Valor |
 |---|---|
-| `surface` · `surface-muted` | Blanco · Fondo suave |
+| `surface` · `surface-muted` · `surface-subtle` | Blanco · Fondo suave · Fondo muy suave |
 | `content` · `content-muted` · `content-disabled` | Tinta · Texto secundario · Borde de control |
 | `line` · `line-strong` | Línea · Borde de control |
 | `action` · `action-hover` · `action-active` · `action-disabled` | Grafito · Grafito claro · Tinta · Línea |
 | `on-action` · `on-action-disabled` | Blanco · Texto secundario |
 | `focus` | Grafito |
+| `danger` | El rojo de error, en botones que cierran, eliminan o dan de baja |
 | `error` · `warning` · `success` · `pending` · `to-send` | Colores de estado |
 | `profile-*` · `on-profile` | Color de perfil · Blanco |
 
@@ -46,6 +47,7 @@ En código los colores se usan por su papel, nunca por su nombre: `bg-action`, n
 | Borde de control | `#858c93` | Borde de campos | 3,4 sobre blanco (pide 3) |
 | Línea | `#dfe2e5` | Separadores, solo decorativa | |
 | Fondo suave | `#eceef0` | Zonas de apoyo | |
+| Fondo muy suave | `#f6f7f8` | Superficie del menú | |
 | Blanco | `#ffffff` | Fondo de la app | |
 
 ### Verde tornasol
@@ -97,15 +99,20 @@ Propios, de trazo, como un dibujo técnico.
 - Una línea que muere en la punta de una flecha o dentro de otro trazo lleva punta plana, para que no asome.
 - El hexágono discontinuo empieza a mitad de lado: así cada esquina queda entera.
 
+## Movimiento
+- En el menú, la marca de la sección actual se desliza hasta la nueva, en vertical y en horizontal. Tarda 250 ms a la de al lado y 50 ms más por cada sección de distancia, con la curva `cubic-bezier(0.4, 0, 0.2, 1)`.
+- Con movimiento reducido, los cambios son inmediatos.
+
 ## Logo
 BLOQUE en mayúsculas, con un bloque en lugar de la O. El bloque solo es el icono. Sus tres caras van separadas y por el hueco se ve el fondo.
 
 | Archivo en `apps/web/public/brand/` | Cuándo |
 |---|---|
 | `logo.svg` | El logo, sobre fondo claro |
-| `icon.svg` | El bloque solo: pestaña del navegador y tamaños pequeños |
+| `mark.svg` | El bloque solo, sin fondo: en el teléfono, en lugar del logo |
+| `icon.svg` | El bloque sobre grafito: pestaña del navegador |
 
-- Solo existen estos dos. Otra versión (fondo oscuro, un solo color, icono en PNG) se crea cuando una pantalla la necesite.
+- Solo existen estos tres. Otra versión (fondo oscuro, un solo color, icono en PNG) se crea cuando una pantalla la necesite.
 - Las letras son trazados: no hace falta tener la fuente.
 - Espacio libre alrededor: al menos medio bloque.
 - No cambiar los colores, no juntar las caras, no inclinar y no añadir sombras.

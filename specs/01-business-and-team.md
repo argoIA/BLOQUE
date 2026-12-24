@@ -39,6 +39,9 @@ Quien ya tiene negocio no vuelve a los pasos del registro. Quien llega a su invi
 ### TEAM-35 · Cada negocio tiene su propia dirección
 La dirección dice en qué negocio se está. Al aceptar una invitación se entra a ese negocio, aunque la persona ya tenga otro. Un negocio ajeno responde "no encontrado". Quien tiene varios elige al entrar.
 
+### TEAM-36 · El menú lleva a las secciones del negocio
+Está en todas las páginas, igual para todos los roles, y marca la sección actual: Inicio, que saluda por el nombre, y Equipo. Cerrar sesión está en la cuenta, arriba a la derecha.
+
 ## Reglas: negocio
 
 ### TEAM-05 · Para registrar un negocio basta su nombre comercial
@@ -190,3 +193,4 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-33 | `apps/web/src/lib/drafts.ts`, `apps/web/src/app/onboarding/business/businessDraft.ts`, `apps/web/src/app/login/components/SignOutButton/` |
 | TEAM-34 | `supabase/migrations/20261224210000_preview_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-35 | `apps/web/src/app/app/`, `apps/web/src/app/onboarding/nextStep.ts` (falta la lista para elegir; por ahora se entra al más antiguo) |
+| TEAM-36 | `apps/web/src/components/Navigation/`, `apps/web/src/app/app/[businessId]/` (falta el contenido de Equipo) |

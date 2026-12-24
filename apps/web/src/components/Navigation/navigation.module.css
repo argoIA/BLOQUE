@@ -1,0 +1,58 @@
+.surface {
+  border: 1px solid color-mix(in srgb, var(--color-content) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface-subtle) 60%, transparent);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--color-content) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+.mark {
+  --step: 4.875rem;
+  clip-path: inset(0 calc(var(--after) * var(--step)) 0 calc(var(--before) * var(--step)) round 4px);
+  transition: clip-path var(--duration) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .surface {
+    background: var(--color-surface-subtle);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .surface {
+    background: var(--color-surface-subtle);
+    backdrop-filter: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .surface {
+    border-color: transparent;
+    background: var(--color-surface-subtle);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .mark {
+    --step: 3.25rem;
+    clip-path: inset(calc(var(--before) * var(--step)) 0 calc(var(--after) * var(--step)) 0 round 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mark {
+    display: none;
+  }
+
+  .item[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

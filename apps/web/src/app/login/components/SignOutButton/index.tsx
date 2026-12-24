@@ -11,7 +11,7 @@ type SignOutButtonProps = {
   children?: string;
 };
 
-export function SignOutButton({ action = signOut, variant = "ghost", children = "Cerrar sesión" }: SignOutButtonProps) {
+export function SignOutButton({ action = signOut, variant = "danger", children = "Cerrar sesión" }: SignOutButtonProps) {
   return (
     <form action={action} onSubmit={clearDrafts} className="flex flex-col">
       <Button variant={variant} type="submit">

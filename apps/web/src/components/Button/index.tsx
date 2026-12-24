@@ -6,7 +6,7 @@ import { Icon } from "@/components/Icon";
 import type { IconName } from "@/components/Icon/paths";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "ghost" | "danger";
   loading?: boolean;
   icon?: IconName;
 };
@@ -26,6 +26,12 @@ const variants = {
     enabled:
       "cursor-pointer text-content underline underline-offset-3 enabled:hover:bg-surface-muted enabled:hover:text-action-hover enabled:active:bg-line",
     loading: "cursor-progress text-content underline underline-offset-3",
+    disabled: "text-content-disabled",
+  },
+  danger: {
+    idle: "-ml-2 min-h-12 self-start gap-1.5 px-2 text-base/[22px] font-medium",
+    enabled: "cursor-pointer text-danger enabled:hover:bg-surface-muted enabled:active:bg-line",
+    loading: "cursor-progress text-danger",
     disabled: "text-content-disabled",
   },
 };
