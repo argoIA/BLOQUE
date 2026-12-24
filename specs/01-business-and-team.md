@@ -72,7 +72,7 @@ Ven el nombre y el color de perfil de los demás, sea cual sea su rol. Lo que se
 ## Reglas: invitar
 
 ### TEAM-11 · Invitar exige correo y rol
-El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio invita y con qué rol. El correo se compara sin distinguir mayúsculas.
+El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio invita y con qué rol. El correo se compara sin distinguir mayúsculas. Si el correo no se pudo enviar, la invitación queda guardada, se avisa al dueño y puede volver a invitar.
 
 ### TEAM-12 · La invitación caduca a los 7 días
 
@@ -149,14 +149,14 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
 | TEAM-07 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-08 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
-| TEAM-09 | pendiente |
+| TEAM-09 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` (invitar y cancelar; falta editar el negocio, cambiar roles y dar de baja) |
 | TEAM-10 | `supabase/migrations/20261223210000_add_profile_to_users.sql`, `apps/api/src/lib/session.ts`, `apps/api/src/modules/users/` |
-| TEAM-11 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
-| TEAM-12 | pendiente |
-| TEAM-13 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
-| TEAM-14 | pendiente |
-| TEAM-15 | `supabase/migrations/20261220204927_create_businesses.sql` (falta la API) |
-| TEAM-16 | pendiente |
+| TEAM-11 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/`, `apps/api/src/lib/mail.ts` (falta la pantalla y el envío en producción) |
+| TEAM-12 | `supabase/migrations/20261224120000_invite_members.sql` (falta rechazarla al aceptar) |
+| TEAM-13 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
+| TEAM-14 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
+| TEAM-15 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
+| TEAM-16 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-17 | pendiente |
 | TEAM-18 | pendiente |
 | TEAM-19 | pendiente |
