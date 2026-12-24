@@ -5,6 +5,7 @@ import { IconPreview } from "./components/IconPreview";
 import { InlineMessagePreview } from "./components/InlineMessagePreview";
 import { NavigationPreview } from "./components/NavigationPreview";
 import { OtpInputPreview } from "./components/OtpInputPreview";
+import { SkeletonPreview } from "./components/SkeletonPreview";
 import { TextFieldPreview } from "./components/TextFieldPreview";
 
 export const previews = {
@@ -15,6 +16,7 @@ export const previews = {
   InlineMessage: InlineMessagePreview,
   Navigation: NavigationPreview,
   OtpInput: OtpInputPreview,
+  Skeleton: SkeletonPreview,
   TextField: TextFieldPreview,
 };
 

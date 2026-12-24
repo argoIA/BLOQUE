@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { SignOutButton } from "@/app/login/components/SignOutButton";
 import { SessionFooter } from "@/app/onboarding/components/SessionFooter";
 import { readProgress } from "@/app/onboarding/progress";
+import { shortName } from "@/lib/shortName";
 import { readSession } from "@/lib/supabase/server";
 import { acceptInvitation, requestCode, switchAccount } from "../actions";
 import { AcceptInvitation } from "../components/AcceptInvitation";
@@ -69,7 +70,7 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
   if (!profile) redirect(`/invitations/${id}/profile`);
 
   return (
-    <InvitationScreen question={`Hola, ${profile.firstName} ${profile.lastName}`}>
+    <InvitationScreen question={`Hola, ${shortName(profile.firstName, profile.lastName)}`}>
       <p className={text}>
         <strong className="font-semibold">{businessName}</strong> te invita a ser parte de su empresa como{" "}
         <strong className="font-semibold">{roleNames[role]}</strong>.

@@ -101,6 +101,7 @@ Propios, de trazo, como un dibujo técnico.
 
 ## Movimiento
 - En el menú, la marca de la sección actual se desliza hasta la nueva, en vertical y en horizontal. Tarda 250 ms a la de al lado y 50 ms más por cada sección de distancia, con la curva `cubic-bezier(0.4, 0, 0.2, 1)`.
+- Mientras carga una página, el menú y la cabecera siguen ahí, y lo que falta se dibuja en gris con su mismo tamaño (`Skeleton`). Lo que ya se sabe, como el título, se muestra desde el principio.
 - Con movimiento reducido, los cambios son inmediatos.
 
 ## Logo
