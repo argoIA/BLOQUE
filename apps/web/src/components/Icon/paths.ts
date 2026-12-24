@@ -28,6 +28,7 @@ export const iconPaths = {
     { d: "M18 15h1.5l2.5 2.25V20" },
   ],
   user: [{ d: "M8.5 4.5h7v7h-7Z" }, { d: "M4 20.5v-3l3-2.5h10l3 2.5v3" }],
+  "sign-out": [{ d: "M12 4H4.5v16H12" }, { d: "M9.5 12H19", butt: true }, { d: "M15.5 7.5 20 12l-4.5 4.5" }],
   plus: [{ d: "M12 4.5v15M4.5 12h15" }],
   minus: [{ d: "M4.5 12h15" }],
 } satisfies Record<string, IconPath[]>;

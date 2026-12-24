@@ -21,7 +21,7 @@ En código los colores se usan por su papel, nunca por su nombre: `bg-action`, n
 | `action` · `action-hover` · `action-active` · `action-disabled` | Grafito · Grafito claro · Tinta · Línea |
 | `on-action` · `on-action-disabled` | Blanco · Texto secundario |
 | `focus` | Grafito |
-| `danger` | El rojo de error, en botones que cierran, eliminan o dan de baja |
+| `danger` | El rojo de error, en botones que eliminan o dan de baja. Cerrar sesión va en neutro |
 | `error` · `warning` · `success` · `pending` · `to-send` | Colores de estado |
 | `profile-*` · `on-profile` | Color de perfil · Blanco |
 
