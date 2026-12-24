@@ -3,7 +3,7 @@ import { isEmail } from "@/lib/email";
 import { sessionCookie } from "@/lib/supabase/config";
 
 const name = "bloque-login";
-const path = "/login";
+const path = "/";
 
 export async function savePendingLogin(email: string, sentAt: number) {
   const store = await cookies();

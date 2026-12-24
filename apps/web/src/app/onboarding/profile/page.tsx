@@ -12,8 +12,8 @@ export default async function ProfilePage() {
   const session = await readSession();
   if (!session) redirect("/login");
 
-  const { profile, next } = await readProgress(session.token);
-  if (next === "/app") redirect(next);
+  const { profile, businesses, next } = await readProgress(session.token);
+  if (businesses.length > 0) redirect(next);
 
   return (
     <OnboardingScreen

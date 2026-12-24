@@ -50,9 +50,9 @@ Se construye por módulos, en este orden. Ahora se hacen del 1 al 3. Del 4 al 6 
 - Ningún dueño le quita el rol ni el acceso a otro: cada dueño renuncia desde su propia sesión. (**A**)
 
 ## Operación de ejemplo
-María registra "Distribuidora Caracas" e invita a Luis, con su correo, como vendedor. Luis recibe "Distribuidora Caracas te invita como vendedor", entra con un código OTP y completa su nombre. Queda como vendedor activo.
+María registra "Distribuidora Caracas" e invita a Luis, con su correo, como vendedor. Luis recibe "Distribuidora Caracas te invita como vendedor", abre el enlace y acepta. Escribe el código OTP que le llega a ese mismo correo y completa su nombre. Queda como vendedor activo.
 
-**Cuando sale mal:** Luis entra con otro correo. No puede aceptar, y ve que la invitación es para el correo al que se envió.
+**Cuando sale mal:** Luis abre el enlace con otra cuenta abierta. No puede aceptar con ella: ve para qué correo es la invitación y cambia de cuenta.
 
 ## Diferencia
 **H:** pensado para quien vende fresco a cadenas, con cobro lento, devoluciones y merma. Los competidores que leímos se centran en bebidas y camiones. El módulo 1 no diferencia el producto: lo tiene cualquier sistema.
@@ -69,7 +69,6 @@ La primera versión **no emite facturas (A)**. Emitirlas exigirá un medio autor
 Todo es **P**:
 - Emitir facturas: depende de un proveedor autorizado. La facturación electrónica va después del MVP (**A**).
 - Permisos editables por vendedor: bastan dos roles hasta que alguien lo pida. Después del MVP, probablemente habrá un rol de contable, con acceso a las finanzas y no a los usuarios (**H**).
-- Pantalla para cambiar de negocio: el modelo lo permite, la interfaz puede esperar.
 - Otros tipos de negocio: primero, distribución.
 
 ## Negocio

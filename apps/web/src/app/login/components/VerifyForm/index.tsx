@@ -12,7 +12,16 @@ import { notices, type Notice } from "./notices";
 
 const codeLength = 6;
 
-export function VerifyForm({ email, initialSeconds }: { email: string; initialSeconds: number }) {
+type VerifyFormProps = {
+  email: string;
+  initialSeconds: number;
+  back?: { href: string; label: string };
+  afterVerify?: () => Promise<string>;
+};
+
+const changeEmail = { href: "/login", label: "Cambiar correo" };
+
+export function VerifyForm({ email, initialSeconds, back = changeEmail, afterVerify }: VerifyFormProps) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [code, setCode] = useState("");
@@ -35,9 +44,9 @@ export function VerifyForm({ email, initialSeconds }: { email: string; initialSe
       const result = await verifyCode(value).catch((): VerifyResult => "failed");
       if (result === "verified") {
         setVerified(true);
-        router.replace("/onboarding");
+        router.replace(afterVerify ? await afterVerify().catch(() => back.href) : "/onboarding");
       } else if (result === "missing-email") {
-        router.replace("/login");
+        router.replace(back.href);
       } else if (result === "rejected") {
         setError("Ese código no es correcto o ya venció. Revísalo o pide uno nuevo.");
         focusCode();
@@ -73,8 +82,8 @@ export function VerifyForm({ email, initialSeconds }: { email: string; initialSe
 
   return (
     <form ref={form} method="post" noValidate onSubmit={handleSubmit} className="flex flex-col">
-      <Button variant="ghost" icon="arrow-left" className="mt-0.5 mb-5" onClick={() => router.push("/login")}>
-        Cambiar correo
+      <Button variant="ghost" icon="arrow-left" className="mt-0.5 mb-5" onClick={() => router.push(back.href)}>
+        {back.label}
       </Button>
       <OtpInput
         label="Código"

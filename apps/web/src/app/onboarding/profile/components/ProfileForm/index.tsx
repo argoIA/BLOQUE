@@ -9,7 +9,13 @@ import { InlineMessage } from "@/components/InlineMessage";
 import { TextField } from "@/components/TextField";
 import { saveProfile, type ProfileInput, type SaveResult } from "../../actions";
 
-export function ProfileForm({ initial }: { initial: ProfileInput }) {
+type ProfileFormProps = {
+  initial: ProfileInput;
+  submitLabel?: string;
+  afterSave?: () => Promise<string>;
+};
+
+export function ProfileForm({ initial, submitLabel = "Continuar", afterSave }: ProfileFormProps) {
   const router = useRouter();
   const [profile, setProfile] = useState(initial);
   const [missing, setMissing] = useState({ firstName: false, lastName: false });
@@ -40,10 +46,15 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
 
     setStatus(null);
     startTransition(async () => {
-      const result = await saveProfile(profile).catch((): SaveResult => "failed");
-      setStatus(result);
-      if (result === "saved") router.push("/onboarding");
-      if (result === "signed-out") router.replace("/login");
+      try {
+        const result = await saveProfile(profile);
+        const next = result === "saved" && afterSave ? await afterSave() : "/onboarding";
+        setStatus(result);
+        if (result === "saved") router.push(next);
+        if (result === "signed-out") router.replace("/login");
+      } catch {
+        setStatus("failed");
+      }
     });
   }
 
@@ -98,7 +109,7 @@ export function ProfileForm({ initial }: { initial: ProfileInput }) {
         )}
       </div>
       <Button type="submit" loading={saving}>
-        {saving ? "Guardando…" : failed ? "Reintentar" : "Continuar"}
+        {saving ? "Guardando…" : failed ? "Reintentar" : submitLabel}
       </Button>
     </form>
   );

@@ -3,7 +3,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { requireSession } from "../../lib/session.ts";
 import { acceptanceSchema } from "./invitation.ts";
-import { acceptInvitation, findReceivedInvitation, findReceivedInvitations } from "./received-invitations.repository.ts";
+import { acceptInvitation, findReceivedInvitations, previewInvitation } from "./received-invitations.repository.ts";
 
 const notFound = { error: { code: "not_found", message: "Not found" } };
 const wrongEmail = { error: { code: "wrong_email", message: "This invitation is for another email" } };
@@ -22,11 +22,10 @@ export const receivedInvitationsRoutes = new Hono()
   .get("/invitations", requireSession, async (c) => {
     return c.json({ invitations: await findReceivedInvitations(c.get("session")) }, 200);
   })
-  .get("/invitations/:id", requireSession, validId, async (c) => {
-    const result = await findReceivedInvitation(c.get("session"), c.req.valid("param").id);
+  .get("/invitations/:id", validId, async (c) => {
+    const result = await previewInvitation(c.req.valid("param").id);
 
     if (result === "not-found") return c.json(notFound, 404);
-    if (result === "wrong-email") return c.json(wrongEmail, 403);
     if (result === "not-valid") return c.json(notValid, 409);
     return c.json({ invitation: result }, 200);
   })

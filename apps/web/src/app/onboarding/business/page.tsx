@@ -13,8 +13,8 @@ export default async function BusinessPage() {
   const session = await readSession();
   if (!session) redirect("/login");
 
-  const { next } = await readProgress(session.token);
-  if (next !== "/onboarding/business") redirect(next);
+  const { profile, businesses, next } = await readProgress(session.token);
+  if (!profile || businesses.length > 0) redirect(next);
 
   return (
     <OnboardingScreen

@@ -7,8 +7,12 @@ export function supabaseFor(token: string) {
   });
 }
 
-export function supabaseAuth() {
+export function supabaseAnonymous() {
   return createClient(required("SUPABASE_URL"), required("SUPABASE_PUBLISHABLE_KEY"), {
     auth: { persistSession: false, autoRefreshToken: false },
-  }).auth;
+  });
+}
+
+export function supabaseAuth() {
+  return supabaseAnonymous().auth;
 }

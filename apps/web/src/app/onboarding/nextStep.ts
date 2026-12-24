@@ -1,4 +1,7 @@
-export function nextStep(profile: object | null, business: object | null) {
+type Identified = { id: string };
+
+export function nextStep(profile: object | null, business: Identified | null, invitation: Identified | null) {
   if (!profile) return "/onboarding/profile";
-  return business ? "/app" : "/onboarding/business";
+  if (business) return `/app/${business.id}`;
+  return invitation ? `/invitations/${invitation.id}` : "/onboarding/business";
 }

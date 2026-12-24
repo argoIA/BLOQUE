@@ -72,7 +72,7 @@ function Fields({ draftKey, initial }: { draftKey: string; initial: () => Busine
       setStatus(result);
       if (result === "created") {
         clearDrafts();
-        router.replace("/app");
+        router.replace(`/app/${business.id}`);
       }
       if (result === "signed-out") router.replace("/login");
       if (result === "profile-required") router.replace("/onboarding/profile");

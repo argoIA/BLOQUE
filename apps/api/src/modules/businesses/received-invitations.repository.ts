@@ -1,6 +1,6 @@
 import type { Session } from "../../lib/session.ts";
-import { supabaseFor } from "../../lib/supabase.ts";
-import type { AcceptedMember, ReceivedInvitation } from "./invitation.ts";
+import { supabaseAnonymous, supabaseFor } from "../../lib/supabase.ts";
+import type { AcceptedMember, InvitationPreview, ReceivedInvitation } from "./invitation.ts";
 
 type Refusal = "not-found" | "wrong-email" | "not-valid";
 type InvitationRow = {
@@ -26,18 +26,15 @@ export async function findReceivedInvitations({ token }: Session): Promise<Recei
   return (data as InvitationRow[]).map(toInvitation);
 }
 
-export async function findReceivedInvitation(
-  { token }: Session,
-  id: string,
-): Promise<ReceivedInvitation | Refusal> {
-  const { data, error } = await supabaseFor(token)
-    .rpc("find_received_invitation", { invitation_id: id })
-    .single<InvitationRow>();
+export async function previewInvitation(id: string): Promise<InvitationPreview | "not-found" | "not-valid"> {
+  const { data, error } = await supabaseAnonymous()
+    .rpc("preview_invitation", { invitation_id: id })
+    .single<Omit<InvitationRow, "expires_at"> & { email: string }>();
 
-  const refusal = error && refusals[error.code];
-  if (refusal) return refusal;
+  if (error?.code === "BQ002") return "not-found";
+  if (error?.code === "BQ007") return "not-valid";
   if (error) throw error;
-  return toInvitation(data);
+  return { id: data.id, businessName: data.business_name, email: data.email, role: data.role, status: data.status };
 }
 
 export async function acceptInvitation(

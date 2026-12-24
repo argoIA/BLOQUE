@@ -11,7 +11,8 @@
 | Una sola base de datos. Todo cliente, producto y pedido pertenece a un negocio | Simple de mantener, y cada dato tiene dueño | A |
 | El servidor sabe quién eres por la sesión, nunca por un dato que envíe el navegador | Si no, cualquiera podría hacerse pasar por otro | P |
 | Cada petición dice en qué negocio estás, y el servidor comprueba que seas miembro activo | Evita mezclar negocios | A |
-| El negocio va en la URL | Permite tener dos negocios en dos pestañas | P |
+| El negocio va en la URL | Se sabe siempre en cuál se está, y permite tener dos en dos pestañas | A |
+| La invitación se identifica por el id de su enlace, sin cookie ni cabecera. Sin sesión, ese enlace muestra solo negocio, rol, correo invitado y si sigue vigente | El enlace llega a ese correo y su id no se puede adivinar. Para aceptar hace falta el código | A |
 | Lo que no es de tu negocio responde "no encontrado" | No confirma que exista | A |
 | Todo lo que lleva un pedido es del mismo negocio que el pedido | María está en dos negocios y podría cruzarlos | P |
 | La base de datos repite el control (RLS): solo un miembro activo opera sobre los datos de su negocio | Protege si el código se equivoca | A |
