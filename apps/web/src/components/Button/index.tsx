@@ -29,7 +29,7 @@ const variants = {
     disabled: "text-content-disabled",
   },
   menu: {
-    idle: "min-h-14 w-full gap-2.5 rounded-b-sm px-4 text-base/[22px] font-medium focus-visible:-outline-offset-2!",
+    idle: "min-h-11 w-full gap-2.5 rounded-sm px-2 text-base/[22px] font-medium",
     enabled: "cursor-pointer text-content enabled:hover:bg-surface-muted enabled:active:bg-line",
     loading: "cursor-progress text-content",
     disabled: "text-content-disabled",

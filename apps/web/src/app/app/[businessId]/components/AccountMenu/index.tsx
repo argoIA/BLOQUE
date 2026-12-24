@@ -29,7 +29,9 @@ export function AccountMenu({ firstName, lastName, profileColor, email }: Accoun
           </p>
           <p className="mt-1 text-sm/5 wrap-anywhere text-content-muted">{email}</p>
         </div>
-        <SignOutButton variant="menu" icon="sign-out" />
+        <div className="p-4">
+          <SignOutButton variant="menu" icon="sign-out" />
+        </div>
       </div>
     </>
   );
