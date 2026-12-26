@@ -148,10 +148,10 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 
 ## Fuera de alcance
 - Rechazar una invitación. Quien no la quiere no la acepta, y caduca sola.
-- Emitir facturas: va después del MVP. Entonces los datos fiscales serán necesarios para facturar.
+- Emitir facturas: va después de la primera versión. Entonces los datos fiscales serán necesarios para facturar.
 - Comprobar el RIF con el SENIAT o impedir que dos negocios usen el mismo.
 - Reasignar los clientes de un vendedor que se va: va en `03-clients.md`.
-- Más roles, como contable. Se prevé añadirlos después del MVP.
+- Más roles, como contable. Se prevé añadirlos después de la primera versión.
 - Cambiar el correo de un usuario o eliminar su cuenta. Por ahora, solo se da de baja en un negocio.
 - Quitar a un dueño que perdió su correo o no quiere irse. Se resuelve a mano con soporte.
 

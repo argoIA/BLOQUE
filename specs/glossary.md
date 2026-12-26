@@ -16,7 +16,7 @@
 | Invitación | `Invitation` | `invitations` | Propuesta a un correo para unirse a un negocio con un rol. Guarda quién la envió | `Member`: solo existe cuando se acepta |
 | Cliente | `Client` | `clients` | La empresa que compra al negocio: un supermercado o un restaurante | `Business`: nuestro cliente |
 | Producto | `Product` | `products` | Lo que vende el negocio, con su precio actual en dólares | La línea del pedido, que guarda el precio de ese día |
-| Pedido | `Order` | `orders` | Lo que un cliente compra, con su autor. Nunca se borra | Factura: Bloque no la emite en el MVP |
+| Pedido | `Order` | `orders` | Lo que un cliente compra, con su autor. Nunca se borra | Factura: Bloque no la emite en la primera versión |
 | Línea del pedido | `OrderLine` | `order_lines` | Un producto del pedido, con cantidad y precio copiado | `Product` |
 | Ajuste | `OrderAdjustment` | `order_adjustments` | Corrige un pedido ya entregado, con nota | Editar el pedido |
 | Devolución | ajuste `return` | | Volvió mercancía | `correction`: se anotó mal y no volvió nada |

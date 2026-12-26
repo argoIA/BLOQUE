@@ -122,4 +122,4 @@ BLOQUE en mayúsculas, con un bloque en lugar de la O. El bloque solo es el icon
 - **Marca registrada:** nadie la ha buscado. Un cubo es una forma común en tecnología, así que hay que consultar el nombre y el símbolo antes de usarlos en público.
 
 ## Prueba final
-- **A pleno sol:** cuando los vendedores usen el MVP en la calle, con sus teléfonos, preguntarles si leen bien letras y colores. No bloquea el diseño ni el código.
+- **A pleno sol:** cuando los vendedores usen la primera versión en la calle, con sus teléfonos, preguntarles si leen bien letras y colores. No bloquea el diseño ni el código.

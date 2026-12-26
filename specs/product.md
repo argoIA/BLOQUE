@@ -4,7 +4,23 @@
 > **A** = acordado con Andrés · **P** = propuesta sin confirmar · **H** = hipótesis por validar con un cliente real.
 
 ## TL;DR
-Bloque es un sistema administrativo para negocios. Empieza por las distribuidoras de Venezuela y después seguirá con Latinoamérica. El caso base es All Fresco, una marca de ajo que vende a supermercados y empieza con restaurantes. El dolor más probable es no saber quién debe, cuánto y por qué un pago no cuadra (**H**). Construimos primero la base: negocio, equipo, productos, clientes y pedidos.
+Bloque será un sistema administrativo inteligente basado en agentes: ellos preparan el trabajo y la persona lo revisa y lo acepta. La primera versión va sin agentes, que llegan como segunda capa. Empieza por las distribuidoras de Venezuela y después seguirá con Latinoamérica. El caso base es All Fresco, una marca de ajo que vende a supermercados y empieza con restaurantes. El dolor más probable es no saber quién debe, cuánto y por qué un pago no cuadra (**H**). Construimos primero la base: negocio, equipo, productos, clientes y pedidos.
+
+## Visión
+**El trabajo de la persona es decidir, no escribir.** Queremos que pase el 90 % de su tiempo en Bloque viendo reportes y aceptando lo que los agentes prepararon. No siempre se podrá: lo que un agente no resuelva se hace a mano. (**A**)
+
+| Capa | Qué es | Cuándo |
+|---|---|---|
+| 1. Sistema | Los módulos de la primera versión, usados a mano | Ahora (**A**) |
+| 2. Agentes | Preparan el trabajo sobre esos mismos módulos, y la persona acepta, corrige o rechaza | Más adelante (**A**) |
+
+La primera versión es sencilla en alcance, no en calidad: todo lo que se construye va a producción y tiene que funcionar muy bien. (**A**)
+
+**Qué prepararán los agentes (A)**, sin orden ni fecha. Cada uno tendrá su spec:
+- **Carga:** productos y clientes a partir de un Excel o una foto.
+- **Pedidos:** un pedido a partir de un texto, un audio o una foto.
+- **Cobranza:** qué deuda cubre un pago y el recordatorio para quien debe.
+- **Reportes:** qué pasó, qué no cuadra y qué conviene decidir.
 
 ## Problema
 Todo es **H** hasta hablar con All Fresco:
@@ -55,6 +71,8 @@ María registra "Distribuidora Caracas" e invita a Luis, con su correo, como ven
 **Cuando sale mal:** Luis abre el enlace con otra cuenta abierta. No puede aceptar con ella: ve para qué correo es la invitación y cambia de cuenta.
 
 ## Diferencia
+**La visión (A):** la persona acepta trabajo ya preparado, en vez de cargarlo a mano. Llega con la segunda capa: la primera versión todavía no se diferencia por esto.
+
 **H:** pensado para quien vende fresco a cadenas, con cobro lento, devoluciones y merma. Los competidores que leímos se centran en bebidas y camiones. El módulo 1 no diferencia el producto: lo tiene cualquier sistema.
 
 ## Reglas del país
@@ -66,9 +84,10 @@ La primera versión **no emite facturas (A)**. Emitirlas exigirá un medio autor
 | Usuario, Negocio, Miembro, Invitación, Producto | Cliente que es otra empresa, con sucursales, crédito y entregas |
 
 ## Fuera de alcance
-Todo es **P**:
-- Emitir facturas: depende de un proveedor autorizado. La facturación electrónica va después del MVP (**A**).
-- Permisos editables por vendedor: bastan dos roles hasta que alguien lo pida. Después del MVP, probablemente habrá un rol de contable, con acceso a las finanzas y no a los usuarios (**H**).
+De la primera versión. Todo es **P**, salvo lo marcado:
+- Agentes: son la segunda capa (**A**).
+- Emitir facturas: depende de un proveedor autorizado. La facturación electrónica va después de la primera versión (**A**).
+- Permisos editables por vendedor: bastan dos roles hasta que alguien lo pida. Después de la primera versión, probablemente habrá un rol de contable, con acceso a las finanzas y no a los usuarios (**H**).
 - Otros tipos de negocio: primero, distribución.
 
 ## Negocio
@@ -77,11 +96,12 @@ Todo es **P**:
 - **Métrica de éxito:** sin definir.
 
 ## Riesgos e hipótesis
-| Hipótesis | Si es falsa | Qué veríamos en el MVP |
+| Hipótesis | Si es falsa | Qué veríamos en la primera versión |
 |---|---|---|
 | Cobrar y cuadrar pagos es el dolor principal | Hay que buscar otro dolor antes del módulo 6 | El dueño no mira quién le debe |
 | Pagarían por saber quién debe y cuánto | No hay producto que vender | Lo usan gratis, pero no pagan |
 | Las distribuidoras pequeñas tienen vendedores que usarían la app | El módulo 1 se queda solo con el dueño | Nadie envía invitaciones |
+| La gente confía en lo que prepara un agente y lo acepta | La segunda capa no ahorra tiempo | No se ve todavía: se prueba con el primer agente |
 
 ## Preguntas abiertas
 - ¿El chofer y administración necesitan su propio rol?

@@ -1,6 +1,6 @@
 # Bloque
 
-Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuela.
+Sistema administrativo inteligente para negocios. Empieza por las distribuidoras de Venezuela. Visión: los agentes preparan el trabajo y la persona lo acepta. Son una segunda capa: la primera versión va sin ellos.
 
 ## Dónde está cada cosa
 | Busco | Voy a |
@@ -31,7 +31,8 @@ Sistema administrativo para negocios. Empieza por las distribuidoras de Venezuel
 - Máximo 200 líneas por archivo. Sin comentarios. Componentes agnósticos en `components/`: uno por carpeta en PascalCase con su `index.tsx` (`components/Button/index.tsx`). El nombre en PascalCase lo comprueba ESLint.
 - Colores por su token semántico (`bg-action`), nunca por su valor ni por el nombre de la marca.
 - Siempre `pnpm`, nunca `npm`.
-- Hasta tener un MVP estable, todo se commitea en `main`, sin ramas.
+- No es un MVP: la primera versión es sencilla en alcance, no en calidad. Todo va a producción.
+- Hasta que la primera versión sea estable, todo se commitea en `main`, sin ramas.
 - Antes de escribir código de Next.js, lee su guía en `apps/web/node_modules/next/dist/docs/`.
 - Nada de "Fuera de alcance", dependencias nuevas ni cambios en remoto sin preguntar.
 - Respuestas en TL;DR.

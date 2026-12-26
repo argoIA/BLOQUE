@@ -25,7 +25,7 @@
 | Cada cliente tiene un vendedor asignado. La lista del vendedor se calcula | Un solo sitio que actualizar | P |
 | Si un vendedor se va, sus clientes pasan a otro. Si el dueño no elige, pasan a él | Ningún cliente queda sin atender | A, y P el reparto por defecto |
 | Quien recibe un cliente ve sus pedidos anteriores. El autor de cada pedido no cambia | Necesita el historial, y lo vendido es historia | P |
-| El vendedor no cambia precios ni hace descuentos | Descuentos fuera del MVP | P los precios, A los descuentos |
+| El vendedor no cambia precios ni hace descuentos | Descuentos fuera de la primera versión | P los precios, A los descuentos |
 
 ### 3. Dinero
 | Decisión | Por qué | |
@@ -60,7 +60,18 @@
 | Confirmar un pedido y apartar su mercancía es una sola operación: ocurren las dos o ninguna | Dos pedidos no pueden llevarse las mismas cajas | P |
 | El identificador de lo creado se genera en el dispositivo | Si se envía dos veces, se guarda uno solo | P |
 
-### 6. Lo demás
+### 6. Preparados para los agentes
+Los agentes son la segunda capa ([visión](product.md)). Ahora no se construye nada para ellos, solo se evita cerrarles el paso:
+
+| Decisión | Por qué | |
+|---|---|---|
+| **Desde ahora:** todo lo que se puede hacer en una pantalla se puede hacer por la API, y las reglas viven en el servidor | Un agente usará las mismas operaciones que una persona, sin reglas duplicadas | A |
+| **Con los agentes:** el agente propone y una persona acepta antes de tocar dinero, inventario o escribir a un cliente | Un error de la IA no llega solo a los datos ni al cliente | A |
+| **Con los agentes:** actúa con los permisos de quien lo usa, y queda registrado qué propuso y quién lo aceptó | El vendedor no ve más por usar un agente, y se puede explicar después | A |
+| **Con los agentes:** las cuentas las hace el código, nunca la IA | Un importe tiene que ser exacto | A |
+| **Con los agentes:** si la IA falla, todo se puede hacer a mano | El negocio no se para | A |
+
+### 7. Lo demás
 Todo es **P**:
 
 | Pregunta | Decisión | Qué nos haría cambiarla |
