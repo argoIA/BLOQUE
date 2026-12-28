@@ -24,6 +24,8 @@
   --color-focus: #2b2f33;
   --color-error: #b3261e;
   --color-danger: #b3261e;
+  --color-danger-hover: #c23a31;
+  --color-danger-active: #8c1d17;
   --color-warning: #774800;
   --color-success: #0b6e3a;
   --color-pending: #5b6167;
@@ -44,6 +46,10 @@ body {
 
 html:has(nav[data-floating]) {
   scroll-padding-bottom: 7rem;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 :focus-visible {

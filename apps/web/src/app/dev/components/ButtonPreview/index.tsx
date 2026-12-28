@@ -13,6 +13,30 @@ export function ButtonPreview() {
       <State name="primary · loading">
         <Button loading>Enviando código…</Button>
       </State>
+      <State name="primary · md">
+        <Button size="md">Reenviar</Button>
+      </State>
+      <State name="danger">
+        <Button variant="danger">Dar de baja</Button>
+      </State>
+      <State name="danger · loading">
+        <Button variant="danger" loading>
+          Guardando…
+        </Button>
+      </State>
+      <State name="secondary">
+        <Button variant="secondary">Corregir correo</Button>
+      </State>
+      <State name="secondary · lg">
+        <Button variant="secondary" size="lg" icon="arrow-left">
+          Volver
+        </Button>
+      </State>
+      <State name="secondary · disabled">
+        <Button variant="secondary" disabled>
+          Corregir correo
+        </Button>
+      </State>
       <State name="menu">
         <Button variant="menu" icon="sign-out">Cerrar sesión</Button>
       </State>

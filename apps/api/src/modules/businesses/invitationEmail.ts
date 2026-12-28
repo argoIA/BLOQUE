@@ -1,12 +1,12 @@
 import type { Mail } from "../../lib/mail.ts";
-import type { Invitation } from "./invitation.ts";
+import type { NewInvitation } from "./invitation.ts";
 
 const roleNames = { owner: "dueño", seller: "vendedor" };
 const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (character) => entities[character] ?? character);
 
-export function invitationEmail(invitation: Invitation, businessName: string, webUrl: string): Mail {
+export function invitationEmail(invitation: NewInvitation, businessName: string, webUrl: string): Mail {
   const title = `${businessName} te invita como ${roleNames[invitation.role]}`;
   const link = `${webUrl}/invitations/${invitation.id}`;
   const instructions = `Entra con este correo: ${invitation.email}. La invitación vence en 7 días.`;

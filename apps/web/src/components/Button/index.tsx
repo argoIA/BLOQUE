@@ -5,39 +5,67 @@ import { BlockLoader } from "@/components/BlockLoader";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/components/Icon/paths";
 
+type Size = "md" | "lg";
+
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "ghost" | "menu";
+  variant?: "primary" | "danger" | "secondary" | "ghost" | "menu";
+  size?: Size;
   loading?: boolean;
   icon?: IconName;
 };
 
-const base = "inline-flex items-center";
+const base = "inline-flex items-center rounded-sm";
+
+const boxes: Record<Size, string> = {
+  md: "min-h-12 justify-center gap-2 px-4 text-base/[22px]",
+  lg: "min-h-15 w-full justify-center gap-2.5 px-4 text-lg/[26px]",
+};
 
 const variants = {
   primary: {
-    idle: "h-15 w-full justify-center rounded-sm gap-2.5 text-lg/[26px] font-semibold",
+    size: "lg",
+    idle: "font-semibold forced-colors:border",
     enabled:
       "cursor-pointer bg-action text-on-action enabled:hover:bg-action-hover enabled:active:translate-y-px enabled:active:bg-action-active",
     loading: "cursor-progress bg-action text-on-action",
     disabled: "bg-action-disabled text-on-action-disabled",
   },
+  danger: {
+    size: "lg",
+    idle: "font-semibold forced-colors:border",
+    enabled:
+      "cursor-pointer bg-danger text-on-action enabled:hover:bg-danger-hover enabled:active:translate-y-px enabled:active:bg-danger-active",
+    loading: "cursor-progress bg-danger text-on-action",
+    disabled: "bg-action-disabled text-on-action-disabled",
+  },
+  secondary: {
+    size: "md",
+    idle: "border bg-surface font-medium",
+    enabled:
+      "cursor-pointer border-line-strong text-content enabled:hover:bg-surface-muted enabled:hover:text-action-hover enabled:active:bg-line",
+    loading: "cursor-progress border-line-strong text-content",
+    disabled: "border-line text-content-disabled",
+  },
   ghost: {
-    idle: "-ml-2 min-h-11 self-start rounded-sm gap-1.5 px-2 text-base/[22px] font-medium",
+    size: null,
+    idle: "-ml-2 min-h-11 self-start gap-1.5 px-2 text-base/[22px] font-medium",
     enabled:
       "cursor-pointer text-content underline underline-offset-3 enabled:hover:bg-surface-muted enabled:hover:text-action-hover enabled:active:bg-line",
     loading: "cursor-progress text-content underline underline-offset-3",
     disabled: "text-content-disabled",
   },
   menu: {
-    idle: "min-h-11 w-full gap-2.5 rounded-sm px-2 text-base/[22px] font-medium",
+    size: null,
+    idle: "min-h-11 w-full gap-2.5 px-2 text-base/[22px] font-medium",
     enabled: "cursor-pointer text-content enabled:hover:bg-surface-muted enabled:active:bg-line",
     loading: "cursor-progress text-content",
     disabled: "text-content-disabled",
   },
-};
+} as const;
 
 export function Button({
   variant = "primary",
+  size,
   loading = false,
   disabled = false,
   icon,
@@ -48,6 +76,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const style = variants[variant];
+  const box = style.size ? boxes[size ?? style.size] : "";
   const look = loading ? style.loading : disabled ? style.disabled : style.enabled;
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
@@ -62,7 +91,7 @@ export function Button({
       aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
       onClick={handleClick}
-      className={`${base} ${style.idle} ${look} ${className}`}
+      className={`${base} ${box} ${style.idle} ${look} ${className}`}
       {...props}
     >
       {loading ? <BlockLoader /> : icon && <Icon name={icon} size={18} />}

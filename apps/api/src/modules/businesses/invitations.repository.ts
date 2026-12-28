@@ -1,39 +1,60 @@
 import type { Session } from "../../lib/session.ts";
 import { supabaseFor } from "../../lib/supabase.ts";
-import type { Invitation, NewInvitation } from "./invitation.ts";
+import type { InvitationResult, NewInvitation, PendingInvitation } from "./invitation.ts";
 
 type Refusal = "not-found" | "owner-required";
-type Invited = { invitation: Invitation; businessName: string; renewed: boolean };
+type SavedInvitation = NewInvitation & {
+  businessName: string;
+  outcome: "to_send" | Exclude<InvitationResult["outcome"], "failed">;
+};
+type SavedRow = Omit<SavedInvitation, "businessName"> & { business_name: string };
+type PendingRow = Pick<PendingInvitation, "id" | "email" | "role"> & { expires_at: string; emailed_at: string | null };
 
-export type InviteResult = Invited | Refusal | "already-member";
 export type CancelResult = "cancelled" | Refusal | "already-accepted";
 
-export async function inviteMember(
+const refusals: Record<string, Refusal> = { BQ002: "not-found", BQ003: "owner-required" };
+
+export async function findInvitations({ token }: Session, businessId: string): Promise<PendingInvitation[] | Refusal> {
+  const { data, error } = await supabaseFor(token).rpc("find_invitations", { target_business_id: businessId });
+
+  const refusal = error && refusals[error.code];
+  if (refusal) return refusal;
+  if (error) throw error;
+  return (data as PendingRow[]).map((row) => ({
+    id: row.id,
+    email: row.email,
+    role: row.role,
+    expiresAt: row.expires_at,
+    emailed: row.emailed_at !== null,
+  }));
+}
+
+export async function saveInvitations(
   { token }: Session,
   businessId: string,
-  { email, role }: NewInvitation,
-): Promise<InviteResult> {
-  const { data, error } = await supabaseFor(token)
-    .rpc("invite_member", { target_business_id: businessId, invited_email: email, invited_role: role })
-    .single<{
-      id: string;
-      email: string;
-      role: Invitation["role"];
-      expires_at: string;
-      business_name: string;
-      renewed: boolean;
-    }>();
+  invitations: NewInvitation[],
+): Promise<SavedInvitation[] | Refusal> {
+  const { data, error } = await supabaseFor(token).rpc("invite_members", {
+    target_business_id: businessId,
+    new_invitations: invitations,
+  });
 
-  if (error?.code === "BQ002") return "not-found";
-  if (error?.code === "BQ003") return "owner-required";
-  if (error?.code === "BQ004") return "already-member";
+  const refusal = error && refusals[error.code];
+  if (refusal) return refusal;
   if (error) throw error;
+  return (data as SavedRow[]).map((row) => ({
+    id: row.id,
+    email: row.email,
+    role: row.role,
+    businessName: row.business_name,
+    outcome: row.outcome,
+  }));
+}
 
-  return {
-    invitation: { id: data.id, email: data.email, role: data.role, expiresAt: data.expires_at },
-    businessName: data.business_name,
-    renewed: data.renewed,
-  };
+export async function markEmailed({ token }: Session, businessId: string, ids: string[]) {
+  await supabaseFor(token)
+    .rpc("mark_invitations_emailed", { target_business_id: businessId, invitation_ids: ids })
+    .throwOnError();
 }
 
 export async function cancelInvitation(
@@ -46,8 +67,8 @@ export async function cancelInvitation(
     invitation_id: invitationId,
   });
 
-  if (error?.code === "BQ002") return "not-found";
-  if (error?.code === "BQ003") return "owner-required";
+  const refusal = error && refusals[error.code];
+  if (refusal) return refusal;
   if (error?.code === "BQ005") return "already-accepted";
   if (error) throw error;
   return "cancelled";

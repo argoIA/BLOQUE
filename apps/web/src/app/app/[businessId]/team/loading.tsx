@@ -4,10 +4,13 @@ import { PageTitle } from "../components/PageTitle";
 export default function TeamLoading() {
   return (
     <>
-      <PageTitle>Equipo</PageTitle>
-      <div role="status" className="mt-2 flex h-6.5 items-center">
+      <div className="lg:flex lg:h-15 lg:items-center">
+        <PageTitle>Equipo</PageTitle>
+      </div>
+      <div role="status" className="mt-8">
         <span className="sr-only">Cargando…</span>
-        <Skeleton className="h-4 w-105" />
+        <Skeleton className="h-7 w-40" />
+        <Skeleton className="mt-4 h-73 w-full" />
       </div>
     </>
   );

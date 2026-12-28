@@ -74,17 +74,20 @@ Gestionar es editar el negocio, invitar, cancelar invitaciones, cambiar roles y 
 Nadie edita el nombre de otra persona, tampoco el dueño.
 
 ### TEAM-31 · Los miembros de un negocio se ven entre ellos
-Ven el nombre y el color de perfil de los demás, sea cual sea su rol. Lo que se limita por rol es el acceso a los módulos.
+Ven el nombre, el correo, el rol y el color de perfil de los demás, sea cual sea su rol. Las invitaciones solo las ve un dueño. Lo que se limita por rol es el acceso a los módulos.
 
 ## Reglas: invitar
 
 ### TEAM-11 · Invitar exige correo y rol
-El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio invita y con qué rol. El correo se compara sin distinguir mayúsculas. Si el correo no se pudo enviar, la invitación queda guardada, se avisa al dueño y puede volver a invitar.
+El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio invita y con qué rol. El correo se compara sin distinguir mayúsculas. Si el correo no se pudo enviar, la invitación queda guardada como "No se pudo enviar" y el dueño puede reenviarla o cancelarla.
 
 ### TEAM-12 · La invitación caduca a los 7 días
 
-### TEAM-13 · Volver a invitar a un correo con invitación vigente reenvía la misma
-Conserva su rol, y los 7 días vuelven a empezar. Para cambiar el rol, se cancela y se invita de nuevo.
+### TEAM-37 · Se puede invitar a varias personas a la vez
+Hasta 100, cada una con su rol. Antes de enviar se confirman los correos y los roles. Si falla un correo, los demás se envían igual. Repetir el envío no duplica invitaciones. Si un dominio parece mal escrito, como `gmial.com`, se avisa y se deja enviar.
+
+### TEAM-13 · A un correo con invitación vigente no se le envía otra
+Se avisa al dueño, y la invitación sigue igual. Solo se reenvían las caducadas y las que no se pudieron enviar: conservan su rol, y los 7 días vuelven a empezar. Para cambiar el rol, se cancela y se invita de nuevo.
 
 ### TEAM-14 · No se invita a quien ya es miembro activo
 No se envía nada y se avisa al dueño.
@@ -93,7 +96,7 @@ No se envía nada y se avisa al dueño.
 La anterior no vuelve a ser válida.
 
 ### TEAM-16 · Solo se cancela una invitación pendiente
-Una aceptada no se cancela: se da de baja al miembro.
+Una aceptada no se cancela: se da de baja al miembro. Una caducada ya no sirve, así que la pantalla solo ofrece reenviarla.
 
 ## Reglas: aceptar
 
@@ -166,31 +169,32 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
 | TEAM-07 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-08 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
-| TEAM-09 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` (invitar y cancelar; falta editar el negocio, cambiar roles y dar de baja) |
+| TEAM-09 | `supabase/migrations/20261224120000_invite_members.sql`, `supabase/migrations/20261228191000_invite_several_members.sql`, `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` (falta editar el negocio) |
 | TEAM-10 | `supabase/migrations/20261223210000_add_profile_to_users.sql`, `apps/api/src/lib/session.ts`, `apps/api/src/modules/users/` |
-| TEAM-11 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/`, `apps/api/src/lib/mail.ts` (falta la pantalla y el envío en producción) |
-| TEAM-12 | `supabase/migrations/20261224120000_invite_members.sql`, `supabase/migrations/20261224180000_accept_invitations.sql` |
-| TEAM-13 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
-| TEAM-14 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
-| TEAM-15 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
-| TEAM-16 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/` |
+| TEAM-11 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/api/src/lib/mail.ts`, `apps/web/src/app/app/[businessId]/team/` (falta el envío en producción) |
+| TEAM-12 | `supabase/migrations/20261228191000_invite_several_members.sql`, `supabase/migrations/20261224180000_accept_invitations.sql` |
+| TEAM-13 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
+| TEAM-14 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
+| TEAM-15 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
+| TEAM-16 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-17 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-18 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `supabase/config.jsonc` (`enable_confirmations`), `apps/web/src/app/invitations/` |
 | TEAM-19 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/`, `supabase/migrations/20261224210000_preview_invitations.sql` |
 | TEAM-20 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
-| TEAM-21 | pendiente |
-| TEAM-22 | pendiente |
+| TEAM-21 | `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
+| TEAM-22 | `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-23 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/` |
-| TEAM-24 | pendiente |
+| TEAM-24 | `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-25 | `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` (falta la pantalla para completarlos después) |
 | TEAM-26 | `apps/web/src/app/onboarding/business/taxId.ts` |
-| TEAM-27 | pendiente |
-| TEAM-28 | pendiente |
+| TEAM-27 | `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
+| TEAM-28 | `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-29 | `apps/web/src/proxy.ts`, `apps/web/src/lib/supabase/` |
 | TEAM-30 | `apps/web/src/components/Avatar/`, `apps/web/src/components/AvatarColorPicker/`, `apps/web/src/app/onboarding/profile/`, `apps/api/src/modules/users/`, `supabase/migrations/20261223210000_add_profile_to_users.sql` |
-| TEAM-31 | pendiente |
+| TEAM-31 | `supabase/migrations/20261228190000_list_team.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-32 | `apps/web/src/app/onboarding/nextStep.ts`, `apps/web/src/app/onboarding/progress.ts`, `apps/web/src/app/app/`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-33 | `apps/web/src/lib/drafts.ts`, `apps/web/src/app/onboarding/business/businessDraft.ts`, `apps/web/src/app/login/components/SignOutButton/` |
 | TEAM-34 | `supabase/migrations/20261224210000_preview_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-35 | `apps/web/src/app/app/`, `apps/web/src/app/onboarding/nextStep.ts` (falta la lista para elegir; por ahora se entra al más antiguo) |
-| TEAM-36 | `apps/web/src/components/Navigation/`, `apps/web/src/app/app/[businessId]/` (falta el contenido de Equipo) |
+| TEAM-36 | `apps/web/src/components/Navigation/`, `apps/web/src/app/app/[businessId]/` |
+| TEAM-37 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |

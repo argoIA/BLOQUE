@@ -21,7 +21,7 @@ En código los colores se usan por su papel, nunca por su nombre: `bg-action`, n
 | `action` · `action-hover` · `action-active` · `action-disabled` | Grafito · Grafito claro · Tinta · Línea |
 | `on-action` · `on-action-disabled` | Blanco · Texto secundario |
 | `focus` | Grafito |
-| `danger` | El rojo de error, en botones que eliminan o dan de baja. Cerrar sesión va en neutro |
+| `danger` · `danger-hover` · `danger-active` | El rojo de error, solo en el botón final que le quita el acceso a alguien o borra datos. Los cambios de rol van en oscuro con un aviso ámbar. Cancelar una invitación o un pedido, cerrar sesión y las opciones que solo abren una confirmación van sin rojo |
 | `error` · `warning` · `success` · `pending` · `to-send` | Colores de estado |
 | `profile-*` · `on-profile` | Color de perfil · Blanco |
 

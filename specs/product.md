@@ -57,7 +57,7 @@ Se construye por módulos, en este orden. Ahora se hacen del 1 al 3. Del 4 al 6 
 - Se entra con correo y un código OTP, sin contraseña. (**A**)
 - Al aceptar la invitación se crea el Miembro activo. Si la persona no tenía cuenta, también se crea su Usuario. (**A**)
 - La invitación solo la acepta el correo invitado. (**A**)
-- Caduca a los 7 días. Mientras esté pendiente y vigente, volver a invitar al mismo correo reenvía la misma, sin crear otra. (**A**)
+- Caduca a los 7 días. Mientras esté vigente, al mismo correo no se le envía otra; se reenvía si caducó o no se pudo enviar. (**A**)
 - Si caducó o se canceló, se crea una nueva. (**A**)
 - Un miembro que se va queda inactivo: no entra, y sus ventas siguen a su nombre. (**A**)
 - Un negocio siempre tiene al menos un dueño activo. (**A**)

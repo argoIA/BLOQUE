@@ -28,6 +28,6 @@
 | Entidad | Estados |
 |---|---|
 | `Member` | `active`, `inactive` |
-| `Invitation` | `pending`, `accepted`, `cancelled`. `expired` no se guarda: se calcula con `expires_at` |
+| `Invitation` | `pending`, `accepted`, `cancelled`. No se guardan `expired`, que se calcula con `expires_at`, ni `failed`, que es una `pending` sin `emailed_at`: su correo no se pudo enviar |
 | `Order` | `pending`, `delivered`, `cancelled` |
 | `Product`, `Client` | `active`, `archived` |
