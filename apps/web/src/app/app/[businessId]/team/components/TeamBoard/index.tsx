@@ -40,7 +40,6 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
 
   const owner = members.some(({ you, role }) => you && role === "owner");
   const owners = members.filter(({ role }) => role === "owner").length;
-  const cancellable = invitations.some(({ state }) => state !== "expired");
 
   function open(next: View) {
     setNotice(null);
@@ -86,7 +85,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
       {owner && invitations.length > 0 && (
         <Section
           title={`Invitaciones pendientes (${invitations.length})`}
-          hint={cancellable ? "¿Te equivocaste de persona? Cancela su invitación y ya no podrá unirse." : undefined}
+          hint="¿Te equivocaste de persona? Cancela su invitación y ya no podrá unirse."
           className="mt-10"
         >
           <PendingTable

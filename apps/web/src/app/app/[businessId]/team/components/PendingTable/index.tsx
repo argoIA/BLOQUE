@@ -35,16 +35,14 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
                 Reenviar
               </Button>
             )}
-            {state !== "expired" && (
-              <Button
-                variant="secondary"
-                aria-label={`Cancelar invitación a ${email}`}
-                onClick={() => onCancel(invitation)}
-                className="max-lg:flex-1"
-              >
-                Cancelar
-              </Button>
-            )}
+            <Button
+              variant="secondary"
+              aria-label={`Cancelar invitación a ${email}`}
+              onClick={() => onCancel(invitation)}
+              className="max-lg:flex-1"
+            >
+              Cancelar
+            </Button>
           </span>
         );
 

@@ -96,7 +96,7 @@ No se envía nada y se avisa al dueño.
 La anterior no vuelve a ser válida.
 
 ### TEAM-16 · Solo se cancela una invitación pendiente
-Una aceptada no se cancela: se da de baja al miembro. Una caducada ya no sirve, así que la pantalla solo ofrece reenviarla.
+Una aceptada no se cancela: se da de baja al miembro. Una caducada también se cancela, para sacarla de la lista.
 
 ## Reglas: aceptar
 
