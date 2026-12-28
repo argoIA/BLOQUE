@@ -92,4 +92,6 @@ Todo es **P**:
 
 ## Antes de publicar
 - **Correo:** configurar Resend con un dominio propio y pasar al Supabase remoto los ajustes de `supabase/config.jsonc`: caducidad del código, espera entre envíos, confirmación del correo y plantilla. Las invitaciones solo se envían al buzón local (`apps/api/src/lib/mail.ts`): falta enviarlas con Resend.
+- **Envío de invitaciones en lote:** al conectar Resend, enviar todas en una sola petición (admite 100) en vez de una por correo: el límite es de 10 peticiones por segundo.
+- **Invitaciones rebotadas:** recibir por webhook los avisos de Resend (`email.bounced`, `email.failed` y `email.suppressed`) y marcar esa invitación para que el dueño sepa que no llegó. Antes de programarlo, añadir la regla a `specs/01-business-and-team.md`.
 - **Límite de intentos por IP:** Supabase cuenta por IP los códigos que se piden y se comprueban, y todas las peticiones salen desde la IP de nuestro servidor. Sin resolverlo, unos usuarios pueden bloquear a otros.
