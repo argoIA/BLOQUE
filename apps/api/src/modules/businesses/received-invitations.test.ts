@@ -14,6 +14,7 @@ const invitation = {
 const preview = {
   id,
   businessName: "Distribuidora Caracas",
+  invitedByName: "María López",
   email: "luis@example.com",
   role: "seller" as const,
   status: "pending" as const,

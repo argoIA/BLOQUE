@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { SignOutButton } from "@/app/login/components/SignOutButton";
 import { SessionFooter } from "@/app/onboarding/components/SessionFooter";
 import { readProgress } from "@/app/onboarding/progress";
+import { ButtonLink } from "@/components/ButtonLink";
 import { shortName } from "@/lib/shortName";
 import { readSession } from "@/lib/supabase/server";
 import { acceptInvitation, requestCode, switchAccount } from "../actions";
@@ -23,12 +24,18 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
 
   if (!invitation) return <NotValid email={session?.email} />;
 
-  const { businessName, email, role, status } = invitation;
+  const { businessName, invitedByName, email, role, status } = invitation;
 
   if (!session) {
     if (status === "accepted") redirect("/login");
     return (
-      <InvitationScreen question={`${businessName} te invita a ser parte de su empresa como ${roleNames[role]}`}>
+      <InvitationScreen
+        question={
+          invitedByName
+            ? `${invitedByName} te invita a ${businessName} como ${roleNames[role]}`
+            : `${businessName} te invita como ${roleNames[role]}`
+        }
+      >
         <p className="mt-5 text-sm/5 text-content-muted">Tu correo</p>
         <p className="mt-0.5 text-lg/[26px] font-semibold wrap-anywhere">{email}</p>
         <p className="mt-2 text-base/6 text-content-muted">
@@ -53,8 +60,8 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
         <SignOutButton action={switchAccount.bind(null, id)} variant="primary">
           Cambiar de cuenta
         </SignOutButton>
-        <Link href="/onboarding" className={`mt-2 ${link}`}>
-          Seguir con esta cuenta
+        <Link href="/onboarding" className={`mt-2 wrap-anywhere ${link}`}>
+          Seguir como {session.email}
         </Link>
       </InvitationScreen>
     );
@@ -72,7 +79,13 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
   return (
     <InvitationScreen question={`Hola, ${shortName(profile.firstName, profile.lastName)}`}>
       <p className={text}>
-        <strong className="font-semibold">{businessName}</strong> te invita a ser parte de su empresa como{" "}
+        <strong className="font-semibold">{invitedByName ?? businessName}</strong> te invita{" "}
+        {invitedByName && (
+          <>
+            a <strong className="font-semibold">{businessName}</strong>{" "}
+          </>
+        )}
+        como{" "}
         <strong className="font-semibold">{roleNames[role]}</strong>.
       </p>
       <AcceptInvitation
@@ -96,6 +109,9 @@ function NotValid({ email }: { email?: string }) {
       <p className={text}>
         Caducó o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva.
       </p>
+      <ButtonLink href="/login" className="mt-7">
+        Ir a Bloque
+      </ButtonLink>
       {email && <SessionFooter email={email} />}
     </InvitationScreen>
   );

@@ -23,5 +23,6 @@ export type ReceivedInvitation = Pick<Invitation, "id" | "role" | "expiresAt"> &
   businessName: string;
   status: "pending" | "accepted";
 };
-export type InvitationPreview = NewInvitation & Pick<ReceivedInvitation, "businessName" | "status">;
+export type InvitationPreview = NewInvitation &
+  Pick<ReceivedInvitation, "businessName" | "status"> & { invitedByName: string | null };
 export type AcceptedMember = { businessId: string; role: Invitation["role"] };

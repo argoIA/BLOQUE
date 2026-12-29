@@ -1,6 +1,7 @@
 import { AvatarColorPickerPreview } from "./components/AvatarColorPickerPreview";
 import { AvatarPreview } from "./components/AvatarPreview";
 import { ButtonPreview } from "./components/ButtonPreview";
+import { ButtonLinkPreview } from "./components/ButtonLinkPreview";
 import { DialogPreview } from "./components/DialogPreview";
 import { IconPreview } from "./components/IconPreview";
 import { IconButtonPreview } from "./components/IconButtonPreview";
@@ -17,6 +18,7 @@ export const previews = {
   Avatar: AvatarPreview,
   AvatarColorPicker: AvatarColorPickerPreview,
   Button: ButtonPreview,
+  ButtonLink: ButtonLinkPreview,
   Dialog: DialogPreview,
   Icon: IconPreview,
   IconButton: IconButtonPreview,

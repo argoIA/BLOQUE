@@ -101,7 +101,7 @@ Una aceptada no se cancela: se da de baja al miembro. Una caducada también se c
 ## Reglas: aceptar
 
 ### TEAM-34 · Quien viene de una invitación no escribe su correo
-El enlace lleva a la invitación. Antes de crear ninguna cuenta se comprueba que siga vigente, y se muestran el negocio, el rol y el correo invitado, que no se puede cambiar. El recorrido es: aceptar, código, nombre si falta, y entra al negocio. No hay botón para rechazar.
+El enlace lleva a la invitación. Antes de crear ninguna cuenta se comprueba que siga vigente, y se muestran quién invita, el negocio, el rol y el correo invitado, que no se puede cambiar. El recorrido es: aceptar, código, nombre si falta, y entra al negocio. No hay botón para rechazar.
 
 | Al abrir el enlace | Qué pasa |
 |---|---|
@@ -117,7 +117,7 @@ Recibe el rol de la invitación, que no se puede cambiar al aceptar. El miembro 
 Con otro correo no se acepta, y la invitación sigue vigente. Pasa cuando el enlace se abre con otra cuenta abierta: la pantalla dice qué cuenta está abierta en ese dispositivo y para qué correo es la invitación, y ofrece cambiar de cuenta o seguir con la actual.
 
 ### TEAM-19 · Una invitación caducada o cancelada no se acepta
-Se lee: "Esta invitación ya no es válida. Caducó o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva". Se avisa al abrir el enlace, antes de crear una cuenta.
+Se lee: "Esta invitación ya no es válida. Caducó o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva". Se avisa al abrir el enlace, antes de crear una cuenta. La pantalla ofrece ir a Bloque.
 
 ### TEAM-20 · Aceptar dos veces no crea dos miembros
 La segunda vez, la persona entra al negocio sin ver un error. Si ya le dieron de baja, la invitación aceptada no le devuelve el acceso: necesita otra.
@@ -179,7 +179,7 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-16 | `supabase/migrations/20261224120000_invite_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-17 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-18 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `supabase/config.jsonc` (`enable_confirmations`), `apps/web/src/app/invitations/` |
-| TEAM-19 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/`, `supabase/migrations/20261224210000_preview_invitations.sql` |
+| TEAM-19 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/`, `supabase/migrations/20261224210000_preview_invitations.sql`, `supabase/migrations/20261229190000_preview_inviter.sql` |
 | TEAM-20 | `supabase/migrations/20261224180000_accept_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-21 | `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-22 | `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/` |
@@ -194,7 +194,7 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-31 | `supabase/migrations/20261228190000_list_team.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-32 | `apps/web/src/app/onboarding/nextStep.ts`, `apps/web/src/app/onboarding/progress.ts`, `apps/web/src/app/app/`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-33 | `apps/web/src/lib/drafts.ts`, `apps/web/src/app/onboarding/business/businessDraft.ts`, `apps/web/src/app/login/components/SignOutButton/` |
-| TEAM-34 | `supabase/migrations/20261224210000_preview_invitations.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
+| TEAM-34 | `supabase/migrations/20261224210000_preview_invitations.sql`, `supabase/migrations/20261229190000_preview_inviter.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-35 | `apps/web/src/app/app/`, `apps/web/src/app/onboarding/nextStep.ts` (falta la lista para elegir; por ahora se entra al más antiguo) |
 | TEAM-36 | `apps/web/src/components/Navigation/`, `apps/web/src/app/app/[businessId]/` |
 | TEAM-37 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/`, `apps/web/src/lib/emailTypos.ts` |

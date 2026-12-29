@@ -29,12 +29,19 @@ export async function findReceivedInvitations({ token }: Session): Promise<Recei
 export async function previewInvitation(id: string): Promise<InvitationPreview | "not-found" | "not-valid"> {
   const { data, error } = await supabaseAnonymous()
     .rpc("preview_invitation", { invitation_id: id })
-    .single<Omit<InvitationRow, "expires_at"> & { email: string }>();
+    .single<Omit<InvitationRow, "expires_at"> & { email: string; invited_by_name: string | null }>();
 
   if (error?.code === "BQ002") return "not-found";
   if (error?.code === "BQ007") return "not-valid";
   if (error) throw error;
-  return { id: data.id, businessName: data.business_name, email: data.email, role: data.role, status: data.status };
+  return {
+    id: data.id,
+    businessName: data.business_name,
+    invitedByName: data.invited_by_name,
+    email: data.email,
+    role: data.role,
+    status: data.status,
+  };
 }
 
 export async function acceptInvitation(
