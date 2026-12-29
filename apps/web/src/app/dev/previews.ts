@@ -3,6 +3,7 @@ import { AvatarPreview } from "./components/AvatarPreview";
 import { ButtonPreview } from "./components/ButtonPreview";
 import { ButtonLinkPreview } from "./components/ButtonLinkPreview";
 import { DialogPreview } from "./components/DialogPreview";
+import { EmailTextPreview } from "./components/EmailTextPreview";
 import { IconPreview } from "./components/IconPreview";
 import { IconButtonPreview } from "./components/IconButtonPreview";
 import { InlineMessagePreview } from "./components/InlineMessagePreview";
@@ -20,6 +21,7 @@ export const previews = {
   Button: ButtonPreview,
   ButtonLink: ButtonLinkPreview,
   Dialog: DialogPreview,
+  EmailText: EmailTextPreview,
   Icon: IconPreview,
   IconButton: IconButtonPreview,
   InlineMessage: InlineMessagePreview,

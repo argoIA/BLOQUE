@@ -1,11 +1,11 @@
 import { Avatar } from "@/components/Avatar";
 import { initialsOf } from "@/components/Avatar/initials";
 import { Button } from "@/components/Button";
+import { EmailText } from "@/components/EmailText";
 import { Table } from "@/components/Table";
 import { cell, endAligned } from "@/components/Table/cell";
 import { firstNameOf } from "@/lib/shortName";
 import { fullName, roleNames, type TeamMember } from "../../team";
-import { EmailText } from "../EmailText";
 
 type MemberTableProps = { members: TeamMember[]; onManage?: (member: TeamMember) => void };
 

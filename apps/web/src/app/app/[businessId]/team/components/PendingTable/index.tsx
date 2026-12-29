@@ -1,8 +1,8 @@
 import { Button } from "@/components/Button";
+import { EmailText } from "@/components/EmailText";
 import { Table } from "@/components/Table";
 import { cell, endAligned } from "@/components/Table/cell";
 import { roleNames, type SentInvitation } from "../../team";
-import { EmailText } from "../EmailText";
 import { InvitationState } from "../InvitationState";
 
 type PendingTableProps = {
@@ -12,10 +12,10 @@ type PendingTableProps = {
 };
 
 const columns = [
-  { name: "Correo", className: "w-[64%] lg:w-[32%]" },
-  { name: "Rol", className: "w-[36%] lg:w-[17%]", align: "end" as const },
-  { name: "Estado", className: "hidden lg:table-cell lg:w-[23%]" },
-  { name: "Acciones", className: "hidden lg:table-cell lg:w-[28%]" },
+  { name: "Correo", className: "w-[64%] lg:w-[26%] xl:w-[32%]" },
+  { name: "Rol", className: "w-[36%] lg:w-[16.5%] xl:w-[17%]", align: "end" as const },
+  { name: "Estado", className: "hidden lg:table-cell lg:w-[22.5%] xl:w-[23%]" },
+  { name: "Acciones", className: "hidden lg:table-cell lg:w-[35%] xl:w-[28%]" },
 ];
 
 export function PendingTable({ invitations, onResend, onCancel }: PendingTableProps) {
@@ -30,7 +30,7 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
                 size="md"
                 aria-label={`Reenviar invitación a ${email}`}
                 onClick={() => onResend(invitation)}
-                className="flex-1 whitespace-nowrap lg:flex-initial"
+                className="flex-1 whitespace-nowrap lg:flex-initial lg:px-3 xl:px-4"
               >
                 Reenviar
               </Button>
@@ -39,7 +39,7 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
               variant="secondary"
               aria-label={`Cancelar invitación a ${email}`}
               onClick={() => onCancel(invitation)}
-              className="flex-1 whitespace-nowrap lg:flex-initial"
+              className="flex-1 whitespace-nowrap lg:flex-initial lg:px-3 xl:px-4"
             >
               Cancelar
             </Button>

@@ -1,8 +1,8 @@
+import { EmailText } from "@/components/EmailText";
 import { Table } from "@/components/Table";
 import { cell, endAligned } from "@/components/Table/cell";
 import { suggestEmail } from "@/lib/emailTypos";
 import { roleNames, type NewInvitation } from "../../team";
-import { EmailText } from "../EmailText";
 
 const columns = [
   { name: "Correo", className: "w-[64%]" },

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EmailText } from "@/components/EmailText";
 import { Icon } from "@/components/Icon";
 import type { HomeItem } from "../../home";
 
@@ -23,7 +24,9 @@ export function HomeList({ title, items, href }: HomeListProps) {
               {tone && <Icon name={tones[tone].icon} size={22} className={`shrink-0 ${tones[tone].color}`} />}
               <span className="min-w-0 flex-1 wrap-anywhere">
                 <span className="block text-base/6 font-semibold">{name}</span>
-                <span className="block text-[15px]/[22px] text-content-muted">{text}</span>
+                <span className="block text-[15px]/[22px] text-content-muted">
+                  {tone ? <EmailText email={text} /> : text}
+                </span>
               </span>
               <Icon name="arrow-right" size={20} className="shrink-0" />
             </Link>
