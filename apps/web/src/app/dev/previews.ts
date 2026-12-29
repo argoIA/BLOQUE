@@ -2,6 +2,7 @@ import { AvatarColorPickerPreview } from "./components/AvatarColorPickerPreview"
 import { AvatarPreview } from "./components/AvatarPreview";
 import { ButtonPreview } from "./components/ButtonPreview";
 import { ButtonLinkPreview } from "./components/ButtonLinkPreview";
+import { DateFieldPreview } from "./components/DateFieldPreview";
 import { DialogPreview } from "./components/DialogPreview";
 import { EmailTextPreview } from "./components/EmailTextPreview";
 import { IconPreview } from "./components/IconPreview";
@@ -21,6 +22,7 @@ export const previews = {
   AvatarColorPicker: AvatarColorPickerPreview,
   Button: ButtonPreview,
   ButtonLink: ButtonLinkPreview,
+  DateField: DateFieldPreview,
   Dialog: DialogPreview,
   EmailText: EmailTextPreview,
   Icon: IconPreview,

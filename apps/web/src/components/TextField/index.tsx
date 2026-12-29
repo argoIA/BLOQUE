@@ -12,7 +12,7 @@ type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
 };
 
 const input =
-  "h-15 w-full rounded-sm bg-surface pr-12 text-lg/[26px] text-content placeholder:text-content-muted focus-visible:outline-offset-2 disabled:border-line disabled:bg-surface-muted disabled:text-content-muted";
+  "h-15 w-full min-w-0 appearance-none rounded-sm bg-surface pr-12 text-lg/[26px] text-content placeholder:text-content-muted focus-visible:outline-offset-2 disabled:border-line disabled:bg-surface-muted disabled:text-content-muted [&::-webkit-date-and-time-value]:text-left";
 
 export function TextField({ label, hint, error, success, id, disabled, ...props }: TextFieldProps) {
   const generatedId = useId();
