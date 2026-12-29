@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ButtonLink";
 
 export const metadata: Metadata = { title: "No encontramos esta página · Bloque" };
 
@@ -10,12 +10,9 @@ export default function NotFound() {
         No encontramos esta página
       </h1>
       <p className="text-base/6 text-content-muted">Puede que el enlace esté incompleto o que no tengas acceso.</p>
-      <Link
-        href="/onboarding"
-        className="-ml-2 inline-flex min-h-11 items-center self-start rounded-sm px-2 text-base/[22px] font-medium underline underline-offset-3 hover:bg-surface-muted hover:text-action-hover"
-      >
+      <ButtonLink href="/onboarding" className="mt-3">
         Ir a Bloque
-      </Link>
+      </ButtonLink>
     </main>
   );
 }

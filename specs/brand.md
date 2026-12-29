@@ -88,7 +88,15 @@ El fondo de las iniciales de cada persona. Solo para personas: ninguno repite un
 
 ## Forma
 - Radio de 4 px en botones, campos, avisos y tarjetas. Bloque es una herramienta precisa: esquinas casi rectas.
-- Campos y botones principales miden 60 px de alto, con letra de 18 px; las cajitas del código, 68 px. Se usa con el pulgar, a veces en la calle.
+- Campos y botones principales miden 60 px de alto (48 en las filas de una tabla), con letra de 18 px; las cajitas del código, 68 px. Se usa con el pulgar, a veces en la calle.
+
+## Botones
+| Botón | Para qué |
+|---|---|
+| `primary` | La acción que avanza o resuelve. Una por grupo: página, formulario, diálogo, aviso o fila de tabla. Puede repetirse en cada fila |
+| `secondary` | Volver, cancelar, corregir, deshacer, una alternativa o abrir opciones |
+| `danger` | Su regla está en los tokens |
+| `ghost` | Acciones menores dentro del texto |
 
 ## Iconos
 Propios, de trazo, como un dibujo técnico.

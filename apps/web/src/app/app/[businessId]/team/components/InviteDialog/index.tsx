@@ -117,13 +117,7 @@ export function InviteDialog(props: InviteDialogProps) {
             )}
           </div>
         </div>
-        <Button
-          type="submit"
-          variant={items.length > 0 ? "secondary" : "primary"}
-          size="lg"
-          icon="plus"
-          className="mt-4 shrink-0 font-semibold sm:mt-7 sm:w-auto sm:self-start sm:px-7"
-        >
+        <Button type="submit" icon="plus" className="mt-4 shrink-0 sm:mt-7 sm:w-auto sm:self-start sm:px-7">
           Añadir a la lista
         </Button>
       </form>

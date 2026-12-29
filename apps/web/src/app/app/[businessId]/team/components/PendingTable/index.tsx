@@ -27,10 +27,10 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
           <span className="flex flex-wrap gap-2">
             {state !== "current" && (
               <Button
-                variant="secondary"
+                size="md"
                 aria-label={`Reenviar invitación a ${email}`}
                 onClick={() => onResend(invitation)}
-                className="font-semibold max-lg:flex-1"
+                className="max-lg:flex-1"
               >
                 Reenviar
               </Button>

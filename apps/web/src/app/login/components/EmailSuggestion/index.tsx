@@ -17,7 +17,12 @@ export function EmailSuggestion({ suggestion, disabled, onCorrect }: EmailSugges
         )}
       </p>
       {suggestion && (
-        <Button variant="ghost" disabled={disabled} onClick={() => onCorrect(suggestion)}>
+        <Button
+          variant="secondary"
+          disabled={disabled}
+          onClick={() => onCorrect(suggestion)}
+          className="mt-3 max-sm:w-full sm:self-start"
+        >
           Corregir correo
         </Button>
       )}
