@@ -16,6 +16,14 @@ export function saveDraft(key: string, value: unknown) {
   }
 }
 
+export function removeDraft(key: string) {
+  try {
+    localStorage.removeItem(prefix + key);
+  } catch {
+    return;
+  }
+}
+
 export function clearDrafts() {
   try {
     Object.keys(localStorage)

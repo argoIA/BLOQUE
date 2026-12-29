@@ -137,20 +137,20 @@ Cambian algo que otra persona pudo tocar.
 ## Code
 | Regla | Archivos |
 |---|---|
-| INV-01 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229203500_change_materials.sql` (faltan la API, la pantalla y sugerir nombres parecidos) |
-| INV-02 | `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-03 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
+| INV-01 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/web/src/app/app/[businessId]/inventory/similarTo.ts`, `apps/web/src/app/app/[businessId]/inventory/components/SimilarNames/` |
+| INV-02 | `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/checkLoad.ts`, `apps/web/src/app/app/[businessId]/inventory/refusals.ts` |
+| INV-03 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/components/SupplierStep/`, `apps/web/src/app/app/[businessId]/inventory/components/EntryStep/` |
 | INV-04 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229231000_price_in_usd.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-05 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229230500_limit_amounts.sql`, `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/lib/validate.ts`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-06 | pendiente |
-| INV-07 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/lib/validate.ts`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-08 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `apps/api/src/lib/validate.ts`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-09 | `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `supabase/migrations/20261229231000_price_in_usd.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-10 | `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-11 | `supabase/migrations/20261229231000_price_in_usd.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-12 | pendiente |
-| INV-13 | `supabase/migrations/20261229205000_read_inventory.sql` (falta la pantalla) |
-| INV-14 | `supabase/migrations/20261229230000_refuse_reused_ids.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
+| INV-05 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229230500_limit_amounts.sql`, `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/lib/validate.ts`, `apps/api/src/modules/inventory/`, `apps/web/src/lib/amounts.ts` |
+| INV-06 | `apps/web/src/app/app/[businessId]/inventory/new/`, `apps/web/src/app/app/[businessId]/inventory/components/LoadFlow/`, `apps/web/src/app/app/[businessId]/inventory/components/EntryStep/`, `apps/web/src/app/app/[businessId]/inventory/components/LinesStep/` |
+| INV-07 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/lib/validate.ts`, `apps/api/src/modules/inventory/`, `apps/web/src/lib/parseDecimal.ts`, `apps/web/src/app/app/[businessId]/inventory/checkLoad.ts` |
+| INV-08 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `apps/api/src/lib/validate.ts`, `apps/api/src/modules/inventory/`, `apps/web/src/lib/days.ts`, `apps/web/src/app/app/[businessId]/inventory/components/DayField/` |
+| INV-09 | `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `supabase/migrations/20261229231000_price_in_usd.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/convertPrices.ts`, `apps/web/src/app/app/[businessId]/inventory/changeLoad.ts`, `apps/web/src/app/app/[businessId]/inventory/rates.ts`, `apps/web/src/app/app/[businessId]/inventory/components/PaymentFields/` |
+| INV-10 | `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/useLoad.ts`, `apps/web/src/app/app/[businessId]/inventory/ratesMemory.ts`, `apps/web/src/app/app/[businessId]/inventory/components/RateFields/` |
+| INV-11 | `supabase/migrations/20261229231000_price_in_usd.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/load.ts` |
+| INV-12 | `apps/web/src/app/app/[businessId]/inventory/changeLoad.ts`, `apps/web/src/app/app/[businessId]/inventory/components/LoadDialogs/`, `apps/web/src/app/app/[businessId]/inventory/components/LineNote/`, `apps/web/src/lib/drafts.ts` |
+| INV-13 | `supabase/migrations/20261229205000_read_inventory.sql`, `apps/web/src/app/app/[businessId]/inventory/entryCosts.ts`, `apps/web/src/app/app/[businessId]/inventory/components/EntryFields/` |
+| INV-14 | `supabase/migrations/20261229230000_refuse_reused_ids.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/load.ts`, `apps/web/src/app/app/[businessId]/inventory/useSendLoad.ts` |
 | INV-15 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-16 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-17 | `supabase/migrations/20261229205000_read_inventory.sql` (falta la pantalla) |
@@ -165,8 +165,8 @@ Cambian algo que otra persona pudo tocar.
 | INV-26 | `supabase/migrations/20261229231500_read_costs_in_usd.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-27 | `supabase/migrations/20261229231500_read_costs_in_usd.sql`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-28 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-29 | pendiente |
+| INV-29 | `apps/web/src/app/app/[businessId]/components/SearchField/` |
 | INV-30 | `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
+| INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/components/SellerInventory/` |
 | INV-32 | pendiente |
 | INV-33 | pendiente |
