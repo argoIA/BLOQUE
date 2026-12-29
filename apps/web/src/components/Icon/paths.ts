@@ -31,6 +31,21 @@ export const iconPaths = {
   "sign-out": [{ d: "M12 4H4.5v16H12" }, { d: "M9.5 12H19", butt: true }, { d: "M15.5 7.5 20 12l-4.5 4.5" }],
   plus: [{ d: "M12 4.5v15M4.5 12h15" }],
   minus: [{ d: "M4.5 12h15" }],
+  "arrow-up": [{ d: "M12 20V6.5", butt: true }, { d: "M6.5 11 12 5.5l5.5 5.5" }],
+  "arrow-down": [{ d: "M12 4v13.5", butt: true }, { d: "m6.5 13 5.5 5.5 5.5-5.5" }],
+  box: [{ d: "M2.5 4.5h19V9h-19Z" }, { d: "M4.5 9v10.5h15V9" }, { d: "M9.5 13h5" }],
+  tag: [{ d: "M3.5 3.5H12l8.5 8.5-8.5 8.5L3.5 12Z" }, { d: "M7.625 8.5h1.75", butt: true }],
+  cards: [{ d: "M4 4h6.5v6.5H4ZM13.5 4H20v6.5h-6.5ZM4 13.5h6.5V20H4ZM13.5 13.5H20V20h-6.5Z" }],
+  table: [{ d: "M3.5 5h17v14h-17ZM3.5 9.75h17M3.5 14.5h17M9.5 9.75V19" }],
+  dollar: [
+    { d: "M17.5 8V7.25L15.5 5.25h-7l-2 2v2.75l2 2h7l2 2v2.75l-2 2h-7l-2-2V16M12 2.5v2.75M12 18.75v2.75" },
+  ],
+  euro: [{ d: "M19 6.5l-2-2h-5L8 8.5v7l4 4h5l2-2M4.5 10.25H14M4.5 13.75H13" }],
+  bolivar: [
+    { d: "M3 5h5.5l2 2v2.75l-2 2H3ZM8.5 11.75l2.5 2V17l-2 2H3v-7.25" },
+    { d: "M21 11.25h-4.5L15 12.75v.9L16.5 15h3l1.5 1.5v1L19.5 19H15" },
+  ],
+  exchange: [{ d: "M4 8h15M16 4.5 19.5 8 16 11.5M20 16H5M8 12.5 4.5 16 8 19.5" }],
 } satisfies Record<string, IconPath[]>;
 
 export type IconName = keyof typeof iconPaths;
