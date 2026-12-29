@@ -8,6 +8,7 @@ const columns: Columns = {
   measure: "plain",
   status: "plain",
   stock: "decimal",
+  stock_after_purchase: "decimal",
   is_low: "plain",
   version: "plain",
   low_stock_at: "decimal",
@@ -17,8 +18,9 @@ const columns: Columns = {
   content: "decimal",
 };
 
-function forSeller({ id, name, measure, status, stock, isLow }: SellerMaterial): SellerMaterial {
-  return { id, name, measure, status, stock, isLow };
+function forSeller(material: SellerMaterial): SellerMaterial {
+  const { id, name, measure, status, stock, stockAfterPurchase, isLow } = material;
+  return { id, name, measure, status, stock, stockAfterPurchase, isLow };
 }
 
 export async function findMaterials(session: Session, businessId: string): Promise<(Material | SellerMaterial)[]> {

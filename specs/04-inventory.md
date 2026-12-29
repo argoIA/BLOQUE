@@ -109,7 +109,7 @@ No distingue mayúsculas ni acentos.
 Cargar, sacar, corregir, anular, deshacer y dejar de usar. A un vendedor, el servidor se lo rechaza.
 
 ### INV-31 · El vendedor ve cuánto queda, sin costos
-Ve el insumo, la cantidad y si queda poco. El servidor no le envía costos, valores, proveedores ni movimientos.
+Ve el insumo, la cantidad, cuánto había tras la última compra y si queda poco. El servidor no le envía costos, valores, proveedores ni movimientos.
 
 ## Reglas: sin conexión
 
@@ -160,13 +160,13 @@ Cambian algo que otra persona pudo tocar.
 | INV-21 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `supabase/migrations/20261229220000_undo_last_change.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-22 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-23 | `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-24 | `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
+| INV-24 | `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-25 | `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229231500_read_costs_in_usd.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-26 | `supabase/migrations/20261229231500_read_costs_in_usd.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-27 | `supabase/migrations/20261229231500_read_costs_in_usd.sql`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-28 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-29 | pendiente |
 | INV-30 | `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
+| INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-32 | pendiente |
 | INV-33 | pendiente |

@@ -40,8 +40,8 @@ insert into member_calls values
 select tests.act_as('luis');
 select throws_ok(query, 'BQ003', 'owner_required', 'INV-30/PROD-09: a seller is refused by ' || name) from owner_calls;
 select results_eq(
-  $$select name, trim_scale(stock), is_low from public.find_materials(tests.id('caracas'))$$,
-  $$values ('ajo', 98::numeric, false)$$, 'INV-31: a seller sees what is left');
+  $$select name, trim_scale(stock), trim_scale(stock_after_purchase), is_low from public.find_materials(tests.id('caracas'))$$,
+  $$values ('ajo', 98::numeric, 100::numeric, false)$$, 'INV-31: a seller sees what is left');
 select ok((select num_nonnulls(version, low_stock_at, average_cost, stock_value, packaging, content) = 0
   from public.find_materials(tests.id('caracas'))), 'INV-31: a seller receives no costs');
 select results_eq(

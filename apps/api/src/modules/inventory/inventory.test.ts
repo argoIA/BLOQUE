@@ -158,11 +158,13 @@ test.each([
 });
 
 test("INV-31: a seller receives what is left and nothing about costs", async () => {
-  answer([{ id, name: "Ajo", measure: "kg", status: "active", stock: "58.500", is_low: false, version: null,
+  answer([{ id, name: "Ajo", measure: "kg", status: "active", stock: "58.500",
+    stock_after_purchase: "100.0", is_low: false, version: null,
     low_stock_at: null, average_cost: null, stock_value: null, packaging: null, content: null }]);
 
   expect(await (await send("GET", "/materials")).json()).toEqual({
-    materials: [{ id, name: "Ajo", measure: "kg", status: "active", stock: "58.5", isLow: false }],
+    materials: [{ id, name: "Ajo", measure: "kg", status: "active", stock: "58.5", stockAfterPurchase: "100",
+      isLow: false }],
   });
 });
 

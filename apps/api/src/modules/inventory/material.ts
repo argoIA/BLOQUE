@@ -18,6 +18,7 @@ export type SellerMaterial = {
   measure: Measure;
   status: "active" | "archived";
   stock: string;
+  stockAfterPurchase: string | null;
   isLow: boolean;
 };
 export type Material = SellerMaterial & {
