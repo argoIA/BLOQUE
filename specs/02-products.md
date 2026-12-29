@@ -51,3 +51,20 @@ A la segunda se le pide recargar.
 - Descuentos y precios por cliente.
 - Precio en bolívares: se calculará con la tasa del día al vender.
 - Restar los insumos al vender: va en `05-orders.md`.
+
+## Code
+| Regla | Archivos |
+|---|---|
+| PROD-01 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql` (faltan la API y la pantalla) |
+| PROD-02 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql` (faltan la API y la pantalla) |
+| PROD-03 | `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
+| PROD-04 | `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
+| PROD-05 | pendiente |
+| PROD-06 | `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
+| PROD-07 | `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
+| PROD-08 | `supabase/migrations/20261229204500_archive_products.sql` (faltan la API y la pantalla) |
+| PROD-09 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql` (faltan la API y la pantalla) |
+| PROD-10 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
+| PROD-11 | pendiente |
+| PROD-12 | `supabase/migrations/20261229204000_save_products.sql` (faltan la API y la pantalla) |
+| PROD-13 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql` (faltan la API y la pantalla) |

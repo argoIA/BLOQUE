@@ -1,0 +1,72 @@
+create extension if not exists pgtap with schema extensions;
+create schema tests;
+grant usage on schema tests to public;
+
+create function tests.id(label text) returns uuid language sql immutable as $$ select md5(label)::uuid $$;
+
+create function tests.act_as(person text) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', tests.id(person), 'role', 'authenticated')::text, true);
+  perform set_config('role', 'authenticated', true);
+end;
+$$;
+
+create function tests.act_as_anonymous() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  perform set_config('role', 'anon', true);
+end;
+$$;
+
+create function tests.line(material text, packages numeric, content numeric, price numeric, name text default null)
+returns jsonb language sql as $$
+  select jsonb_build_object('material_id', tests.id(material), 'name', coalesce(name, material), 'measure', 'kg',
+    'packaging', 'sack', 'content', content, 'packages', packages, 'price', price)
+$$;
+
+create function tests.buy(purchase text, on_date date, lines jsonb, supplier text default null, business text default 'caracas')
+returns integer language sql as $$
+  select public.add_purchase(tests.id(business), tests.id(purchase), on_date, 'USD', lines, supplier)
+$$;
+
+create function tests.take(stock_out text, material text, quantity numeric, on_date date default null)
+returns integer language sql as $$
+  select public.take_out_stock(tests.id('caracas'), tests.id(stock_out), tests.id(material), quantity, 'damaged', null, on_date)
+$$;
+
+create function tests.today() returns date language sql as $$ select (now() at time zone 'America/Caracas')::date $$;
+
+create function tests.stock(material text) returns numeric language sql as $$
+  select trim_scale(stock) from public.find_materials(tests.id('caracas')) where id = tests.id(material)
+$$;
+
+create function tests.cost(material text) returns numeric language sql as $$
+  select round(average_cost, 4) from public.find_materials(tests.id('caracas')) where id = tests.id(material)
+$$;
+
+create function tests.detail(query text) returns jsonb language plpgsql as $$
+declare
+  message text;
+begin
+  execute query;
+  return null;
+exception when others then
+  get stacked diagnostics message = pg_exception_detail;
+  return nullif(message, '')::jsonb;
+end;
+$$;
+
+grant execute on all functions in schema tests to public;
+
+insert into auth.users (id, email, email_confirmed_at)
+select tests.id(person), 'test-' || person || '@bloque.test', now()
+from unnest(array['maria', 'luis', 'pedro', 'rosa']) as person;
+insert into public.users (id, first_name, last_name)
+select tests.id(person), initcap(person), 'Prueba' from unnest(array['maria', 'luis', 'pedro', 'rosa']) as person;
+insert into public.businesses (id, name)
+values (tests.id('caracas'), 'Prueba Caracas'), (tests.id('merida'), 'Prueba Mérida');
+insert into public.members (user_id, business_id, role, status) values
+  (tests.id('maria'), tests.id('caracas'), 'owner', 'active'),
+  (tests.id('luis'), tests.id('caracas'), 'seller', 'active'),
+  (tests.id('pedro'), tests.id('caracas'), 'owner', 'inactive'),
+  (tests.id('rosa'), tests.id('merida'), 'owner', 'active');

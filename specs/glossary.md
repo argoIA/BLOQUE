@@ -21,6 +21,9 @@
 | Proveedor | `Supplier` | `suppliers` | A quien el negocio le compra insumos | `Client`: a quien le vende |
 | Compra, carga | `Purchase` | `purchases` | Insumos que entraron un día, con su moneda y su tasa. El proveedor es opcional | `Order`: lo que un cliente le compra al negocio |
 | Línea de la compra | `PurchaseLine` | `purchase_lines` | Un insumo de la compra: cómo viene, contenido, cantidad y precio pagado | `Material` |
+| Medida | `measure` | | En qué se cuenta un insumo: kilos (`kg`) o unidades (`unit`) | Cómo viene |
+| Cómo viene | `packaging` | | Saco (`sack`), caja (`box`), suelto (`loose`) o paquete (`pack`) | Medida |
+| Contenido | `content` | | Cuántos kilos o unidades trae cada saco, caja o paquete. Suelto es 1 | `packages`: cuántos sacos, cajas o paquetes llegaron |
 | Salida, sacar | `StockOut` | `stock_outs` | Insumo que se fue sin venderse, con su motivo | Una venta: la restará el pedido |
 | Cambio de inventario | `StockChange` | `stock_changes` | Quién guardó, corrigió, anuló o deshizo algo del inventario, cuándo y qué decía antes | El movimiento: la compra o la salida |
 | Tasa | `ExchangeRate` | `exchange_rates` | Bolívares por dólar o por euro que publica el BCV un día | La tasa de una compra, que se copia y no cambia |
@@ -38,4 +41,5 @@
 | `Member` | `active`, `inactive` |
 | `Invitation` | `pending`, `accepted`, `cancelled`. No se guardan `expired`, que se calcula con `expires_at`, ni `failed`, que es una `pending` sin `emailed_at`: su correo no se pudo enviar |
 | `Order` | `pending`, `delivered`, `cancelled` |
-| `Product`, `Material`, `Client` | `active`, `archived` |
+| `Purchase`, `StockOut` | `active`, `cancelled` (anulada, se ve tachada), `undone` (deshecha, no se ve) |
+| `Product`, `Material`, `Client` | `active`, `archived`. Un `Material` también puede estar `undone`: nació en una compra que se deshizo, no se ve y su nombre queda libre |

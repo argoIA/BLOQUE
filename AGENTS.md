@@ -14,6 +14,7 @@ Sistema administrativo inteligente para negocios. Empieza por las distribuidoras
 | En qué archivos vive una regla | Sección `## Code` de su spec |
 | Todo lo de un tema (reglas, endpoints, datos) | `apps/api/src/modules/{tema}/` |
 | Esquema de la base de datos | `supabase/migrations/` |
+| Tests de la base de datos | `supabase/tests/` |
 | Pantallas | `apps/web/src/app/` |
 | Componentes | `apps/web/src/components/` |
 | Reglas de accesibilidad (WCAG 2.2, nivel AA) | [WCAG Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) |
@@ -40,4 +41,5 @@ Sistema administrativo inteligente para negocios. Empieza por las distribuidoras
 ## Comandos
 - `pnpm dev`: Supabase local, web en el puerto 4000 y API en el 4001. Necesita Docker abierto. Al arrancar muestra los enlaces a los componentes (`/dev`) y al buzón local, donde llegan los códigos de entrada. La primera vez: `cp apps/web/.env.example apps/web/.env.local` y `cp apps/api/.env.example apps/api/.env.local` · `pnpm test` · `pnpm build`
 - `pnpm db:reset`: borra la base local y aplica las migraciones · `pnpm db:stop`: apaga Supabase y conserva los datos
+- `pnpm test:db`: tests de las reglas que viven en la base de datos (`supabase/tests/`), con pgTAP. Necesita Supabase encendido y no deja datos. Pasa antes de cada commit que toque `supabase/`.
 - `pnpm check`: lint, tipos y tests. Pasa antes de cada commit.
