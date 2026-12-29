@@ -21,7 +21,7 @@ export function EmailSuggestion({ suggestion, disabled, onCorrect }: EmailSugges
           variant="secondary"
           disabled={disabled}
           onClick={() => onCorrect(suggestion)}
-          className="mt-3 max-sm:w-full sm:self-start"
+          className="mt-3 w-full sm:w-auto sm:self-start"
         >
           Corregir correo
         </Button>

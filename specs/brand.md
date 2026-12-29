@@ -100,6 +100,7 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 | Último campo y botón principal | 32. En el código de 6 números, 24 |
 | Botones apilados | 16 |
 | Título de página y contenido | 32 · 40 |
+| Título de página y su botón, en el teléfono | 24 |
 | Secciones | 40 · 48 |
 | Título de sección y contenido | 16 |
 | Título de diálogo y formulario | 24 |

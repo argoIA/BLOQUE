@@ -46,7 +46,7 @@ export function Dialog({ title, onClose, busy = false, wide = false, focusOn = "
           <h2
             id={titleId}
             tabIndex={-1}
-            className="font-display text-[1.625rem]/8 font-semibold tracking-[-0.012em] wrap-anywhere outline-none [font-stretch:106%]"
+            className="font-display text-[1.625rem]/8 font-semibold tracking-[-0.012em] wrap-anywhere outline-none! [font-stretch:106%]"
           >
             {title}
           </h2>

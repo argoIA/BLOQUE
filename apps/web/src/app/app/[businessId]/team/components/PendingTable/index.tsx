@@ -1,6 +1,6 @@
 import { Button } from "@/components/Button";
 import { Table } from "@/components/Table";
-import { cell } from "@/components/Table/cell";
+import { cell, endAligned } from "@/components/Table/cell";
 import { roleNames, type SentInvitation } from "../../team";
 import { EmailText } from "../EmailText";
 import { InvitationState } from "../InvitationState";
@@ -12,10 +12,10 @@ type PendingTableProps = {
 };
 
 const columns = [
-  { name: "Correo", className: "w-[70%] lg:w-[34%]" },
-  { name: "Rol", className: "w-[30%] max-lg:text-right lg:w-[14%]" },
-  { name: "Estado", className: "max-lg:hidden lg:w-[24%]" },
-  { name: "Acciones", className: "max-lg:hidden lg:w-[28%]" },
+  { name: "Correo", className: "w-[64%] lg:w-[32%]" },
+  { name: "Rol", className: "w-[36%] lg:w-[17%]", align: "end" as const },
+  { name: "Estado", className: "hidden lg:table-cell lg:w-[23%]" },
+  { name: "Acciones", className: "hidden lg:table-cell lg:w-[28%]" },
 ];
 
 export function PendingTable({ invitations, onResend, onCancel }: PendingTableProps) {
@@ -30,7 +30,7 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
                 size="md"
                 aria-label={`Reenviar invitación a ${email}`}
                 onClick={() => onResend(invitation)}
-                className="max-lg:flex-1"
+                className="flex-1 whitespace-nowrap lg:flex-initial"
               >
                 Reenviar
               </Button>
@@ -39,7 +39,7 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
               variant="secondary"
               aria-label={`Cancelar invitación a ${email}`}
               onClick={() => onCancel(invitation)}
-              className="max-lg:flex-1"
+              className="flex-1 whitespace-nowrap lg:flex-initial"
             >
               Cancelar
             </Button>
@@ -49,7 +49,7 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
         return (
           <tbody key={id}>
             <tr>
-              <th scope="row" className={`${cell} max-lg:pr-2 max-lg:pb-0`}>
+              <th scope="row" className={`${cell} pr-2 pb-0 text-left lg:pb-5`}>
                 <span className="block font-semibold">
                   <EmailText email={email} />
                 </span>
@@ -57,11 +57,11 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
                   <InvitationState state={state} when={when} />
                 </span>
               </th>
-              <td className={`${cell} max-lg:pb-0 max-lg:pl-0 max-lg:text-right`}>{roleNames[role]}</td>
-              <td className={`${cell} max-lg:hidden`}>
+              <td className={`${cell} pb-0 pl-0 whitespace-nowrap lg:pb-5 ${endAligned}`}>{roleNames[role]}</td>
+              <td className={`${cell} hidden lg:table-cell`}>
                 <InvitationState state={state} when={when} />
               </td>
-              <td className={`${cell} max-lg:hidden`}>{actions}</td>
+              <td className={`${cell} hidden lg:table-cell`}>{actions}</td>
             </tr>
             <tr className="lg:hidden">
               <td colSpan={2} className="bg-surface px-3 pt-4 pb-5">

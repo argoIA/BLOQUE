@@ -2,7 +2,7 @@ import { Avatar } from "@/components/Avatar";
 import { initialsOf } from "@/components/Avatar/initials";
 import { Button } from "@/components/Button";
 import { Table } from "@/components/Table";
-import { cell } from "@/components/Table/cell";
+import { cell, endAligned } from "@/components/Table/cell";
 import { firstNameOf } from "@/lib/shortName";
 import { fullName, roleNames, type TeamMember } from "../../team";
 import { EmailText } from "../EmailText";
@@ -15,14 +15,16 @@ export function MemberTable({ members, onManage }: MemberTableProps) {
       name: (
         <>
           <span className="lg:hidden">Miembro</span>
-          <span className="max-lg:hidden">Nombre</span>
+          <span className="hidden lg:inline">Nombre</span>
         </>
       ),
-      className: onManage ? "w-[62%] lg:w-[30%]" : "w-[72%] lg:w-[38%]",
+      className: onManage ? "w-[62%] lg:w-[28%]" : "w-[64%] lg:w-[38%]",
     },
-    { name: "Correo", className: `max-lg:hidden ${onManage ? "lg:w-[32%]" : "lg:w-[40%]"}` },
-    { name: "Rol", className: onManage ? "max-lg:hidden lg:w-[14%]" : "w-[28%] max-lg:text-right lg:w-[22%]" },
-    ...(onManage ? [{ name: "Acciones", className: "w-[38%] max-lg:text-right lg:w-[24%]" }] : []),
+    { name: "Correo", className: `hidden lg:table-cell ${onManage ? "lg:w-[31%]" : "lg:w-[40%]"}` },
+    onManage
+      ? { name: "Rol", className: "hidden lg:table-cell lg:w-[17%]" }
+      : { name: "Rol", className: "w-[36%] lg:w-[22%]", align: "end" as const },
+    ...(onManage ? [{ name: "Acciones", className: "w-[38%] lg:w-[24%]", align: "end" as const }] : []),
   ];
 
   return (
@@ -32,9 +34,9 @@ export function MemberTable({ members, onManage }: MemberTableProps) {
         const manage = manageable ? (
           <Button
             variant="secondary"
+            size="sm"
             aria-label={member.you ? "Gestionar tu acceso" : `Gestionar a ${fullName(member)}`}
             onClick={() => onManage(member)}
-            className="whitespace-nowrap max-lg:px-2.5 max-lg:text-[15px]"
           >
             Gestionar
           </Button>
@@ -47,7 +49,7 @@ export function MemberTable({ members, onManage }: MemberTableProps) {
         return (
           <tbody key={member.id}>
             <tr>
-              <th scope="row" className={`${cell} max-lg:pr-2`}>
+              <th scope="row" className={`${cell} pr-2 text-left`}>
                 <span className="flex items-center gap-3">
                   <Avatar initials={initialsOf(member.firstName, member.lastName)} color={member.profileColor} />
                   <span className="min-w-0">
@@ -61,9 +63,13 @@ export function MemberTable({ members, onManage }: MemberTableProps) {
                   </span>
                 </span>
               </th>
-              <td className={`${cell} text-content-muted max-lg:hidden`}>{member.email}</td>
-              <td className={`${cell} ${onManage ? "max-lg:hidden" : "max-lg:pl-0 max-lg:text-right"}`}>{roleNames[member.role]}</td>
-              {onManage && <td className={`${cell} max-lg:pl-0 max-lg:text-right`}>{manage}</td>}
+              <td className={`${cell} hidden text-content-muted lg:table-cell`}>
+                <EmailText email={member.email} />
+              </td>
+              <td className={`${cell} whitespace-nowrap ${onManage ? "hidden lg:table-cell" : `pl-0 ${endAligned}`}`}>
+                {roleNames[member.role]}
+              </td>
+              {onManage && <td className={`${cell} pl-0 ${endAligned}`}>{manage}</td>}
             </tr>
           </tbody>
         );

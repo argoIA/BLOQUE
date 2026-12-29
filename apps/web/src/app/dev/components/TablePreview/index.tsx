@@ -20,7 +20,7 @@ export function TablePreview() {
         {people.map(([name, role]) => (
           <tbody key={name}>
             <tr>
-              <th scope="row" className={cell}>
+              <th scope="row" className={`${cell} text-left`}>
                 {name}
               </th>
               <td className={cell}>{role}</td>

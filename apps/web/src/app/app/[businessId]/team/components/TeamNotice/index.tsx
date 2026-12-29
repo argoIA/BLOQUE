@@ -8,7 +8,7 @@ export function TeamNotice({ notice }: { notice: Notice }) {
   useEffect(() => box.current?.focus(), [notice]);
 
   return (
-    <div ref={box} tabIndex={-1} className="mt-8 wrap-anywhere outline-none">
+    <div ref={box} tabIndex={-1} className="mt-8 wrap-anywhere outline-none!">
       <InlineMessage tone={notice.tone} title={notice.title}>
         {notice.text}
       </InlineMessage>

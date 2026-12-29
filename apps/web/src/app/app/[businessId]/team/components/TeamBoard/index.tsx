@@ -60,7 +60,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-6">
         <PageTitle>Equipo</PageTitle>
         {owner && (
           <Button icon="plus" onClick={() => open({ name: "invite", returning: false })} className="lg:w-auto lg:px-7">

@@ -5,7 +5,7 @@ import { BlockLoader } from "@/components/BlockLoader";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/components/Icon/paths";
 
-type Size = "md" | "lg";
+type Size = "sm" | "md" | "lg";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "danger" | "secondary" | "ghost" | "menu";
@@ -17,6 +17,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 const base = "inline-flex items-center rounded-sm";
 
 const boxes: Record<Size, string> = {
+  sm: "min-h-12 justify-center gap-2 px-2.5 text-[15px]/[22px] whitespace-nowrap lg:px-4 lg:text-base/[22px]",
   md: "min-h-12 justify-center gap-2 px-4 text-base/[22px]",
   lg: "min-h-15 w-full justify-center gap-2.5 px-4 text-lg/[26px]",
 };

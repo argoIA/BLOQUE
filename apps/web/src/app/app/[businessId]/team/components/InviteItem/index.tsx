@@ -25,7 +25,7 @@ export function InviteItem({ item: { email, role }, onRole, onRemove, onCorrect 
             options={roleNames}
             value={role}
             onChange={(event) => onRole(event.target.value as Role)}
-            className="w-37.5 max-sm:order-last max-sm:col-span-full max-sm:mt-2"
+            className="order-last col-span-full mt-2 w-37.5 sm:order-none sm:col-auto sm:mt-0"
           />
           <IconButton
             label={`Quitar ${email}`}
@@ -35,7 +35,7 @@ export function InviteItem({ item: { email, role }, onRole, onRemove, onCorrect 
             className="-mr-3 text-content-muted"
           />
           {suggestion && (
-            <div className="col-span-full flex flex-wrap items-center gap-x-4 max-sm:mb-2">
+            <div className="col-span-full mb-2 flex flex-wrap items-center gap-x-4 sm:mb-0">
               <p className="mt-1 flex gap-2 text-sm/5 text-warning sm:mt-3">
                 <Icon name="alert-warning" size={18} className="mt-px shrink-0" />
                 <span className="min-w-0 wrap-anywhere">¿Quisiste decir {suggestion}?</span>
@@ -44,7 +44,7 @@ export function InviteItem({ item: { email, role }, onRole, onRemove, onCorrect 
                 variant="secondary"
                 aria-label={`Corregir correo: ${email} por ${suggestion}`}
                 onClick={() => onCorrect(suggestion)}
-                className="mt-3 max-sm:w-full"
+                className="mt-3 w-full sm:w-auto"
               >
                 Corregir correo
               </Button>
