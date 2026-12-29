@@ -62,7 +62,7 @@ export function ProfileForm({ initial, submitLabel = "Continuar", afterSave }: P
     <form method="post" noValidate onSubmit={handleSubmit} className="mt-6 flex flex-col">
       <div className="grid gap-x-4 gap-y-5 lg:grid-cols-2">
         <TextField
-          label="Nombre (requerido)"
+          label="Nombre"
           name="firstName"
           autoComplete="given-name"
           autoCapitalize="words"
@@ -77,7 +77,7 @@ export function ProfileForm({ initial, submitLabel = "Continuar", afterSave }: P
           error={missing.firstName ? "Escribe tu nombre." : undefined}
         />
         <TextField
-          label="Apellido (requerido)"
+          label="Apellido"
           name="lastName"
           autoComplete="family-name"
           autoCapitalize="words"

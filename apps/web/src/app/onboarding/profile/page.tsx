@@ -23,7 +23,6 @@ export default async function ProfilePage() {
       email={session.email}
       message="Este es el primer bloque de tu negocio."
     >
-      <p className="mt-2 text-base/6 text-content-muted">Pon tu nombre y elige tu color de perfil.</p>
       <ProfileForm initial={profile ?? { firstName: "", lastName: "", profileColor: defaultColor(session.userId) }} />
     </OnboardingScreen>
   );

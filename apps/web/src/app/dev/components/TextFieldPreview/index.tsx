@@ -4,7 +4,7 @@ import { useState } from "react";
 import { TextField } from "@/components/TextField";
 import { State } from "../State";
 
-const hint = "Debe verse así: nombre@empresa.com";
+const hint = "Debe verse así: nombre@gmail.com";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function LiveField() {
@@ -19,7 +19,7 @@ function LiveField() {
       type="email"
       inputMode="email"
       autoComplete="email"
-      placeholder="nombre@empresa.com"
+      placeholder="nombre@gmail.com"
       value={value}
       hint={hint}
       error={error}
@@ -37,9 +37,9 @@ export function TextFieldPreview() {
         <LiveField />
       </State>
       <State name="default">
-        <TextField label="Correo" placeholder="nombre@empresa.com" hint={hint} />
+        <TextField label="Correo" placeholder="nombre@gmail.com" hint={hint} />
       </State>
-      <State name="valid">
+      <State name="valid · solo el lector de pantalla recibe el texto">
         <TextField label="Correo" defaultValue="luis@distcaracas.com" success="Correo con formato correcto" />
       </State>
       <State name="invalid">

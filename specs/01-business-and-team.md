@@ -48,7 +48,7 @@ Está en todas las páginas, igual para todos los roles, y marca la sección act
 Sin él no se crea. El tipo es siempre "distribuidora" y no se pregunta.
 
 ### TEAM-06 · Si se escribe un RIF, debe tener un formato válido
-Una letra (V, E, J, P, G o C) y 9 números, como `J-00006372-9`. Se acepta con o sin guiones y en minúscula, y se guarda siempre igual. Con otro formato no se guarda.
+Una letra (V, E, J, P, G o C) y 9 números, como `J-00006372-9`. Se acepta con o sin guiones y en minúscula, y se guarda siempre igual. Con otro formato no se guarda. Si está bien, el campo muestra solo un visto, y el lector de pantalla lo dice.
 
 ### TEAM-07 · Quien crea el negocio es su dueño
 Queda como miembro activo con rol de dueño.
@@ -166,7 +166,7 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-03 | `supabase/config.jsonc` (`max_frequency`), `apps/web/src/app/login/countdown.ts`, `apps/web/src/app/login/components/ResendCode/` |
 | TEAM-04 | `apps/web/src/app/onboarding/`, `apps/api/src/modules/users/`, `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/`, `supabase/migrations/20261224180000_accept_invitations.sql` |
 | TEAM-05 | `supabase/migrations/20261220204927_create_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
-| TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
+| TEAM-06 | `supabase/migrations/20261220204927_create_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/`, `apps/web/src/components/TextField/` |
 | TEAM-07 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/` |
 | TEAM-08 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
 | TEAM-09 | `supabase/migrations/20261224120000_invite_members.sql`, `supabase/migrations/20261228191000_invite_several_members.sql`, `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` (falta editar el negocio) |

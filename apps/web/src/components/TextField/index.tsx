@@ -21,11 +21,13 @@ export function TextField({ label, hint, error, success, id, disabled, ...props 
   const border = error
     ? "border-2 border-error pl-[15px]"
     : "border border-line-strong pl-4 enabled:hover:border-action";
-  const tone = error ? "text-error" : success ? "text-success" : "text-content-muted";
-  const icon = error ? "alert-error" : success ? "status-success" : "alert-info";
+  const valid = Boolean(success) && !error;
+  const look = valid
+    ? "sr-only"
+    : `mt-2 flex gap-2 text-sm/5 empty:hidden ${error ? "text-error" : "text-content-muted"}`;
 
   return (
-    <div className="flex flex-col">
+    <div className="relative flex flex-col">
       <label
         htmlFor={inputId}
         className={`text-[15px]/5 font-medium ${disabled ? "text-content-muted" : "text-content"}`}
@@ -41,14 +43,14 @@ export function TextField({ label, hint, error, success, id, disabled, ...props 
           className={`${input} ${border}`}
           {...props}
         />
-        {success && !error && (
+        {valid && (
           <Icon name="status-success" size={22} className="absolute top-[19px] right-4 text-success" />
         )}
       </div>
-      <p id={messageId} aria-live="polite" className={`mt-2 flex gap-2 text-sm/5 empty:hidden ${tone}`}>
+      <p id={messageId} aria-live="polite" className={look}>
         {message && (
           <>
-            <Icon name={icon} size={18} className="mt-px shrink-0" />
+            <Icon name={error ? "alert-error" : "alert-info"} size={18} className="mt-px shrink-0" />
             <span>{message}</span>
           </>
         )}

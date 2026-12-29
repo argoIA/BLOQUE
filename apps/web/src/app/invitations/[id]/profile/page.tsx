@@ -34,7 +34,6 @@ export default async function InvitationProfilePage({ params }: PageProps<"/invi
       message={`${businessName} te invita como ${roleNames[role]}.`}
     >
       <h1 className="font-display text-3xl/9 font-semibold tracking-[-0.012em] [font-stretch:106%]">¿Cómo te llamas?</h1>
-      <p className="mt-2 text-base/6 text-content-muted">Pon tu nombre y elige tu color de perfil.</p>
       <ProfileForm
         initial={{ firstName: "", lastName: "", profileColor: defaultColor(session.userId) }}
         submitLabel="Entrar"

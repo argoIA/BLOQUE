@@ -82,7 +82,7 @@ function Fields({ draftKey, initial }: { draftKey: string; initial: () => Busine
   return (
     <form method="post" noValidate onSubmit={handleSubmit} className="mt-6 flex flex-col">
       <TextField
-        label="Nombre comercial (requerido)"
+        label="Nombre comercial"
         name="name"
         autoComplete="organization"
         placeholder="Distribuidora Caracas"
