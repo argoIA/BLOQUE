@@ -38,7 +38,7 @@ Viene puesta la de hoy, en la hora de Venezuela.
 En bolívares se elige la tasa: dólar BCV, euro BCV u otra, que se escribe. Cambiar de moneda convierte los precios escritos y lo avisa. Volver a la moneda anterior recupera el precio original si no se tocó.
 
 ### INV-10 · La tasa del BCV se consulta sola
-Una vez al día, y se guarda con su fecha y su fuente. Se usa la del día de la compra. Si ese día no se publicó, como un domingo, se usa la última anterior. Si la consulta falla, se usa la última guardada y se dice de qué día es. Si no hay ninguna anterior a la compra, se pide escribirla.
+Una vez al día, y se guarda con su fecha y su fuente. Se usa la del día de la compra. Si ese día no se publicó, como un domingo, se usa la última anterior. Si la consulta falla, se usa la última guardada y se dice de qué día es. Si falla o la del día aún no salió, se vuelve a consultar pasados 30 minutos. Si no hay ninguna anterior a la compra, se pide escribirla.
 
 ### INV-11 · Comprar otra vez a un proveedor trae sus insumos
 Con el último precio en dólares. Si se paga en bolívares, el precio se deja vacío. Se recuerdan la moneda y el tipo de tasa.
@@ -146,7 +146,7 @@ Cambian algo que otra persona pudo tocar.
 | INV-07 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql` (faltan la API y la pantalla) |
 | INV-08 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql` (faltan la API y la pantalla) |
 | INV-09 | `supabase/migrations/20261229201200_keep_exchange_rates.sql` (faltan la API y la pantalla) |
-| INV-10 | `supabase/migrations/20261229201200_keep_exchange_rates.sql` (faltan la consulta diaria y la pantalla) |
+| INV-10 | `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
 | INV-11 | `supabase/migrations/20261229210000_read_suppliers.sql` (faltan la API y la pantalla) |
 | INV-12 | pendiente |
 | INV-13 | `supabase/migrations/20261229205000_read_inventory.sql` (falta la pantalla) |

@@ -4,6 +4,7 @@ import { businessesRoutes } from "./modules/businesses/businesses.routes.ts";
 import { invitationsRoutes } from "./modules/businesses/invitations.routes.ts";
 import { membersRoutes } from "./modules/businesses/members.routes.ts";
 import { receivedInvitationsRoutes } from "./modules/businesses/received-invitations.routes.ts";
+import { exchangeRatesRoutes } from "./modules/inventory/exchange-rates.routes.ts";
 import { usersRoutes } from "./modules/users/users.routes.ts";
 
 const app = new Hono()
@@ -12,7 +13,8 @@ const app = new Hono()
   .route("/", businessesRoutes)
   .route("/", membersRoutes)
   .route("/", invitationsRoutes)
-  .route("/", receivedInvitationsRoutes);
+  .route("/", receivedInvitationsRoutes)
+  .route("/", exchangeRatesRoutes);
 
 app.notFound((c) =>
   c.json({ error: { code: "not_found", message: "Not found" } }, 404),

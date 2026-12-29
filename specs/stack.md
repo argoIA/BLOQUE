@@ -14,6 +14,7 @@
 | API | Hono 5 | Separa las reglas del negocio de la web y comparte tipos con ella | Versión mayor reciente. Web y API deben usar la misma | API dentro de Next.js: menos piezas, pero ata las reglas a la web |
 | Datos | Supabase (Postgres) | Negocios, miembros y pedidos son datos relacionados | El plan Free se pausa tras 1 semana sin uso y no tiene copias de seguridad | Base de datos y login por separado |
 | Login | Supabase Auth, código por correo | Trae el código de 6 dígitos, sin contraseñas | El código caduca en 1 hora por defecto y se puede pedir uno cada 60 s | Login propio |
+| Tasa del BCV | [DolarAPI](https://ve.dolarapi.com) | Da el dólar y el euro oficiales sin registro. El 2026-12-29 coincidió con la web del BCV | Servicio de terceros, sin garantía. Si falla, se usa la última tasa guardada | Leer la web del BCV: se rompe si cambia su diseño |
 | Correo | Resend | El correo de Supabase solo llega al equipo, 2 por hora, y no sirve para producción | Gratis: 3.000 al mes y 100 al día. Necesita un dominio propio | Correo integrado de Supabase |
 
 ## Librerías
