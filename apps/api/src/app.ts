@@ -1,10 +1,16 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
+import { BusinessError } from "./lib/businessError.ts";
 import { businessesRoutes } from "./modules/businesses/businesses.routes.ts";
 import { invitationsRoutes } from "./modules/businesses/invitations.routes.ts";
 import { membersRoutes } from "./modules/businesses/members.routes.ts";
 import { receivedInvitationsRoutes } from "./modules/businesses/received-invitations.routes.ts";
 import { exchangeRatesRoutes } from "./modules/inventory/exchange-rates.routes.ts";
+import { materialsRoutes } from "./modules/inventory/materials.routes.ts";
+import { purchasesRoutes } from "./modules/inventory/purchases.routes.ts";
+import { stockOutsRoutes } from "./modules/inventory/stock-outs.routes.ts";
+import { suppliersRoutes } from "./modules/inventory/suppliers.routes.ts";
+import { productsRoutes } from "./modules/products/products.routes.ts";
 import { usersRoutes } from "./modules/users/users.routes.ts";
 
 const app = new Hono()
@@ -14,7 +20,12 @@ const app = new Hono()
   .route("/", membersRoutes)
   .route("/", invitationsRoutes)
   .route("/", receivedInvitationsRoutes)
-  .route("/", exchangeRatesRoutes);
+  .route("/", exchangeRatesRoutes)
+  .route("/", materialsRoutes)
+  .route("/", purchasesRoutes)
+  .route("/", stockOutsRoutes)
+  .route("/", suppliersRoutes)
+  .route("/", productsRoutes);
 
 app.notFound((c) =>
   c.json({ error: { code: "not_found", message: "Not found" } }, 404),
@@ -27,6 +38,8 @@ app.onError((error, c) => {
       error.status,
     );
   }
+
+  if (error instanceof BusinessError) return c.json(error.body, error.status);
 
   console.error(error);
   return c.json(
