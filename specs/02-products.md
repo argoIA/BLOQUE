@@ -42,10 +42,13 @@ Y si no alcanza para hacer uno. El servidor no le envía costos, ganancias, insu
 Queda "por enviar" en el dispositivo, como en INV-32. Editarlo o dejar de venderlo necesita conexión.
 
 ### PROD-12 · Repetir el envío no crea dos productos
-El identificador se crea en el dispositivo.
+El identificador se crea en el dispositivo. Si llega el mismo con otro contenido, se rechaza.
 
 ### PROD-13 · Si dos personas cambian el mismo producto, gana la primera
 A la segunda se le pide recargar.
+
+### PROD-14 · Cada cambio guarda quién, cuándo y qué decía antes
+Crear, editar, dejar de vender y recuperar. Todavía no se ve en ninguna pantalla.
 
 ## Fuera de alcance
 - Descuentos y precios por cliente.
@@ -66,5 +69,6 @@ A la segunda se le pide recargar.
 | PROD-09 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql` (faltan la API y la pantalla) |
 | PROD-10 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
 | PROD-11 | pendiente |
-| PROD-12 | `supabase/migrations/20261229204000_save_products.sql` (faltan la API y la pantalla) |
+| PROD-12 | `supabase/migrations/20261229232000_keep_product_changes.sql` (faltan la API y la pantalla) |
 | PROD-13 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql` (faltan la API y la pantalla) |
+| PROD-14 | `supabase/migrations/20261229232000_keep_product_changes.sql`, `supabase/migrations/20261229232500_keep_product_archiving.sql` |

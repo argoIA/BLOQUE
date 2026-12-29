@@ -26,7 +26,7 @@ $$;
 
 create function tests.buy(purchase text, on_date date, lines jsonb, supplier text default null, business text default 'caracas')
 returns integer language sql as $$
-  select public.add_purchase(tests.id(business), tests.id(purchase), on_date, 'USD', lines, supplier)
+  select (public.add_purchase(tests.id(business), tests.id(purchase), on_date, 'USD', lines, supplier) ->> 'version')::integer
 $$;
 
 create function tests.take(stock_out text, material text, quantity numeric, on_date date default null)

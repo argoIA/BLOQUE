@@ -62,7 +62,7 @@ select throws_ok(query, '42501', null, 'without a session nobody uses ' || name)
 select throws_ok($$select * from public.find_exchange_rates()$$, '42501', null, 'without a session nobody reads rates');
 
 create temporary table inventory_tables as select unnest(array['materials', 'suppliers', 'purchases', 'purchase_lines',
-  'stock_outs', 'stock_changes', 'products', 'product_materials', 'exchange_rates']) as name;
+  'stock_outs', 'stock_changes', 'products', 'product_materials', 'product_changes', 'exchange_rates']) as name;
 reset role;
 select ok(relrowsecurity, 'RLS is on in ' || relname) from pg_class
   where relnamespace = 'public'::regnamespace and relname in (select name from inventory_tables);

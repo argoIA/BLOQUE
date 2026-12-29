@@ -8,7 +8,7 @@ select throws_ok($$select tests.take('s0', 'ajo', 101)$$, 'BQ010', 'not_enough_s
 select is(tests.detail($$select tests.take('s0', 'ajo', 180)$$) - 'material_id' - 'short_on',
   '{"name":"ajo","measure":"kg","reason":"not_enough","available":100,"gone":180}', 'INV-16: it says how much is left');
 select is(tests.take('s1', 'ajo', 44, tests.today() - 3), 1, 'INV-15: stock is taken out');
-select is(tests.take('s1', 'ajo', 44), 1, 'INV-14: a repeated send is accepted');
+select is(tests.take('s1', 'ajo', 44, tests.today() - 3), 1, 'INV-14: a repeated send is accepted');
 select is(tests.stock('ajo'), 56::numeric, 'INV-14: and it is taken out once');
 select throws_ok($$select tests.take('s2', 'ajo', 1, tests.today() - 6)$$, 'BQ010', null, 'INV-16: nor before there was any');
 select throws_ok($$select tests.take('s2', 'ajo', 1, tests.today() + 1)$$, 'BQ017', null, 'a future date is refused');
@@ -61,12 +61,16 @@ select is((select count(*)::int from public.find_materials(tests.id('caracas')) 
 select is((select count(*)::int from public.find_suppliers(tests.id('caracas')) where name = 'Nuevo'), 0, 'INV-21: and so does its supplier');
 select throws_ok($$select * from public.find_purchase(tests.id('caracas'), tests.id('p3'))$$, 'BQ002', null, 'INV-21: and the purchase');
 select is(public.add_purchase(tests.id('caracas'), tests.id('p4'), tests.today(), 'USD',
-  jsonb_build_array(tests.line('laurel', 1, 10, 5) || '{"measure":"unit"}')), 1, 'after undoing, the name is free with another measure');
+  jsonb_build_array(tests.line('laurel', 1, 10, 5) || '{"measure":"unit"}')) -> 'version', '1'::jsonb, 'after undoing, the name is free with another measure');
 select public.create_product(tests.id('caracas'), tests.id('sopa'), 'Sopa', 1, jsonb_build_array(jsonb_build_object('material_id',
   (select id from public.find_materials(tests.id('caracas')) where name = 'laurel'), 'quantity', 1)));
 select throws_ok($$select public.undo_purchase(tests.id('caracas'), tests.id('p4'), 1)$$, 'BQ015', null, 'INV-21: not while a product uses its material');
 
 select tests.buy('p5', tests.today(), jsonb_build_array(tests.line('malla', 10, 10, 5)));
+select tests.take('s4b', 'malla', 1);
+select is(tests.take('s4b', 'malla', 1), 1, 'INV-14: a repeated stock out is accepted');
+select throws_ok($$select tests.take('s4b', 'malla', 2)$$, 'BQ022', 'id_reused', 'INV-14: the same id with another quantity is refused');
+select public.undo_stock_out(tests.id('caracas'), tests.id('s4b'), 1);
 select tests.take('s5', 'malla', 79);
 select is((select is_low from public.find_materials(tests.id('caracas')) where name = 'malla'), false, 'INV-24: 21 of 100 is not low');
 select tests.take('s6', 'malla', 1);

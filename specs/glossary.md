@@ -26,6 +26,7 @@
 | Contenido | `content` | | Cuántos kilos o unidades trae cada saco, caja o paquete. Suelto es 1 | `packages`: cuántos sacos, cajas o paquetes llegaron |
 | Salida, sacar | `StockOut` | `stock_outs` | Insumo que se fue sin venderse, con su motivo | Una venta: la restará el pedido |
 | Cambio de inventario | `StockChange` | `stock_changes` | Quién guardó, corrigió, anuló o deshizo algo del inventario, cuándo y qué decía antes | El movimiento: la compra o la salida |
+| Cambio de producto | `ProductChange` | `product_changes` | Quién creó, editó, dejó de vender o recuperó un producto, cuándo y qué decía antes | Cambio de inventario |
 | Tasa | `ExchangeRate` | `exchange_rates` | Bolívares por dólar o por euro que publica el BCV un día | La tasa de una compra, que se copia y no cambia |
 | Pedido | `Order` | `orders` | Lo que un cliente compra, con su autor. Nunca se borra | Factura: Bloque no la emite en la primera versión |
 | Línea del pedido | `OrderLine` | `order_lines` | Un producto del pedido, con cantidad y precio copiado | `Product` |

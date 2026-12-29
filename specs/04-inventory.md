@@ -21,7 +21,7 @@ Se registra solo al escribirlo en una compra. Dos proveedores del mismo negocio 
 Los movimientos son compras, salidas y, cuando exista Pedidos, ventas. No se guarda un total aparte. El costo es el promedio ponderado: cada compra se mezcla con lo que quedaba, y una salida no lo cambia. Los movimientos cuentan por su fecha. En el mismo día, primero las compras y después las salidas, cada una por el orden en que se guardó.
 
 ### INV-05 · El dinero se guarda exacto
-Con decimales, nunca en coma flotante. Una compra conserva la moneda, el precio que se pagó y la tasa. Los costos se comparan y se muestran en dólares.
+Con decimales, nunca en coma flotante. Cabe hasta un millón de millones, con 8 decimales como máximo. Una compra conserva la moneda, el precio que se pagó y la tasa. Los costos se comparan y se muestran en dólares.
 
 ## Reglas: cargar
 
@@ -35,7 +35,7 @@ Se escribe con coma o con punto. `1.500` es mil quinientos, y `1.500,50` lleva d
 Viene puesta la de hoy, en la hora de Venezuela.
 
 ### INV-09 · Se paga en dólares o en bolívares
-En bolívares se elige la tasa: dólar BCV, euro BCV u otra, que se escribe. Cambiar de moneda convierte los precios escritos y lo avisa. Volver a la moneda anterior recupera el precio original si no se tocó.
+En bolívares se elige la tasa: dólar BCV, euro BCV u otra, que se escribe. Cambiar de moneda convierte los precios escritos y lo avisa. Volver a la moneda anterior recupera el precio original si no se tocó. El costo en dólares es el precio en bolívares entre la tasa elegida. Con euro BCV se supone un precio en dólares cobrado a la tasa del euro (falta que Andrés lo confirme).
 
 ### INV-10 · La tasa del BCV se consulta sola
 Una vez al día, y se guarda con su fecha y su fuente. Se usa la del día de la compra. Si es un día pasado que no está guardado, se busca en el historial y se guarda también. Si ese día no se publicó, como un domingo, se usa la última anterior. Si la consulta falla, se usa la última guardada y se dice de qué día es. Si falla o la del día aún no salió, se vuelve a consultar pasados 30 minutos. Una tasa que salta un solo día y vuelve a su valor se toma por un error de la fuente y se usa la anterior. Si no hay ninguna anterior a la compra, se pide escribirla.
@@ -50,7 +50,7 @@ Si hay cantidades escritas y se elige otro proveedor, se pregunta: seguir con la
 Si el insumo ya existe. Se puede aceptar o escribir otro precio.
 
 ### INV-14 · Repetir el envío no carga dos veces
-El identificador se crea en el dispositivo.
+El identificador se crea en el dispositivo. Si llega el mismo con otro contenido, se rechaza: nada se pierde en silencio.
 
 ## Reglas: sacar
 
@@ -140,30 +140,30 @@ Cambian algo que otra persona pudo tocar.
 | INV-01 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229203500_change_materials.sql` (faltan la API, la pantalla y sugerir nombres parecidos) |
 | INV-02 | `supabase/migrations/20261229201500_add_purchases.sql` (faltan la API y la pantalla) |
 | INV-03 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql` (faltan la API y la pantalla) |
-| INV-04 | `supabase/migrations/20261229201000_calculate_stock.sql` (faltan la API y la pantalla) |
-| INV-05 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `supabase/migrations/20261229201500_add_purchases.sql` (faltan la API y la pantalla) |
+| INV-04 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229231000_price_in_usd.sql` (faltan la API y la pantalla) |
+| INV-05 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229230500_limit_amounts.sql`, `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `supabase/migrations/20261229201500_add_purchases.sql` (faltan la API y la pantalla) |
 | INV-06 | pendiente |
 | INV-07 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201500_add_purchases.sql` (faltan la API y la pantalla) |
 | INV-08 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql` (faltan la API y la pantalla) |
-| INV-09 | `supabase/migrations/20261229201200_keep_exchange_rates.sql` (faltan la API y la pantalla) |
+| INV-09 | `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `supabase/migrations/20261229231000_price_in_usd.sql` (faltan la API y la pantalla) |
 | INV-10 | `supabase/migrations/20261229201200_keep_exchange_rates.sql`, `apps/api/src/modules/inventory/` (falta la pantalla) |
-| INV-11 | `supabase/migrations/20261229210000_read_suppliers.sql` (faltan la API y la pantalla) |
+| INV-11 | `supabase/migrations/20261229231000_price_in_usd.sql` (faltan la API y la pantalla) |
 | INV-12 | pendiente |
 | INV-13 | `supabase/migrations/20261229205000_read_inventory.sql` (falta la pantalla) |
-| INV-14 | `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
+| INV-14 | `supabase/migrations/20261229230000_refuse_reused_ids.sql` (faltan la API y la pantalla) |
 | INV-15 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
 | INV-16 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
 | INV-17 | `supabase/migrations/20261229205000_read_inventory.sql` (falta la pantalla) |
 | INV-18 | `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
 | INV-19 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
-| INV-20 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229205500_read_movements.sql`, `supabase/migrations/20261229220000_undo_last_change.sql` (faltan la API y la pantalla) |
+| INV-20 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229231500_read_costs_in_usd.sql`, `supabase/migrations/20261229220000_undo_last_change.sql` (faltan la API y la pantalla) |
 | INV-21 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `supabase/migrations/20261229220000_undo_last_change.sql` (faltan la API y la pantalla) |
 | INV-22 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229205000_read_inventory.sql` (faltan la API y la pantalla) |
 | INV-23 | `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql` (faltan la API y la pantalla) |
 | INV-24 | `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229203500_change_materials.sql` (faltan la API y la pantalla) |
-| INV-25 | `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229205500_read_movements.sql`, `supabase/migrations/20261229210000_read_suppliers.sql` (faltan la API y la pantalla) |
-| INV-26 | `supabase/migrations/20261229210000_read_suppliers.sql` (faltan la API y la pantalla) |
-| INV-27 | `supabase/migrations/20261229210000_read_suppliers.sql`, `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
+| INV-25 | `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229231500_read_costs_in_usd.sql` (faltan la API y la pantalla) |
+| INV-26 | `supabase/migrations/20261229231500_read_costs_in_usd.sql` (faltan la API y la pantalla) |
+| INV-27 | `supabase/migrations/20261229231500_read_costs_in_usd.sql`, `supabase/migrations/20261229210500_read_products.sql` (faltan la API y la pantalla) |
 | INV-28 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `supabase/migrations/20261229201500_add_purchases.sql` (faltan la API y la pantalla) |
 | INV-29 | pendiente |
 | INV-30 | `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql` (faltan la API y la pantalla) |
