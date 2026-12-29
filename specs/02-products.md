@@ -1,0 +1,53 @@
+# 02 · Productos
+
+> El dueño dice qué vende, a cuánto y qué usa. Bloque calcula cuánto gana. Parte de [product.md](product.md) y usa los insumos de [04-inventory.md](04-inventory.md).
+> Diseño y plan aprobados por Andrés el 2026-12-29.
+
+## Objetivo
+María crea "Malla de ajo 100 g": usa 105 g de ajo criollo y la vende a $0,70. Bloque le dice que le cuesta $0,44 y que gana $0,26 antes de gastos.
+
+## Reglas
+
+### PROD-01 · Un producto tiene nombre, precio y al menos un insumo
+El precio está en dólares y es mayor que cero. Dos productos del mismo negocio no se llaman igual, sin distinguir mayúsculas ni acentos.
+
+### PROD-02 · De cada insumo se dice cuánto lleva
+En gramos o kilos si se pesa, en unidades si se cuenta. Es mayor que cero e incluye lo que siempre se pierde, como la cáscara. Un insumo no se repite en el mismo producto. No se elige un insumo que ya no se usa.
+
+### PROD-03 · El costo se calcula con el costo promedio de sus insumos
+Cambia solo cuando cambia el inventario. No se guarda.
+
+### PROD-04 · La ganancia es el precio menos el costo
+Se dice que es antes de gastos. Si se vende por menos de lo que cuesta, se avisa y se deja guardar.
+
+### PROD-05 · Los productos se ven en tarjetas o en tabla
+En el teléfono, siempre en tarjetas. En la computadora se elige y el dispositivo lo recuerda. Se ven los insumos, sus proveedores, el costo, el precio y la ganancia.
+
+### PROD-06 · Se avisa si no alcanza para hacer uno
+Cuando lo que queda de alguno de sus insumos no llega para una unidad.
+
+### PROD-07 · Tras una subida de costo se propone un precio
+El que mantiene la ganancia anterior en dólares, redondeado hacia arriba al céntimo. El precio nunca cambia solo.
+
+### PROD-08 · Un producto se puede dejar de vender
+Sale de las listas, conserva su historial y se puede recuperar. Pide confirmación.
+
+### PROD-09 · Solo un dueño activo crea y cambia productos
+A un vendedor, el servidor se lo rechaza.
+
+### PROD-10 · El vendedor ve el nombre y el precio
+Y si no alcanza para hacer uno. El servidor no le envía costos, ganancias, insumos ni proveedores.
+
+### PROD-11 · Crear un producto aguanta un corte
+Queda "por enviar" en el dispositivo, como en INV-32. Editarlo o dejar de venderlo necesita conexión.
+
+### PROD-12 · Repetir el envío no crea dos productos
+El identificador se crea en el dispositivo.
+
+### PROD-13 · Si dos personas cambian el mismo producto, gana la primera
+A la segunda se le pide recargar.
+
+## Fuera de alcance
+- Descuentos y precios por cliente.
+- Precio en bolívares: se calculará con la tasa del día al vender.
+- Restar los insumos al vender: va en `05-orders.md`.

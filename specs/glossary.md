@@ -15,13 +15,21 @@
 | Vendedor | rol `seller` | | Miembro que vende para el negocio | `Client` |
 | Invitación | `Invitation` | `invitations` | Propuesta a un correo para unirse a un negocio con un rol. Guarda quién la envió | `Member`: solo existe cuando se acepta |
 | Cliente | `Client` | `clients` | La empresa que compra al negocio: un supermercado o un restaurante | `Business`: nuestro cliente |
-| Producto | `Product` | `products` | Lo que vende el negocio, con su precio actual en dólares | La línea del pedido, que guarda el precio de ese día |
+| Producto | `Product` | `products` | Lo que vende el negocio, con su precio actual en dólares | `Material`: lo que compra para hacerlo. La línea del pedido, que guarda el precio de ese día |
+| Insumo de un producto | `ProductMaterial` | `product_materials` | Cuánto lleva una unidad del producto de un insumo | `PurchaseLine`: cuánto se compró |
+| Insumo | `Material` | `materials` | Lo que el negocio compra para hacer sus productos: ajo, mallas, etiquetas | `Product`: lo que vende. No se llama `Supply` porque se parece a `Supplier` |
+| Proveedor | `Supplier` | `suppliers` | A quien el negocio le compra insumos | `Client`: a quien le vende |
+| Compra, carga | `Purchase` | `purchases` | Insumos que entraron un día, con su moneda y su tasa. El proveedor es opcional | `Order`: lo que un cliente le compra al negocio |
+| Línea de la compra | `PurchaseLine` | `purchase_lines` | Un insumo de la compra: cómo viene, contenido, cantidad y precio pagado | `Material` |
+| Salida, sacar | `StockOut` | `stock_outs` | Insumo que se fue sin venderse, con su motivo | Una venta: la restará el pedido |
+| Cambio de inventario | `StockChange` | `stock_changes` | Quién guardó, corrigió, anuló o deshizo algo del inventario, cuándo y qué decía antes | El movimiento: la compra o la salida |
+| Tasa | `ExchangeRate` | `exchange_rates` | Bolívares por dólar o por euro que publica el BCV un día | La tasa de una compra, que se copia y no cambia |
 | Pedido | `Order` | `orders` | Lo que un cliente compra, con su autor. Nunca se borra | Factura: Bloque no la emite en la primera versión |
 | Línea del pedido | `OrderLine` | `order_lines` | Un producto del pedido, con cantidad y precio copiado | `Product` |
 | Ajuste | `OrderAdjustment` | `order_adjustments` | Corrige un pedido ya entregado, con nota | Editar el pedido |
 | Devolución | ajuste `return` | | Volvió mercancía | `correction`: se anotó mal y no volvió nada |
-| Por enviar | | | Producto, cliente o pedido guardado solo en el dispositivo, sin sincronizar | Pedido `pending`: confirmado por el servidor y sin entregar |
-| Inventario | `Stock` | `stock` | Cantidad disponible de un producto | `Product` |
+| Por enviar | | | Producto, compra, salida, cliente o pedido guardado solo en el dispositivo, sin sincronizar | Pedido `pending`: confirmado por el servidor y sin entregar |
+| Inventario, lo que queda | `Stock` | | Cuánto queda de un insumo. Se calcula con sus movimientos y no tiene tabla | `Material` |
 | Historial | `OrderEvent` | `order_events` | Cada cambio de un pedido: quién, cuándo, qué y nota | `OrderAdjustment`: cambia lo que se debe |
 
 ## Estados
@@ -30,4 +38,4 @@
 | `Member` | `active`, `inactive` |
 | `Invitation` | `pending`, `accepted`, `cancelled`. No se guardan `expired`, que se calcula con `expires_at`, ni `failed`, que es una `pending` sin `emailed_at`: su correo no se pudo enviar |
 | `Order` | `pending`, `delivered`, `cancelled` |
-| `Product`, `Client` | `active`, `archived` |
+| `Product`, `Material`, `Client` | `active`, `archived` |

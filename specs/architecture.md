@@ -25,6 +25,7 @@
 | Cada cliente tiene un vendedor asignado. La lista del vendedor se calcula | Un solo sitio que actualizar | P |
 | Si un vendedor se va, sus clientes pasan a otro. Si el dueño no elige, pasan a él | Ningún cliente queda sin atender | A, y P el reparto por defecto |
 | Quien recibe un cliente ve sus pedidos anteriores. El autor de cada pedido no cambia | Necesita el historial, y lo vendido es historia | P |
+| El vendedor no recibe costos, ganancias ni proveedores. El servidor no se los envía, ni consultando las tablas | Son datos del dueño, y esconderlos solo en la pantalla no los protege | A |
 | El vendedor no cambia precios ni hace descuentos | Descuentos fuera de la primera versión | P los precios, A los descuentos |
 
 ### 3. Dinero
@@ -33,7 +34,9 @@
 | El pedido copia el precio al crearse. Un cambio posterior no lo toca | Se vendió a ese precio | A |
 | Precios y deudas en dólares. Los bolívares se calculan con la tasa del día | Fijarlos en bolívares obligaría a cambiarlos a diario | A |
 | Un pago guarda monto y moneda recibidos, fecha, tasa, fecha y fuente de la tasa, y equivalente en dólares | Se puede explicar un año después | A la tasa, P el resto |
-| Los importes nunca se guardan en coma flotante | Se pierden céntimos | P |
+| Una compra guarda la moneda, el precio pagado y, en bolívares, la tasa con su tipo y su fecha. El costo en dólares se calcula | Se puede explicar un año después | A |
+| El costo de un insumo es el promedio ponderado de sus movimientos. Se calcula y no se guarda | Un solo sitio que corregir | A |
+| Los importes nunca se guardan en coma flotante | Se pierden céntimos | A |
 
 ### 4. Historial: qué no se borra
 | Decisión | Por qué | |
@@ -42,15 +45,17 @@
 | Un pedido entregado no se edita. Se corrige con una operación aparte | Lo entregado ya ocurrió | A |
 | Esa operación es un **ajuste** con tipo: `return` (volvió mercancía) o `correction` (se anotó mal) | Llamar devolución a un error falsearía las devoluciones del cliente | P |
 | Cada cambio de un pedido guarda quién, cuándo, qué cambió y la nota | Responde a "¿quién tocó esto?" | A |
-| La nota es obligatoria al cancelar, ajustar o archivar. Al editar un pedido pendiente es opcional | Pedirla siempre acaba en notas vacías | P |
-| Productos y clientes se archivan, no se borran: no salen en pedidos nuevos, pero siguen en los antiguos | Los pedidos viejos siguen completos | A los clientes, P los productos |
+| La nota es obligatoria al cancelar o ajustar un pedido y al archivar un cliente. Dejar de usar un insumo o de vender un producto solo pide confirmación. Al editar un pedido pendiente es opcional | Pedirla siempre acaba en notas vacías | P |
+| Productos, insumos y clientes se archivan, no se borran: no salen en pedidos nuevos, pero siguen en los antiguos | Los pedidos viejos siguen completos | A |
+| Una compra o una salida se corrige, se anula o se deshace. Nunca se borra, y ningún cambio deja el inventario en negativo en ningún día | Se sabe quién la tocó y qué decía antes | A |
 | Archivar un producto no cancela sus pedidos pendientes. Se avisa al dueño y él decide | Puede quedar mercancía para cumplirlos | P |
 
 ### 5. Cortes de luz y de internet
 | Decisión | Por qué | |
 |---|---|---|
 | Bloque necesita conexión. No es offline-first | Varios vendedores venden del mismo inventario a la vez | A |
-| Crear productos, clientes y pedidos aguanta cortes: lo creado se guarda en el dispositivo como "por enviar" y se sincroniza al volver la conexión | En Venezuela la luz y la señal fallan a menudo | A los productos y pedidos, P los clientes |
+| Crear productos, compras, salidas, clientes y pedidos aguanta cortes: lo creado se guarda en el dispositivo como "por enviar" y se sincroniza al volver la conexión | En Venezuela la luz y la señal fallan a menudo | A, y P los clientes |
+| Corregir, anular, deshacer, editar y archivar necesitan conexión | Cambian algo que otra persona pudo tocar | A |
 | Lo "por enviar" se guarda en disco, no en memoria. Si se apaga el equipo, sigue ahí al volver a abrir la app | Un corte de luz apaga el ordenador | P |
 | La sincronización ocurre con la app abierta | Es lo que funciona en todos los dispositivos sin una app nativa (por comprobar) | P |
 | Entrar, registrarse e invitar sí necesitan conexión | Dependen de un correo | P |
@@ -77,7 +82,7 @@ Todo es **P**:
 | Pregunta | Decisión | Qué nos haría cambiarla |
 |---|---|---|
 | ¿Dos personas cambian lo mismo? | Se rechaza el segundo cambio y se pide recargar | Que pase a menudo |
-| ¿Conexiones externas? | Solo el correo de invitación y el código de acceso | Facturación digital |
+| ¿Conexiones externas? | El correo de invitación, el código de acceso y la consulta diaria de la tasa del BCV. Si la consulta falla, se usa la última guardada | Facturación digital |
 | ¿Tamaño del primer año? | Hasta 20 negocios y 200 usuarios | Superarlo |
 | ¿Entornos? | `staging` y producción separados antes del primer usuario real | |
 
@@ -85,9 +90,9 @@ Todo es **P**:
 | Módulo | De qué se encarga | Usa a |
 |---|---|---|
 | `businesses` | Negocio, miembros e invitaciones | |
-| `products` | Productos y precio actual | `businesses` |
+| `inventory` | Insumos, proveedores, compras, salidas y tasas | `businesses` |
+| `products` | Productos, precio actual, insumos que llevan y ganancia | `businesses`, `inventory` |
 | `clients` | Clientes y su vendedor asignado | `businesses` |
-| `inventory` | Cuánto hay disponible de cada producto | `products` |
 | `orders` | Pedidos, ajustes e historial | `clients`, `products`, `inventory` |
 
 ## Antes de publicar
