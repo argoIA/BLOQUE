@@ -38,7 +38,7 @@ Viene puesta la de hoy, en la hora de Venezuela.
 En bolívares se elige la tasa: dólar BCV, euro BCV u otra, que se escribe. Cambiar de moneda convierte los precios escritos y lo avisa. Volver a la moneda anterior recupera el precio original si no se tocó.
 
 ### INV-10 · La tasa del BCV se consulta sola
-Una vez al día, y se guarda con su fecha y su fuente. Se usa la del día de la compra. Si ese día no se publicó, como un domingo, se usa la última anterior. Si la consulta falla, se usa la última guardada y se dice de qué día es. Si falla o la del día aún no salió, se vuelve a consultar pasados 30 minutos. Si no hay ninguna anterior a la compra, se pide escribirla.
+Una vez al día, y se guarda con su fecha y su fuente. Se usa la del día de la compra. Si es un día pasado que no está guardado, se busca en el historial y se guarda también. Si ese día no se publicó, como un domingo, se usa la última anterior. Si la consulta falla, se usa la última guardada y se dice de qué día es. Si falla o la del día aún no salió, se vuelve a consultar pasados 30 minutos. Una tasa que salta un solo día y vuelve a su valor se toma por un error de la fuente y se usa la anterior. Si no hay ninguna anterior a la compra, se pide escribirla.
 
 ### INV-11 · Comprar otra vez a un proveedor trae sus insumos
 Con el último precio en dólares. Si se paga en bolívares, el precio se deja vacío. Se recuerdan la moneda y el tipo de tasa.

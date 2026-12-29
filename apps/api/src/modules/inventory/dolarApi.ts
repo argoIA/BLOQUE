@@ -3,9 +3,10 @@ import { type ExchangeRate, type PublishedKind, venezuelaDay } from "./exchangeR
 
 const TIMEOUT = 3_000;
 const sources = {
-  bcv_usd: { url: "https://ve.dolarapi.com/v1/dolares/oficial", currency: "USD" },
-  bcv_eur: { url: "https://ve.dolarapi.com/v1/euros/oficial", currency: "EUR" },
+  bcv_usd: { path: "dolares/oficial", currency: "USD" },
+  bcv_eur: { path: "euros/oficial", currency: "EUR" },
 } as const;
+const source = "BCV, por DolarAPI";
 
 const answerSchema = z.object({
   moneda: z.string(),
@@ -13,19 +14,37 @@ const answerSchema = z.object({
   promedio: z.number().positive(),
   fechaActualizacion: z.iso.datetime({ offset: true }),
 });
+const historySchema = z.array(
+  z.object({
+    moneda: z.string().optional(),
+    fuente: z.literal("oficial"),
+    promedio: z.number().positive(),
+    fecha: z.iso.date(),
+  }),
+);
+
+async function ask(path: string): Promise<unknown> {
+  const response = await fetch(`https://ve.dolarapi.com/v1/${path}`, { signal: AbortSignal.timeout(TIMEOUT) });
+  if (!response.ok) throw new Error(`DolarAPI answered ${response.status}`);
+  return response.json();
+}
+
+const asText = (rate: number) => rate.toFixed(8).replace(/\.?0+$/, "");
 
 export async function fetchPublishedRate(kind: PublishedKind): Promise<ExchangeRate> {
-  const { url, currency } = sources[kind];
-  const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) });
-  if (!response.ok) throw new Error(`DolarAPI answered ${response.status}`);
+  const { path, currency } = sources[kind];
+  const { moneda, promedio, fechaActualizacion } = answerSchema.parse(await ask(path));
+  if (moneda !== currency) throw new Error("DolarAPI answered with another currency");
 
-  const answer = answerSchema.parse(await response.json());
-  if (answer.moneda !== currency) throw new Error("DolarAPI answered with another currency");
+  return { kind, rate: asText(promedio), rateOn: venezuelaDay(new Date(fechaActualizacion)), source };
+}
 
-  return {
-    kind,
-    rate: answer.promedio.toFixed(8).replace(/\.?0+$/, ""),
-    rateOn: venezuelaDay(new Date(answer.fechaActualizacion)),
-    source: "BCV, por DolarAPI",
-  };
+export async function fetchRateHistory(kind: PublishedKind): Promise<ExchangeRate[]> {
+  const { path, currency } = sources[kind];
+  const days = historySchema.parse(await ask(`historicos/${path}`));
+  if (days.some(({ moneda }) => moneda && moneda !== currency)) throw new Error("DolarAPI answered with another currency");
+
+  return days
+    .map(({ promedio, fecha }) => ({ kind, rate: asText(promedio), rateOn: fecha, source }))
+    .sort((a, b) => a.rateOn.localeCompare(b.rateOn));
 }

@@ -3,6 +3,8 @@ import { z } from "zod";
 export type PublishedKind = "bcv_usd" | "bcv_eur";
 export type ExchangeRate = { kind: PublishedKind; rate: string; rateOn: string; source: string };
 
+export const kinds: PublishedKind[] = ["bcv_usd", "bcv_eur"];
+
 const dayInVenezuela = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Caracas" });
 const DAY = 86_400_000;
 
@@ -19,4 +21,14 @@ export function isReasonable(published: ExchangeRate, known: ExchangeRate | unde
 
   const change = rate / Number(known.rate);
   return change > 0.5 && change < 2;
+}
+
+const isFarFrom = (rate: ExchangeRate, other: ExchangeRate) => {
+  const change = Number(rate.rate) / Number(other.rate);
+  return change > 1.15 || change < 0.85;
+};
+
+export function isIsolatedJump(rate: ExchangeRate, before: ExchangeRate | undefined, after: ExchangeRate | undefined) {
+  if (!before || !after) return false;
+  return isFarFrom(rate, before) && isFarFrom(rate, after) && !isFarFrom(before, after);
 }

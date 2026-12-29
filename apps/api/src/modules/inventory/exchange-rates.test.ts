@@ -34,8 +34,30 @@ const answer = (currency: "USD" | "EUR", change = {}) =>
     fechaActualizacion: "2026-12-29T00:00:00-04:00",
     ...change,
   });
+const published = [
+  ["2026-12-18", 940.7704, 1006.78],
+  ["2026-12-21", 947.4028, 1011.44722928],
+  ["2026-12-22", 948.4638, 1015.2071976],
+  ["2026-12-23", 948.9664, 1015.76414489],
+  ["2026-12-28", 949.2226, 1012.83000642],
+  ["2026-12-29", 950.0484, 1013.55913554],
+] as const;
+const history = (currency: "USD" | "EUR", change = {}) =>
+  Response.json(
+    published.map(([fecha, dollar, euro]) => ({
+      fuente: "oficial",
+      promedio: currency === "USD" ? dollar : euro,
+      fecha,
+      ...(currency === "EUR" && { moneda: "EUR" }),
+      ...change,
+    })),
+  );
+const historyCalls = () => dolarApi.mock.calls.filter(([url]) => String(url).includes("/historicos/"));
 const currencyOf = (url: unknown) => (String(url).includes("euros") ? "EUR" : "USD");
-const publish = (change = {}) => dolarApi.mockImplementation(async (url) => answer(currencyOf(url), change));
+const publish = (change = {}) => 
+  dolarApi.mockImplementation(async (url) =>
+    String(url).includes("/historicos/") ? history(currencyOf(url)) : answer(currencyOf(url), change),
+  );
 const ask = (query = "", token = "maria-token") =>
   app.request(`/exchange-rates${query}`, { headers: { Authorization: `Bearer ${token}` } });
 const rates = async (query = "") => (await (await ask(query)).json()).rates;
@@ -98,8 +120,9 @@ test("INV-10: two requests at once fetch it once", async () => {
 
 test("INV-10: nothing about the person is sent", async () => {
   await rates();
+  await rates("?on=2026-12-22");
   for (const [url, options] of dolarApi.mock.calls) {
-    expect(String(url)).toMatch(/^https:\/\/ve\.dolarapi\.com\/v1\/(dolares|euros)\/oficial$/);
+    expect(String(url)).toMatch(/^https:\/\/ve\.dolarapi\.com\/v1\/(historicos\/)?(dolares|euros)\/oficial$/);
     expect(Object.keys(options ?? {})).toEqual(["signal"]);
   }
 });
@@ -145,10 +168,10 @@ test("INV-10: on a weekend the last one is used and the source is asked every 30
   expect(dolarApi).toHaveBeenCalledTimes(4);
 });
 
-test("INV-10: a rate published for tomorrow is saved but not used today", async () => {
+test("INV-10: when tomorrow's rate is already out, today's comes from the history", async () => {
   publish({ fechaActualizacion: "2026-12-30T00:00:00-04:00" });
-  expect((await rates())[0]).toEqual(monday[0]);
-  expect(saved).toHaveLength(4);
+  expect((await rates())[0]).toEqual({ kind: "bcv_usd", rate: "950.0484", rateOn: "2026-12-29", source });
+  expect(saved.filter(({ rateOn }) => rateOn === "2026-12-30")).toHaveLength(2);
 });
 
 test("INV-10: with nothing saved and the source down, it has to be written", async () => {
@@ -160,11 +183,67 @@ test("INV-10: with nothing saved and the source down, it has to be written", asy
   expect(await response.json()).toEqual({ on: "2026-12-29", rates: [] });
 });
 
-test("INV-10: a past day uses its rate or the one before, without fetching", async () => {
-  saved.push({ kind: "bcv_usd", rate: "947.4028", rateOn: "2026-12-21", source });
-  expect(await rates("?on=2026-12-27")).toEqual([expect.objectContaining({ rate: "947.4028", rateOn: "2026-12-21" })]);
-  expect(await rates("?on=2026-12-01")).toEqual([]);
+test("INV-10: a past day that is saved is not fetched", async () => {
+  expect(await rates("?on=2026-12-28")).toEqual(monday);
   expect(dolarApi).not.toHaveBeenCalled();
+});
+
+test("INV-10: a past day that is missing is fetched, saved and answered", async () => {
+  expect(await rates("?on=2026-12-22")).toEqual([
+    { kind: "bcv_usd", rate: "948.4638", rateOn: "2026-12-22", source },
+    { kind: "bcv_eur", rate: "1015.2071976", rateOn: "2026-12-22", source },
+  ]);
+  await rates("?on=2026-12-22");
+  expect(historyCalls()).toHaveLength(2);
+});
+
+test("INV-10: a Sunday uses the rate before it and does not fetch on every request", async () => {
+  expect((await rates("?on=2026-12-27"))[0]).toMatchObject({ rate: "948.9664", rateOn: "2026-12-23" });
+
+  vi.setSystemTime(new Date("2026-12-29T18:00:00Z"));
+  await rates("?on=2026-12-27");
+  expect((await rates("?on=2026-12-20"))[0]).toMatchObject({ rateOn: "2026-12-18" });
+  expect(historyCalls()).toHaveLength(2);
+});
+
+test("INV-10: a past day before the history has to be written", async () => {
+  expect(await rates("?on=2020-01-01")).toEqual([]);
+});
+
+test("INV-10: a history that does not reach the day is asked again after 30 minutes", async () => {
+  vi.setSystemTime(new Date("2027-01-06T12:00:00Z"));
+  expect((await rates("?on=2027-01-05"))[0].rateOn).toBe("2026-12-29");
+  await rates("?on=2027-01-05");
+  expect(historyCalls()).toHaveLength(2);
+
+  vi.setSystemTime(new Date("2027-01-06T12:31:00Z"));
+  await rates("?on=2027-01-05");
+  expect(historyCalls()).toHaveLength(4);
+});
+
+test.each([
+  ["is down", async () => new Response("", { status: 503 })],
+  ["is too slow", async () => Promise.reject(new DOMException("timed out", "TimeoutError"))],
+  ["does not answer JSON", async () => new Response("<html>")],
+  ["sends an empty list", async () => Response.json([])],
+  ["sends text as the rate", async () => history("USD", { promedio: "948" })],
+  ["sends another source", async () => history("USD", { fuente: "paralelo" })],
+  ["sends another currency", async () => history("USD", { moneda: "EUR" })],
+])("INV-10: when the history %s, the last saved rate is answered once per 30 minutes", async (_, response) => {
+  dolarApi.mockImplementation(response);
+  saved = [{ ...monday[0]!, rateOn: "2026-12-18" }];
+
+  expect(await rates("?on=2026-12-22")).toEqual(saved);
+  await rates("?on=2026-12-22");
+  expect(historyCalls()).toHaveLength(2);
+});
+
+test("INV-10: a rate that jumps for a single day is skipped", async () => {
+  dolarApi.mockImplementation(async (url) => {
+    const days = (await history(currencyOf(url)).json()) as { fecha: string; promedio: number }[];
+    return Response.json(days.map((day) => (day.fecha === "2026-12-22" ? { ...day, promedio: 1400 } : day)));
+  });
+  expect((await rates("?on=2026-12-22"))[0]).toMatchObject({ rate: "947.4028", rateOn: "2026-12-21" });
 });
 
 test("INV-10: if saving fails, the last saved rate is answered", async () => {
