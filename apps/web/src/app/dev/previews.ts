@@ -3,6 +3,7 @@ import { AvatarPreview } from "./components/AvatarPreview";
 import { ButtonPreview } from "./components/ButtonPreview";
 import { ButtonLinkPreview } from "./components/ButtonLinkPreview";
 import { DateFieldPreview } from "./components/DateFieldPreview";
+import { DecimalFieldPreview } from "./components/DecimalFieldPreview";
 import { DialogPreview } from "./components/DialogPreview";
 import { EmailTextPreview } from "./components/EmailTextPreview";
 import { IconPreview } from "./components/IconPreview";
@@ -23,6 +24,7 @@ export const previews = {
   Button: ButtonPreview,
   ButtonLink: ButtonLinkPreview,
   DateField: DateFieldPreview,
+  DecimalField: DecimalFieldPreview,
   Dialog: DialogPreview,
   EmailText: EmailTextPreview,
   Icon: IconPreview,

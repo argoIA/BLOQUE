@@ -9,19 +9,27 @@ type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   hint?: string;
   error?: string;
   success?: string;
+  sign?: string;
+  unit?: string;
 };
 
 const input =
-  "h-15 w-full min-w-0 appearance-none rounded-sm bg-surface pr-12 text-lg/[26px] text-content placeholder:text-content-muted focus-visible:outline-offset-2 disabled:border-line disabled:bg-surface-muted disabled:text-content-muted [&::-webkit-date-and-time-value]:text-left";
+  "h-15 w-full min-w-0 appearance-none rounded-sm bg-surface text-lg/[26px] text-content placeholder:text-content-muted focus-visible:outline-offset-2 disabled:border-line disabled:bg-surface-muted disabled:text-content-muted [&::-webkit-date-and-time-value]:text-left";
+const starts = {
+  none: { normal: "pl-4", error: "pl-[15px]" },
+  short: { normal: "pl-9", error: "pl-[35px]" },
+  long: { normal: "pl-12", error: "pl-[47px]" },
+};
 
-export function TextField({ label, hint, error, success, id, disabled, ...props }: TextFieldProps) {
+export function TextField({ label, hint, error, success, sign, unit, id, disabled, ...props }: TextFieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const messageId = `${inputId}-message`;
   const message = error ?? success ?? hint;
   const border = error
-    ? "border-2 border-error pl-[15px]"
-    : "border border-line-strong pl-4 enabled:hover:border-action";
+    ? "border-2 border-error"
+    : "border border-line-strong enabled:hover:border-action";
+  const start = starts[!sign ? "none" : sign.length > 1 ? "long" : "short"][error ? "error" : "normal"];
   const valid = Boolean(success) && !error;
 
   return (
@@ -31,14 +39,23 @@ export function TextField({ label, hint, error, success, id, disabled, ...props 
         className={`text-[15px]/5 font-medium ${disabled ? "text-content-muted" : "text-content"}`}
       >
         {label}
+        {unit && <span className="sr-only"> {unit}</span>}
       </label>
       <div className="relative mt-2">
+        {sign && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-lg/[26px] text-content-muted"
+          >
+            {sign}
+          </span>
+        )}
         <input
           id={inputId}
           disabled={disabled}
           aria-invalid={Boolean(error)}
           aria-describedby={message ? messageId : undefined}
-          className={`${input} ${border}`}
+          className={`${input} ${border} ${start} ${valid ? "pr-12" : "pr-4"}`}
           {...props}
         />
         {valid && (
