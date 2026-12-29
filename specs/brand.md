@@ -124,6 +124,10 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 
 Los enlaces de volver con flecha, encima de un formulario, se quedan como enlaces: son navegación.
 
+## Elegir y escribir números
+- **Grupo de opciones** (`OptionGroup`): de dos a cinco respuestas a la vista. La elegida se distingue por cuatro señales, no solo por el color: fondo muy suave, borde de 2 px en grafito, letra 600 y una marca de verificación en la esquina. Miden al menos 48 px de alto, con 8 px entre ellas. Todas miden lo mismo: en una fila, o de dos en dos (`pairs`).
+- En alto contraste, lo elegido lleva un borde de 3 px y el foco va por fuera, para que se vean los dos.
+
 ## Iconos
 Propios, de trazo, como un dibujo técnico.
 - Cuadrícula de 24 y trazo de 1,75. El trazo crece con el icono, así el punto sigue siendo cuadrado.

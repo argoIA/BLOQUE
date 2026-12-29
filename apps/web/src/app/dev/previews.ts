@@ -8,6 +8,7 @@ import { IconPreview } from "./components/IconPreview";
 import { IconButtonPreview } from "./components/IconButtonPreview";
 import { InlineMessagePreview } from "./components/InlineMessagePreview";
 import { NavigationPreview } from "./components/NavigationPreview";
+import { OptionGroupPreview } from "./components/OptionGroupPreview";
 import { OtpInputPreview } from "./components/OtpInputPreview";
 import { SelectPreview } from "./components/SelectPreview";
 import { SeparatorPreview } from "./components/SeparatorPreview";
@@ -26,6 +27,7 @@ export const previews = {
   IconButton: IconButtonPreview,
   InlineMessage: InlineMessagePreview,
   Navigation: NavigationPreview,
+  OptionGroup: OptionGroupPreview,
   OtpInput: OtpInputPreview,
   Select: SelectPreview,
   Separator: SeparatorPreview,
