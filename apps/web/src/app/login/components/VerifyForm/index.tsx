@@ -76,7 +76,7 @@ export function VerifyForm({ email, initialSeconds, back = changeEmail, afterVer
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (code.length === codeLength) return verify(code);
-    setError(`Escribe los ${codeLength} números del código.`);
+    setError(code ? `Faltan números: el código tiene ${codeLength}.` : "Escribe el código que te enviamos.");
     focusCode();
   }
 

@@ -1,34 +1,46 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type SubmitEvent } from "react";
+import { useRef, useState, useTransition, type SubmitEvent } from "react";
 import { Button } from "@/components/Button";
 import { InlineMessage } from "@/components/InlineMessage";
 import { TextField } from "@/components/TextField";
-import { isEmail } from "@/lib/email";
+import { isEmail, normalizeEmail } from "@/lib/email";
+import { suggestEmail } from "@/lib/emailTypos";
 import { sendCode } from "../../actions";
 import type { SendResult } from "../../authErrors";
-
-const example = "Debe verse así: nombre@empresa.com";
+import { EmailSuggestion } from "../EmailSuggestion";
 
 export function LoginForm({ initialEmail }: { initialEmail: string }) {
   const router = useRouter();
+  const form = useRef<HTMLFormElement>(null);
   const [email, setEmail] = useState(initialEmail);
   const [touched, setTouched] = useState(false);
   const [status, setStatus] = useState<SendResult["status"] | null>(null);
   const [pending, startTransition] = useTransition();
 
   const valid = isEmail(email);
+  const empty = email.trim() === "";
+  const suggestion = valid ? suggestEmail(normalizeEmail(email)) : null;
+  const problem = empty ? "Escribe tu correo." : "Revisa tu correo. Debe verse así: nombre@gmail.com";
   const rejected = status === "invalid" || (touched && !valid);
   const loading = pending || status === "sent" || status === "wait";
   const failed = status === "failed";
+
+  const focusEmail = () => form.current?.querySelector("input")?.focus();
+
+  function change(next: string) {
+    setEmail(next);
+    setStatus(null);
+    if (empty) setTouched(false);
+  }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (loading) return;
     if (!valid) {
       setTouched(true);
-      event.currentTarget.querySelector("input")?.focus();
+      focusEmail();
       return;
     }
     setStatus(null);
@@ -40,30 +52,37 @@ export function LoginForm({ initialEmail }: { initialEmail: string }) {
   }
 
   return (
-    <form method="post" noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
-      <TextField
-        label="Correo"
-        name="email"
-        type="email"
-        inputMode="email"
-        autoComplete="email"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="send"
-        placeholder="nombre@empresa.com"
-        required
-        readOnly={loading}
-        value={email}
-        onChange={(event) => {
-          setEmail(event.target.value);
-          setStatus(null);
-        }}
-        onBlur={() => setTouched(email.trim() !== "")}
-        hint={example}
-        success={valid ? "Correo con formato correcto" : undefined}
-        error={rejected ? `Revisa tu correo. ${example}` : undefined}
-      />
+    <form ref={form} method="post" noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <div>
+        <TextField
+          label="Correo"
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="send"
+          placeholder="nombre@gmail.com"
+          required
+          readOnly={loading}
+          value={email}
+          onChange={(event) => change(event.target.value)}
+          onBlur={() => {
+            if (!empty) setTouched(true);
+          }}
+          error={rejected ? problem : undefined}
+        />
+        <EmailSuggestion
+          suggestion={suggestion}
+          disabled={loading}
+          onCorrect={(corrected) => {
+            change(corrected);
+            focusEmail();
+          }}
+        />
+      </div>
       {failed && (
         <InlineMessage tone="error" title="No pudimos enviar el código.">
           Revisa tu conexión e inténtalo otra vez.

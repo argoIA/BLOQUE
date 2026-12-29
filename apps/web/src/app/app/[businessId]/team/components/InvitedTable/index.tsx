@@ -1,6 +1,6 @@
 import { Table } from "@/components/Table";
 import { cell } from "@/components/Table/cell";
-import { suggestEmail } from "../../emailTypos";
+import { suggestEmail } from "@/lib/emailTypos";
 import { roleNames, type NewInvitation } from "../../team";
 import { EmailText } from "../EmailText";
 

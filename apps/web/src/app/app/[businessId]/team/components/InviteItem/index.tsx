@@ -2,7 +2,7 @@ import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { IconButton } from "@/components/IconButton";
 import { Select } from "@/components/Select";
-import { suggestEmail } from "../../emailTypos";
+import { suggestEmail } from "@/lib/emailTypos";
 import { roleNames, type NewInvitation, type Role } from "../../team";
 
 type InviteItemProps = {

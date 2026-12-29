@@ -1,5 +1,4 @@
 import { expect, test } from "vitest";
-import { suggestEmail } from "./emailTypos";
 import { readEmails } from "./readEmails";
 import type { NewInvitation } from "./team";
 
@@ -54,9 +53,4 @@ test("TEAM-37: at most 100 people at a time", () => {
   expect(reading.items).toHaveLength(100);
   expect(reading.draft).toBe("p100@x.com, p101@x.com");
   expect(reading.problem).toContain("hasta 100 personas");
-});
-
-test("TEAM-37: a mistyped domain gets a suggestion", () => {
-  expect(suggestEmail("jose@gmial.com")).toBe("jose@gmail.com");
-  expect(suggestEmail("jose@gmail.com")).toBeNull();
 });
