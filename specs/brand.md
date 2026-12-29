@@ -98,6 +98,8 @@ El fondo de las iniciales de cada persona. Solo para personas: ninguno repite un
 | `danger` | Su regla está en los tokens |
 | `ghost` | Acciones menores dentro del texto |
 
+Los enlaces de volver con flecha, encima de un formulario, se quedan como enlaces: son navegación.
+
 ## Iconos
 Propios, de trazo, como un dibujo técnico.
 - Cuadrícula de 24 y trazo de 1,75. El trazo crece con el icono, así el punto sigue siendo cuadrado.

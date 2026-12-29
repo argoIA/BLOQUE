@@ -7,6 +7,11 @@ export function ButtonLinkPreview() {
       <State name="primary">
         <ButtonLink href="/dev">Ir a Bloque</ButtonLink>
       </State>
+      <State name="secondary">
+        <ButtonLink href="/dev" variant="secondary">
+          Seguir como luis@distcaracas.com
+        </ButtonLink>
+      </State>
     </div>
   );
 }

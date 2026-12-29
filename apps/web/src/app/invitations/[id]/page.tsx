@@ -60,9 +60,9 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
         <SignOutButton action={switchAccount.bind(null, id)} variant="primary">
           Cambiar de cuenta
         </SignOutButton>
-        <Link href="/onboarding" className={`mt-2 wrap-anywhere ${link}`}>
+        <ButtonLink href="/onboarding" variant="secondary" className="mt-3">
           Seguir como {session.email}
-        </Link>
+        </ButtonLink>
       </InvitationScreen>
     );
   }
