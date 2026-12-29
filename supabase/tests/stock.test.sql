@@ -29,8 +29,8 @@ select is(tests.detail($$select public.correct_purchase(tests.id('caracas'), tes
 select tests.buy('p2', tests.today(), jsonb_build_array(tests.line('ajo', 10, 10, 42)));
 select throws_ok($$select public.cancel_purchase(tests.id('caracas'), tests.id('p1'), 1)$$, 'BQ010', null,
   'INV-19: a past day cannot go negative even if today there is enough');
-select throws_ok($$select public.undo_purchase(tests.id('caracas'), tests.id('p1'), 1)$$, 'BQ010', null,
-  'INV-21: a purchase that something depends on cannot be undone');
+select throws_ok($$select public.undo_purchase(tests.id('caracas'), tests.id('p1'), 1)$$, 'BQ019', null,
+  'INV-21: a purchase that was not the last thing saved cannot be undone');
 select is(tests.stock('ajo'), 156::numeric, 'what is refused changes nothing');
 
 select is(public.correct_stock_out(tests.id('caracas'), tests.id('s1'), 1, 40), 2, 'INV-18: what was taken out is corrected');
@@ -45,7 +45,7 @@ select is((select last_change from public.find_material_movements(tests.id('cara
 select throws_ok($$select public.undo_stock_out(tests.id('caracas'), tests.id('s1'), 3)$$, 'BQ019', null, 'INV-21: only the last change is undone');
 select is(public.cancel_stock_out(tests.id('caracas'), tests.id('s1'), 3), 4, 'INV-20: what was taken out is cancelled');
 select is(tests.stock('ajo'), 200::numeric, 'INV-20: and it no longer counts');
-select throws_ok($$select public.undo_stock_out(tests.id('caracas'), tests.id('s1'), 4)$$, 'BQ012', null, 'INV-20: a cancelled movement does not come back');
+select throws_ok($$select public.cancel_stock_out(tests.id('caracas'), tests.id('s1'), 4)$$, 'BQ012', null, 'INV-20: it is cancelled once');
 
 select is(public.cancel_purchase(tests.id('caracas'), tests.id('p2'), 1), 2, 'INV-20: a purchase is cancelled');
 select is((select status::text from public.find_material_movements(tests.id('caracas'), tests.id('ajo')) where id = tests.id('p2')),

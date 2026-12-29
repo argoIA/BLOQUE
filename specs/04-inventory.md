@@ -72,10 +72,10 @@ Proveedor, fecha, moneda, tasa, contenido, cantidades y precios. También se qui
 Ni ahora ni en ningún día pasado. Si pasa, no se guarda y se dice por qué: cuánto salió ya, o que ese día todavía no había mercancía.
 
 ### INV-20 · Anular deja el movimiento tachado
-Pide confirmación y dice qué cantidad cambia. No cuenta en el inventario ni en el historial de precios, y no se vuelve a activar.
+Pide confirmación y dice qué cantidad cambia. No cuenta en el inventario ni en el historial de precios. Solo vuelve si se deshace justo después (INV-21).
 
 ### INV-21 · Deshacer revierte lo último que se guardó
-Se ofrece justo después de guardar y pide confirmación. Lo deshecho desaparece de la pantalla. No se puede si otro movimiento posterior depende de él.
+Cargar, sacar, corregir, anular o dejar de usar. Se ofrece justo después de guardar y pide confirmación. Si fue una carga o una salida, desaparece de la pantalla. Si fue una corrección o una anulación, el movimiento queda como estaba. No se puede si otro cambio posterior depende de él. Cada persona deshace lo último que guardó ella.
 
 ### INV-22 · Cada cambio guarda quién, cuándo y qué decía antes
 Nada se borra de la base de datos.
@@ -156,8 +156,8 @@ Cambian algo que otra persona pudo tocar.
 | INV-17 | `supabase/migrations/20261229205000_read_inventory.sql` (falta la pantalla) |
 | INV-18 | `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
 | INV-19 | `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
-| INV-20 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229205500_read_movements.sql` (faltan la API y la pantalla) |
-| INV-21 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql` (faltan la API y la pantalla) |
+| INV-20 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229205500_read_movements.sql`, `supabase/migrations/20261229220000_undo_last_change.sql` (faltan la API y la pantalla) |
+| INV-21 | `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `supabase/migrations/20261229220000_undo_last_change.sql` (faltan la API y la pantalla) |
 | INV-22 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229201000_calculate_stock.sql`, `supabase/migrations/20261229205000_read_inventory.sql` (faltan la API y la pantalla) |
 | INV-23 | `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql` (faltan la API y la pantalla) |
 | INV-24 | `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229203500_change_materials.sql` (faltan la API y la pantalla) |

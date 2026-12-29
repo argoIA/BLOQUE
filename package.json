@@ -14,7 +14,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
-    "test:db": "supabase test db",
+    "test:db": "supabase test db && bash supabase/tests/concurrency.sh",
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {

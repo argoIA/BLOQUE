@@ -30,7 +30,7 @@ Cuando lo que queda de alguno de sus insumos no llega para una unidad.
 El que mantiene la ganancia anterior en dólares, redondeado hacia arriba al céntimo. El precio nunca cambia solo.
 
 ### PROD-08 · Un producto se puede dejar de vender
-Sale de las listas, conserva su historial y se puede recuperar. Pide confirmación.
+Sale de las listas, conserva su historial y se puede recuperar. Pide confirmación, y también se puede deshacer justo después.
 
 ### PROD-09 · Solo un dueño activo crea y cambia productos
 A un vendedor, el servidor se lo rechaza.
