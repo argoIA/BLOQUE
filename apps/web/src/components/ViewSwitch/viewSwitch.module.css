@@ -1,0 +1,21 @@
+.mark {
+  --step: 3rem;
+  clip-path: inset(0 calc(var(--after) * var(--step)) 0 calc(var(--before) * var(--step)) round 4px);
+  transition: clip-path 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mark {
+    display: none;
+  }
+
+  .view[aria-pressed="true"] {
+    border: 3px solid Highlight;
+  }
+}

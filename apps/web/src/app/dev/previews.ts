@@ -17,6 +17,7 @@ import { SeparatorPreview } from "./components/SeparatorPreview";
 import { SkeletonPreview } from "./components/SkeletonPreview";
 import { TablePreview } from "./components/TablePreview";
 import { TextFieldPreview } from "./components/TextFieldPreview";
+import { ViewSwitchPreview } from "./components/ViewSwitchPreview";
 
 export const previews = {
   Avatar: AvatarPreview,
@@ -38,6 +39,7 @@ export const previews = {
   Skeleton: SkeletonPreview,
   Table: TablePreview,
   TextField: TextFieldPreview,
+  ViewSwitch: ViewSwitchPreview,
 };
 
 export type PreviewName = keyof typeof previews;
