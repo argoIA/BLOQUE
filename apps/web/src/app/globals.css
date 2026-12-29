@@ -48,6 +48,12 @@ html:has(nav[data-floating]) {
   scroll-padding-bottom: 7.5rem;
 }
 
+@media (height >= 30rem) and (width < 64rem) {
+  html:has([data-bottom-bar]) {
+    scroll-padding-bottom: 14rem;
+  }
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }

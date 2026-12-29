@@ -8,6 +8,7 @@ export function AppNavigation({ businessId }: { businessId: string }) {
   const pathname = usePathname();
   const items: NavigationItem[] = [
     { href: `/app/${businessId}`, label: "Inicio", icon: "home" },
+    { href: `/app/${businessId}/inventory`, label: "Inventario", icon: "box" },
     { href: `/app/${businessId}/team`, label: "Equipo", icon: "team" },
   ];
 

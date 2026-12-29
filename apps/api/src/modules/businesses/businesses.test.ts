@@ -94,9 +94,9 @@ test("a business that belongs to someone else is not found", async () => {
 });
 
 test("lists the businesses of the person in the token", async () => {
-  vi.mocked(findBusinesses).mockResolvedValue([caracas]);
+  vi.mocked(findBusinesses).mockResolvedValue([{ ...caracas, role: "owner" }]);
   const response = await app.request("/businesses", { headers: { Authorization: "Bearer maria-token" } });
 
-  expect(await response.json()).toEqual({ businesses: [caracas] });
+  expect(await response.json()).toEqual({ businesses: [{ ...caracas, role: "owner" }] });
   expect(findBusinesses).toHaveBeenCalledWith(session);
 });

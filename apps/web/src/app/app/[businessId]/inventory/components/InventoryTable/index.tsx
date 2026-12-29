@@ -1,0 +1,73 @@
+import type { Material, Supplier } from "@bloque/api/types";
+import { ButtonLink } from "@/components/ButtonLink";
+import { Table } from "@/components/Table";
+import { cell } from "@/components/Table/cell";
+import { money, perMeasure } from "@/lib/amounts";
+import { LowStock } from "../../../components/LowStock";
+import { supplierNames, suppliersOf } from "../../suppliersOf";
+import { StockLeft } from "../StockLeft";
+
+type InventoryTableProps = { href: string; materials: Material[]; suppliers: Supplier[]; total: number };
+
+const columns = [
+  { name: "Insumo", className: "w-[47%] lg:w-[22%]" },
+  { name: "Proveedor", className: "hidden lg:table-cell lg:w-[22%]" },
+  { name: "Queda", className: "w-[30%] lg:w-[15%]", align: "right" as const },
+  { name: "Costo promedio", className: "hidden lg:table-cell lg:w-[17%]", align: "right" as const },
+  { name: "Valor", className: "hidden lg:table-cell lg:w-[14%]", align: "right" as const },
+  {
+    name: <span className="sr-only">Ficha</span>,
+    className: "w-[23%] lg:w-[10%]",
+    align: "right" as const,
+  },
+];
+const amountCell = `${cell} text-right tabular-nums`;
+const detail = "block text-sm/5 font-normal text-content-muted";
+
+export function InventoryTable({ href, materials, suppliers, total }: InventoryTableProps) {
+  return (
+    <Table
+      label="Inventario"
+      columns={columns}
+      footer={
+        <tr className="hidden lg:table-row">
+          <th scope="row" colSpan={4} className="px-4 pt-5 pb-3 text-left text-base/6 font-medium">
+            Total en mercancía
+          </th>
+          <td className="px-4 pt-5 pb-3 text-right text-base/6 font-semibold tabular-nums">{money(total)}</td>
+          <td />
+        </tr>
+      }
+    >
+      {materials.map((material) => {
+        const { id, name, measure, averageCost, stockValue, isLow } = material;
+        const from = supplierNames(suppliersOf(id, suppliers));
+        const cost = averageCost === null ? "—" : perMeasure(Number(averageCost), measure);
+
+        return (
+          <tbody key={id}>
+            <tr>
+              <th scope="row" className={`${cell} text-left`}>
+                <strong className="font-bold">{name}</strong>
+                <span className={`${detail} lg:hidden`}>{from}</span>
+                <span className={`${detail} lg:hidden`}>Costo promedio {cost}</span>
+                {isLow && <LowStock>Queda poco</LowStock>}
+              </th>
+              <td className={`${cell} hidden lg:table-cell`}>{from}</td>
+              <td className={amountCell}>
+                <StockLeft material={material} />
+              </td>
+              <td className={`${amountCell} hidden lg:table-cell`}>{cost}</td>
+              <td className={`${amountCell} hidden lg:table-cell`}>{money(Number(stockValue))}</td>
+              <td className={`${cell} text-right`}>
+                <ButtonLink variant="secondary" size="sm" href={`${href}/${id}`} aria-label={`Ver ${name}`}>
+                  Ver
+                </ButtonLink>
+              </td>
+            </tr>
+          </tbody>
+        );
+      })}
+    </Table>
+  );
+}

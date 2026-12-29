@@ -1,0 +1,41 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Icon } from "@/components/Icon";
+
+type InnerViewProps = { title: string; subtitle?: ReactNode; back: string | (() => void); children: ReactNode };
+
+const backLook =
+  "-ml-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 text-base/[22px] font-medium hover:bg-surface-muted active:bg-line lg:-mt-2";
+
+export function InnerView({ title, subtitle, back, children }: InnerViewProps) {
+  const backContent = (
+    <>
+      <Icon name="arrow-left" size={18} />
+      Volver
+    </>
+  );
+
+  return (
+    <div data-inner className="flex grow flex-col">
+      <div>
+        {typeof back === "string" ? (
+          <Link href={back} className={backLook}>
+            {backContent}
+          </Link>
+        ) : (
+          <button type="button" onClick={back} className={backLook}>
+            {backContent}
+          </button>
+        )}
+      </div>
+      <h1
+        tabIndex={-1}
+        className="mt-4 font-display text-[1.625rem]/8 font-semibold tracking-[-0.012em] wrap-anywhere outline-none! [font-stretch:106%] lg:mt-1 lg:text-4xl/[2.625rem]"
+      >
+        {title}
+      </h1>
+      {subtitle && <p className="mt-1 text-base/6 wrap-anywhere text-content-muted">{subtitle}</p>}
+      <div className="mt-8 flex grow flex-col lg:mt-10">{children}</div>
+    </div>
+  );
+}

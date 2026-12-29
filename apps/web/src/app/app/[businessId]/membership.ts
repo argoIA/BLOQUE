@@ -13,5 +13,5 @@ export const readMembership = cache(async (businessId: string) => {
   const business = businesses.find(({ id }) => id === businessId);
   if (!business) notFound();
 
-  return { email: session.email, profile, business };
+  return { userId: session.userId, email: session.email, profile, business };
 });

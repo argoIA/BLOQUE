@@ -1,6 +1,6 @@
 import type { Session } from "../../lib/session.ts";
 import { supabaseFor } from "../../lib/supabase.ts";
-import type { Business, NewBusiness } from "./business.ts";
+import type { JoinedBusiness, NewBusiness } from "./business.ts";
 
 export type CreateResult = "created" | "profile-required" | "not-found";
 
@@ -19,12 +19,12 @@ export async function createBusiness({ token }: Session, business: NewBusiness):
   return "created";
 }
 
-export async function findBusinesses({ token }: Session): Promise<Business[]> {
+export async function findBusinesses({ token }: Session): Promise<JoinedBusiness[]> {
   const { data } = await supabaseFor(token)
     .from("businesses")
-    .select("id, name")
+    .select("id, name, members!inner(role)")
     .order("created_at")
     .throwOnError();
 
-  return data;
+  return data.map(({ id, name, members: [membership] }) => ({ id, name, role: membership?.role }));
 }

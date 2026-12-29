@@ -21,3 +21,4 @@ export const newBusinessSchema = z.object({
 
 export type NewBusiness = z.output<typeof newBusinessSchema>;
 export type Business = { id: string; name: string };
+export type JoinedBusiness = Business & { role: "owner" | "seller" };
