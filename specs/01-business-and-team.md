@@ -40,7 +40,7 @@ Quien ya tiene negocio no vuelve a los pasos del registro. Quien llega a su invi
 La dirección dice en qué negocio se está. Al aceptar una invitación se entra a ese negocio, aunque la persona ya tenga otro. Un negocio ajeno responde "no encontrado". Quien tiene varios elige al entrar.
 
 ### TEAM-36 · El menú lleva a las secciones del negocio
-Está en todas las páginas, igual para todos los roles, y marca la sección actual: Inicio y Equipo. Inicio saluda con el primer nombre y el primer apellido. Cerrar sesión está en la cuenta, arriba a la derecha.
+Está en todas las páginas, igual para todos los roles, y marca la sección actual: Inicio y Equipo. El nombre de cada sección se lee también en el teléfono. Una sección aparece cuando existe. Inicio saluda con el primer nombre y el primer apellido. Cerrar sesión está en la cuenta, arriba a la derecha.
 
 ## Reglas: negocio
 
