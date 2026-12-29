@@ -2,6 +2,7 @@ import { AvatarColorPickerPreview } from "./components/AvatarColorPickerPreview"
 import { AvatarPreview } from "./components/AvatarPreview";
 import { ButtonPreview } from "./components/ButtonPreview";
 import { ButtonLinkPreview } from "./components/ButtonLinkPreview";
+import { CellFieldPreview } from "./components/CellFieldPreview";
 import { DateFieldPreview } from "./components/DateFieldPreview";
 import { DecimalFieldPreview } from "./components/DecimalFieldPreview";
 import { DialogPreview } from "./components/DialogPreview";
@@ -12,9 +13,11 @@ import { InlineMessagePreview } from "./components/InlineMessagePreview";
 import { NavigationPreview } from "./components/NavigationPreview";
 import { OptionGroupPreview } from "./components/OptionGroupPreview";
 import { OtpInputPreview } from "./components/OtpInputPreview";
+import { PriceChangePreview } from "./components/PriceChangePreview";
 import { SelectPreview } from "./components/SelectPreview";
 import { SeparatorPreview } from "./components/SeparatorPreview";
 import { SkeletonPreview } from "./components/SkeletonPreview";
+import { SummaryPreview } from "./components/SummaryPreview";
 import { TablePreview } from "./components/TablePreview";
 import { TextFieldPreview } from "./components/TextFieldPreview";
 import { ViewSwitchPreview } from "./components/ViewSwitchPreview";
@@ -24,6 +27,7 @@ export const previews = {
   AvatarColorPicker: AvatarColorPickerPreview,
   Button: ButtonPreview,
   ButtonLink: ButtonLinkPreview,
+  CellField: CellFieldPreview,
   DateField: DateFieldPreview,
   DecimalField: DecimalFieldPreview,
   Dialog: DialogPreview,
@@ -34,9 +38,11 @@ export const previews = {
   Navigation: NavigationPreview,
   OptionGroup: OptionGroupPreview,
   OtpInput: OtpInputPreview,
+  PriceChange: PriceChangePreview,
   Select: SelectPreview,
   Separator: SeparatorPreview,
   Skeleton: SkeletonPreview,
+  Summary: SummaryPreview,
   Table: TablePreview,
   TextField: TextFieldPreview,
   ViewSwitch: ViewSwitchPreview,

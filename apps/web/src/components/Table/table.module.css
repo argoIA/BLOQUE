@@ -38,7 +38,8 @@
     outline: 1px solid CanvasText;
   }
 
-  .table tbody > tr:first-child > * {
+  .table tbody > tr:first-child > *,
+  .table tfoot > tr > * {
     border-top: 1px solid CanvasText;
   }
 }

@@ -12,6 +12,21 @@ export function ButtonLinkPreview() {
           Seguir como luis@distcaracas.com
         </ButtonLink>
       </State>
+      <State name="con icono">
+        <ButtonLink href="/dev" icon="plus">
+          Cargar inventario
+        </ButtonLink>
+      </State>
+      <State name="md">
+        <ButtonLink href="/dev" variant="secondary" size="md">
+          Revisar precio
+        </ButtonLink>
+      </State>
+      <State name="sm">
+        <ButtonLink href="/dev" variant="secondary" size="sm">
+          Ver
+        </ButtonLink>
+      </State>
     </div>
   );
 }

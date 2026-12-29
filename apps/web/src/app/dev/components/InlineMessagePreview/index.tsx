@@ -1,3 +1,4 @@
+import { Button } from "@/components/Button";
 import { InlineMessage } from "@/components/InlineMessage";
 import { State } from "../State";
 
@@ -22,6 +23,15 @@ export function InlineMessagePreview() {
       <State name="success">
         <InlineMessage tone="success" title="Invitación enviada.">
           Luis recibirá un correo para unirse como vendedor.
+        </InlineMessage>
+      </State>
+      <State name="con botón">
+        <InlineMessage
+          tone="success"
+          title="Inventario actualizado."
+          action={<Button variant="secondary">Deshacer</Button>}
+        >
+          Entraron 100 kg de ajo criollo.
         </InlineMessage>
       </State>
       <State name="to-send">

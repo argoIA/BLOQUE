@@ -8,6 +8,7 @@ type InlineMessageProps = {
   tone: Tone;
   title?: string;
   children?: ReactNode;
+  action?: ReactNode;
 };
 
 const tones: Record<Tone, { icon: IconName; color: string; box: string }> = {
@@ -18,7 +19,7 @@ const tones: Record<Tone, { icon: IconName; color: string; box: string }> = {
   "to-send": { icon: "status-to-send", color: "text-to-send", box: "border-dashed border-to-send bg-surface" },
 };
 
-export function InlineMessage({ tone, title, children }: InlineMessageProps) {
+export function InlineMessage({ tone, title, children, action }: InlineMessageProps) {
   const { icon, color, box } = tones[tone];
 
   return (
@@ -27,9 +28,12 @@ export function InlineMessage({ tone, title, children }: InlineMessageProps) {
       className={`flex gap-3 rounded-sm border p-5 text-[15px]/[22px] text-content ${box}`}
     >
       <Icon name={icon} className={`mt-px shrink-0 ${color}`} />
-      <p>
-        {title && <strong className={`font-semibold ${color}`}>{title}</strong>} {children}
-      </p>
+      <div className="min-w-0 wrap-anywhere">
+        <p>
+          {title && <strong className={`font-semibold ${color}`}>{title}</strong>} {children}
+        </p>
+        {action && <div className="mt-4 flex flex-wrap gap-2">{action}</div>}
+      </div>
     </div>
   );
 }
