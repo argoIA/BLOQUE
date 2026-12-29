@@ -14,3 +14,9 @@ export function describeInvitation(
   const past = Math.floor(-left / day);
   return { state: "expired", when: past === 0 ? "Caducó hace menos de 1 día" : `Caducó hace ${days(past)}` };
 }
+
+const urgency = { failed: 0, expired: 1, current: 2 };
+
+export function problemsFirst<Item extends Pick<SentInvitation, "state">>(invitations: Item[]) {
+  return [...invitations].sort((a, b) => urgency[a.state] - urgency[b.state]);
+}

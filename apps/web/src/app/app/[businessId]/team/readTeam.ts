@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { apiFor } from "@/lib/api";
 import { readSession } from "@/lib/supabase/server";
-import { describeInvitation } from "./invitationState";
+import { describeInvitation, problemsFirst } from "./invitationState";
 import type { SentInvitation, TeamMember } from "./team";
 
 export async function readTeam(businessId: string): Promise<{ members: TeamMember[]; invitations: SentInvitation[] }> {
@@ -24,6 +24,8 @@ export async function readTeam(businessId: string): Promise<{ members: TeamMembe
 
   return {
     members,
-    invitations: invitations.map(({ id, email, role, ...sent }) => ({ id, email, role, ...describeInvitation(sent, now) })),
+    invitations: problemsFirst(
+      invitations.map(({ id, email, role, ...sent }) => ({ id, email, role, ...describeInvitation(sent, now) })),
+    ),
   };
 }

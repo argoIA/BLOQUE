@@ -38,9 +38,11 @@ test("TEAM-13 and TEAM-14: members and current invitations are skipped, and it i
   const reading = read("luis@distcaracas.com carlos@distcaracas.com jose@gmail.com", [jose]);
 
   expect(reading.items).toEqual([jose]);
-  expect(reading.skipped).toBe(
-    "luis@distcaracas.com ya es parte del equipo. No le enviaremos nada. carlos@distcaracas.com ya tiene una invitación vigente. No le enviaremos otra. jose@gmail.com ya está en la lista.",
-  );
+  expect(reading.skipped).toEqual([
+    "luis@distcaracas.com ya es parte del equipo.",
+    "carlos@distcaracas.com ya tiene una invitación vigente.",
+    "jose@gmail.com ya está en la lista.",
+  ]);
 });
 
 test("TEAM-15: an expired invitation can be sent again and keeps its role", () => {

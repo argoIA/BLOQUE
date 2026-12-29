@@ -87,7 +87,7 @@ El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio
 Hasta 100, cada una con su rol. Antes de enviar se confirman los correos y los roles. Si falla un correo, los demás se envían igual. Repetir el envío no duplica invitaciones. Si un dominio parece mal escrito, como `gmial.com`, se avisa y se deja enviar.
 
 ### TEAM-13 · A un correo con invitación vigente no se le envía otra
-Se avisa al dueño, y la invitación sigue igual. Solo se reenvían las caducadas y las que no se pudieron enviar: conservan su rol, y los 7 días vuelven a empezar. Para cambiar el rol, se cancela y se invita de nuevo.
+Se avisa al dueño, y la invitación sigue igual. Solo se reenvían las caducadas y las que no se pudieron enviar: conservan su rol, y los 7 días vuelven a empezar. Para cambiar el rol, se cancela y se invita de nuevo. Las que tienen un problema salen primero.
 
 ### TEAM-14 · No se invita a quien ya es miembro activo
 No se envía nada y se avisa al dueño.

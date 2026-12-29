@@ -83,11 +83,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
         )}
       </Section>
       {owner && invitations.length > 0 && (
-        <Section
-          title={`Invitaciones pendientes (${invitations.length})`}
-          hint="¿Te equivocaste de persona? Cancela su invitación y ya no podrá unirse."
-          className="mt-10"
-        >
+        <Section title={`Invitaciones pendientes (${invitations.length})`} className="mt-10">
           <PendingTable
             invitations={invitations}
             onResend={({ email, role }) =>
@@ -158,13 +154,12 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
   );
 }
 
-type SectionProps = { title: string; hint?: string; className: string; children: ReactNode };
+type SectionProps = { title: string; className: string; children: ReactNode };
 
-function Section({ title, hint, className, children }: SectionProps) {
+function Section({ title, className, children }: SectionProps) {
   return (
     <section className={className}>
       <h2 className="font-display text-[1.375rem]/7 font-semibold tracking-[-0.012em] [font-stretch:106%]">{title}</h2>
-      {hint && <p className="mt-1 text-[15px]/[22px] text-content-muted">{hint}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );

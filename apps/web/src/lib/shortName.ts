@@ -8,6 +8,10 @@ function firstSurname(lastName: string) {
   return end === -1 ? words.join(" ") : words.slice(0, end + 1).join(" ");
 }
 
+export function firstNameOf(firstName: string) {
+  return wordsOf(firstName)[0] ?? "";
+}
+
 export function shortName(firstName: string, lastName: string) {
-  return `${wordsOf(firstName)[0]} ${firstSurname(lastName)}`.trim();
+  return `${firstNameOf(firstName)} ${firstSurname(lastName)}`.trim();
 }

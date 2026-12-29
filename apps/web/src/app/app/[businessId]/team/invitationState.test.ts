@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { describeInvitation } from "./invitationState";
+import { describeInvitation, problemsFirst } from "./invitationState";
 import { sentNotice } from "./notices";
 import type { InvitationResult } from "./team";
 
@@ -17,6 +17,14 @@ test.each([
 
 test("TEAM-11: an invitation whose email was not sent is failed", () => {
   expect(describe("2027-01-04T12:00:00Z", false)).toEqual({ state: "failed", when: "No se pudo enviar" });
+});
+
+test("TEAM-13: failed invitations go first, then the expired ones, and each group keeps its order", () => {
+  const states = ["current", "expired", "failed", "current", "failed", "expired"] as const;
+  const invitations = states.map((state, id) => ({ id, state }));
+
+  expect(problemsFirst(invitations).map(({ id }) => id)).toEqual([2, 4, 1, 5, 0, 3]);
+  expect(invitations.map(({ id }) => id)).toEqual([0, 1, 2, 3, 4, 5]);
 });
 
 const results = (...outcomes: InvitationResult["outcome"][]) =>

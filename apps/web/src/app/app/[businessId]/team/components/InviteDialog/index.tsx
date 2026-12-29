@@ -24,7 +24,7 @@ export function InviteDialog(props: InviteDialogProps) {
   const form = useRef<HTMLFormElement>(null);
   const [draft, setDraft] = useState("");
   const [problem, setProblem] = useState("");
-  const [skipped, setSkipped] = useState("");
+  const [skipped, setSkipped] = useState<string[]>([]);
 
   const focusField = () => form.current?.querySelector("input")?.focus();
 
@@ -53,7 +53,7 @@ export function InviteDialog(props: InviteDialogProps) {
 
   function review() {
     const reading = draft.trim() ? add(draft) : null;
-    if (reading?.problem || reading?.skipped) return focusField();
+    if (reading?.problem || reading?.skipped.length) return focusField();
     onReview();
   }
 
@@ -98,22 +98,32 @@ export function InviteDialog(props: InviteDialogProps) {
             onChange={(event) => {
               setDraft(event.target.value);
               setProblem("");
-              setSkipped("");
+              setSkipped([]);
             }}
             onPaste={handlePaste}
             hint="Añade uno por uno o pega varios a la vez."
             error={problem || undefined}
           />
-          <p aria-live="polite" className="mt-2 flex gap-2 text-sm/5 text-content-muted empty:hidden">
-            {skipped && (
-              <>
-                <Icon name="alert-info" size={18} className="mt-px shrink-0" />
-                <span className="min-w-0 wrap-anywhere">{skipped}</span>
-              </>
+          <div aria-live="polite" className="text-sm/5 text-content-muted">
+            {skipped.length > 0 && (
+              <ul className="mt-2 flex flex-col gap-1">
+                {skipped.map((reason) => (
+                  <li key={reason} className="flex gap-2">
+                    <Icon name="alert-info" size={18} className="mt-px shrink-0" />
+                    <span className="min-w-0 wrap-anywhere">{reason}</span>
+                  </li>
+                ))}
+              </ul>
             )}
-          </p>
+          </div>
         </div>
-        <Button type="submit" icon="plus" className="mt-4 shrink-0 sm:mt-7 sm:w-auto sm:self-start sm:px-7">
+        <Button
+          type="submit"
+          variant={items.length > 0 ? "secondary" : "primary"}
+          size="lg"
+          icon="plus"
+          className="mt-4 shrink-0 font-semibold sm:mt-7 sm:w-auto sm:self-start sm:px-7"
+        >
           Añadir a la lista
         </Button>
       </form>
