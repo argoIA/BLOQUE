@@ -52,7 +52,7 @@ export function LoginForm({ initialEmail }: { initialEmail: string }) {
   }
 
   return (
-    <form ref={form} method="post" noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
+    <form ref={form} method="post" noValidate onSubmit={handleSubmit} className="flex flex-col gap-8">
       <div>
         <TextField
           label="Correo"

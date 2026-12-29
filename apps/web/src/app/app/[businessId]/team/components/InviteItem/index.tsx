@@ -17,7 +17,7 @@ export function InviteItem({ item: { email, role }, onRole, onRemove, onCorrect 
 
   return (
     <li className={`border-b border-line ${suggestion ? "py-3" : ""}`}>
-      <div className={suggestion ? "-mx-3 rounded-sm bg-surface-muted px-3 pt-3 pb-4" : "py-5"}>
+      <div className={suggestion ? "-mx-3 rounded-sm bg-surface-muted px-3 py-6" : "py-5"}>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-4">
           <span className="text-base/[22px] font-semibold wrap-anywhere">{email}</span>
           <Select

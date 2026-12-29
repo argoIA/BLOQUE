@@ -80,7 +80,7 @@ function Fields({ draftKey, initial }: { draftKey: string; initial: () => Busine
   }
 
   return (
-    <form method="post" noValidate onSubmit={handleSubmit} className="mt-6 flex flex-col">
+    <form method="post" noValidate onSubmit={handleSubmit} className="mt-8 flex flex-col">
       <TextField
         label="Nombre comercial"
         name="name"
@@ -104,7 +104,7 @@ function Fields({ draftKey, initial }: { draftKey: string; initial: () => Busine
         onToggle={() => setOpen(!open)}
         onChange={change}
       />
-      <div className="mt-7 flex flex-col gap-6">
+      <div className="mt-8 flex flex-col gap-8">
         {failed && (
           <InlineMessage tone="error" title="No pudimos crear tu negocio.">
             Revisa tu conexión e inténtalo otra vez.

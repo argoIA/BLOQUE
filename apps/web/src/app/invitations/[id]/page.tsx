@@ -14,7 +14,7 @@ import { isFor, joinBusiness, readInvitation, roleNames } from "../invitation";
 
 export const metadata: Metadata = { title: "Tu invitación · Bloque" };
 
-const text = "mt-2 text-lg/[26px] wrap-anywhere";
+const text = "mt-4 text-lg/[26px] wrap-anywhere";
 const link =
   "-ml-2 inline-flex min-h-11 items-center rounded-sm px-2 text-base/[22px] font-medium underline underline-offset-3 hover:bg-surface-muted hover:text-action-hover";
 
@@ -36,7 +36,7 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
             : `${businessName} te invita como ${roleNames[role]}`
         }
       >
-        <p className="mt-5 text-sm/5 text-content-muted">Tu correo</p>
+        <p className="mt-4 text-sm/5 text-content-muted">Tu correo</p>
         <p className="mt-0.5 text-lg/[26px] font-semibold wrap-anywhere">{email}</p>
         <p className="mt-2 text-base/6 text-content-muted">
           Te enviaremos un código a este correo para comprobar que eres tú.
@@ -53,14 +53,14 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
   if (!isFor(invitation, session.email)) {
     return (
       <InvitationScreen question="Hay otra cuenta abierta" available={false}>
-        <p className={`mb-7 ${text}`}>
+        <p className={`mb-8 ${text}`}>
           En este dispositivo está abierta la cuenta de <strong className="font-semibold">{session.email}</strong>, y
           esta invitación es para <strong className="font-semibold">{email}</strong>.
         </p>
         <SignOutButton action={switchAccount.bind(null, id)} variant="primary">
           Cambiar de cuenta
         </SignOutButton>
-        <ButtonLink href="/onboarding" variant="secondary" className="mt-3">
+        <ButtonLink href="/onboarding" variant="secondary" className="mt-4">
           Seguir como {session.email}
         </ButtonLink>
       </InvitationScreen>
@@ -109,7 +109,7 @@ function NotValid({ email }: { email?: string }) {
       <p className={text}>
         Caducó o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva.
       </p>
-      <ButtonLink href="/login" className="mt-7">
+      <ButtonLink href="/login" className="mt-8">
         Ir a Bloque
       </ButtonLink>
       {email && <SessionFooter email={email} />}

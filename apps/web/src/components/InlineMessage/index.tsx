@@ -24,7 +24,7 @@ export function InlineMessage({ tone, title, children }: InlineMessageProps) {
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={`flex gap-3 rounded-sm border p-4 text-[15px]/[22px] text-content ${box}`}
+      className={`flex gap-3 rounded-sm border p-5 text-[15px]/[22px] text-content ${box}`}
     >
       <Icon name={icon} className={`mt-px shrink-0 ${color}`} />
       <p>

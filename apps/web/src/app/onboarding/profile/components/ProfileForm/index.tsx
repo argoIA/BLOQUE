@@ -59,8 +59,8 @@ export function ProfileForm({ initial, submitLabel = "Continuar", afterSave }: P
   }
 
   return (
-    <form method="post" noValidate onSubmit={handleSubmit} className="mt-6 flex flex-col">
-      <div className="grid gap-x-4 gap-y-5 lg:grid-cols-2">
+    <form method="post" noValidate onSubmit={handleSubmit} className="mt-8 flex flex-col">
+      <div className="grid gap-x-4 gap-y-7 lg:grid-cols-2">
         <TextField
           label="Nombre"
           name="firstName"
@@ -92,7 +92,7 @@ export function ProfileForm({ initial, submitLabel = "Continuar", afterSave }: P
           error={missing.lastName ? "Escribe tu apellido." : undefined}
         />
       </div>
-      <div className="mt-6 mb-7 flex flex-col gap-6">
+      <div className="my-8 flex flex-col gap-8">
         <AvatarColorPicker
           label="Tu color de perfil"
           hint="Así te verá tu equipo."

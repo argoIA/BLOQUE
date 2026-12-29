@@ -60,7 +60,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-8">
         <PageTitle>Equipo</PageTitle>
         {owner && (
           <Button icon="plus" onClick={() => open({ name: "invite", returning: false })} className="lg:w-auto lg:px-7">
@@ -69,7 +69,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
         )}
       </div>
       {notice && <TeamNotice notice={notice} />}
-      <Section title={`Miembros (${members.length})`} className="mt-8">
+      <Section title={`Miembros (${members.length})`} className="mt-8 lg:mt-10">
         <MemberTable members={members} onManage={owner ? (member) => open({ name: "manage", member }) : undefined} />
         {owner && members.length === 1 && invitations.length === 0 && (
           <div className="mt-6 rounded-sm bg-surface-muted p-6">
@@ -83,7 +83,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
         )}
       </Section>
       {owner && invitations.length > 0 && (
-        <Section title={`Invitaciones pendientes (${invitations.length})`} className="mt-10">
+        <Section title={`Invitaciones pendientes (${invitations.length})`} className="mt-10 lg:mt-12">
           <PendingTable
             invitations={invitations}
             onResend={({ email, role }) =>

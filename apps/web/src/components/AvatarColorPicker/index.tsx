@@ -37,7 +37,7 @@ export function AvatarColorPicker({
           {hint}
         </p>
       )}
-      <div className="mt-3 flex items-center gap-4">
+      <div className="mt-4 flex items-center gap-4">
         <Avatar initials={initials} color={value} size="lg" />
         <p className="min-w-0 text-lg/[26px] font-semibold wrap-anywhere">{displayName}</p>
       </div>

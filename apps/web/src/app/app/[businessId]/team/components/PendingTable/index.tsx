@@ -64,7 +64,7 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
               <td className={`${cell} max-lg:hidden`}>{actions}</td>
             </tr>
             <tr className="lg:hidden">
-              <td colSpan={2} className="bg-surface px-3 pt-3 pb-4">
+              <td colSpan={2} className="bg-surface px-3 pt-4 pb-5">
                 {actions}
               </td>
             </tr>

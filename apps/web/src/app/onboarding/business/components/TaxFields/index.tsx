@@ -26,7 +26,7 @@ export function TaxFields({ business, open, submitted, readOnly, onToggle, onCha
   const matches = complete && lastNumberMatches(taxId);
 
   return (
-    <div className="mt-8 border-t border-line">
+    <div className="mt-10 border-t border-line">
       <button
         type="button"
         aria-expanded={open}
@@ -45,7 +45,7 @@ export function TaxFields({ business, open, submitted, readOnly, onToggle, onCha
         role="group"
         aria-label="Información fiscal"
         hidden={!open}
-        className="mt-5 flex flex-col gap-5"
+        className="mt-7 flex flex-col gap-7"
       >
         <TextField
           label="Razón social"

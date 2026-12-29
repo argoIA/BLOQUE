@@ -20,9 +20,9 @@ export function SplitScreen({
   return (
     <div className="relative flex min-h-dvh flex-col lg:flex-row">
       <Logo className="absolute top-9 left-6 z-10 lg:top-10 lg:left-12" />
-      <main className="flex justify-center px-6 pt-7 pb-6 lg:flex-[420] lg:items-center lg:px-12 lg:pt-24 lg:pb-10">
+      <main className="flex justify-center px-6 py-8 lg:flex-[420] lg:items-center lg:px-12 lg:pt-24 lg:pb-10">
         <div className="w-full max-w-100">
-          <div className="absolute top-18 left-6 flex h-24.5 max-w-[calc(100%-9.5rem)] items-end lg:static lg:mb-6 lg:h-auto lg:max-w-none">
+          <div className="absolute top-18 left-6 flex h-24.5 max-w-[calc(100%-9.5rem)] items-end lg:static lg:mb-10 lg:h-auto lg:max-w-none">
             {heading}
           </div>
           {children}

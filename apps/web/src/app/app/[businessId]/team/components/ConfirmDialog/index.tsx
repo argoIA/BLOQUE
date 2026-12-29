@@ -70,12 +70,12 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
           {one ? "Revisa que el correo y el rol estén bien." : "Revisa que los correos y los roles estén bien."}
         </strong>
       </p>
-      <div className="mt-5">
+      <div className="mt-6">
         <InvitedTable invitations={invitations} />
       </div>
-      <p className="mt-3 text-[15px]/[22px] text-content-muted">En total: {summary}.</p>
+      <p className="mt-4 text-[15px]/[22px] text-content-muted">En total: {summary}.</p>
       {owners > 0 && (
-        <div className="mt-5">
+        <div className="mt-6">
           <InlineMessage tone="warning" title={`Vas a invitar a ${plural(owners, "dueño", "dueños")}.`}>
             {owners === 1
               ? "Tendrá acceso a todo el negocio. Si acepta, no podrás quitarle ese acceso."

@@ -26,7 +26,7 @@ export default async function BusinessPage() {
       back={
         <Link
           href="/onboarding/profile"
-          className="-mt-2 mb-2 -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2 text-base/[22px] font-medium underline underline-offset-3 hover:bg-surface-muted hover:text-action-hover"
+          className="-mt-2 mb-4 -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-sm px-2 text-base/[22px] font-medium underline underline-offset-3 hover:bg-surface-muted hover:text-action-hover"
         >
           <Icon name="arrow-left" size={18} />
           Volver a tu perfil

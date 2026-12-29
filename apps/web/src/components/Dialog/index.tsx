@@ -41,7 +41,7 @@ export function Dialog({ title, onClose, busy = false, wide = false, focusOn = "
       }}
       className={`${layout} ${wide ? "h-dvh sm:w-170" : "sm:w-130"}`}
     >
-      <div className="min-h-0 grow overflow-y-auto overscroll-contain p-6 sm:px-8 sm:py-7">
+      <div className="min-h-0 grow overflow-y-auto overscroll-contain p-6 sm:p-8">
         <div className="flex items-start justify-between gap-3">
           <h2
             id={titleId}
@@ -61,9 +61,9 @@ export function Dialog({ title, onClose, busy = false, wide = false, focusOn = "
         </div>
         {children}
       </div>
-      {alert && <div className="shrink-0 px-6 pb-4 sm:px-8 sm:pb-5">{alert}</div>}
+      {alert && <div className="shrink-0 px-6 pb-6 sm:px-8">{alert}</div>}
       {footer && (
-        <div className="flex shrink-0 flex-col gap-x-4 gap-y-3 border-t border-line px-6 pt-3 pb-4 sm:flex-row-reverse sm:justify-start sm:px-8 sm:py-5">
+        <div className="flex shrink-0 flex-col gap-x-4 gap-y-4 border-t border-line px-6 pt-5 pb-6 sm:flex-row-reverse sm:justify-start sm:px-8 sm:py-6">
           {footer}
         </div>
       )}

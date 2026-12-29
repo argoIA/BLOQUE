@@ -35,13 +35,13 @@ export function ManageDialog({ businessName, member, onlyOwner, onPick, onClose 
           </InlineMessage>
         </div>
       ) : (
-        <ul className="mt-6 flex flex-col gap-3">
+        <ul className="mt-6 flex flex-col gap-4">
           {actionsFor(member, businessName).map((action) => (
             <li key={action.name}>
               <button
                 type="button"
                 onClick={() => onPick(action)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-sm border border-line-strong p-4 text-left hover:bg-surface-muted active:bg-line"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-sm border border-line-strong p-5 text-left hover:bg-surface-muted active:bg-line"
               >
                 <span className="min-w-0 wrap-anywhere">
                   <span className="block text-base/6 font-semibold">{action.name}</span>

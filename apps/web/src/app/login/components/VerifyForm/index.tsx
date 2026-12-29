@@ -82,7 +82,7 @@ export function VerifyForm({ email, initialSeconds, back = changeEmail, afterVer
 
   return (
     <form ref={form} method="post" noValidate onSubmit={handleSubmit} className="flex flex-col">
-      <Button variant="ghost" icon="arrow-left" className="mt-0.5 mb-5" onClick={() => router.push(back.href)}>
+      <Button variant="ghost" icon="arrow-left" className="mt-2 mb-6" onClick={() => router.push(back.href)}>
         {back.label}
       </Button>
       <OtpInput
@@ -97,7 +97,7 @@ export function VerifyForm({ email, initialSeconds, back = changeEmail, afterVer
         }}
         onComplete={verify}
       />
-      <div className="mt-4 flex flex-col gap-4">
+      <div className="mt-6 flex flex-col gap-6">
         {notice && (
           <InlineMessage tone={notices[notice].tone} title={notices[notice].title}>
             {notices[notice].text}

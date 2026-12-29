@@ -60,7 +60,7 @@ export function ChangeDialog({ businessId, member, action, onChanged, onOutdated
     >
       <p className="mt-2 text-base/6 wrap-anywhere">{action.explanation}</p>
       {action.warning && (
-        <div className="mt-5">
+        <div className="mt-6">
           <InlineMessage tone="warning" title={action.warning.title}>
             {action.warning.text}
           </InlineMessage>

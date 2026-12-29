@@ -90,6 +90,29 @@ El fondo de las iniciales de cada persona. Solo para personas: ninguno repite un
 - Radio de 4 px en botones, campos, avisos y tarjetas. Bloque es una herramienta precisa: esquinas casi rectas.
 - Campos y botones principales miden 60 px de alto (48 en las filas de una tabla), con letra de 18 px; las cajitas del código, 68 px. Se usa con el pulgar, a veces en la calle.
 
+## Espaciado
+Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
+
+| Entre | px |
+|---|---|
+| Etiqueta y campo · campo y su ayuda o error | 8 |
+| Campos | 28 |
+| Último campo y botón principal | 32. En el código de 6 números, 24 |
+| Botones apilados | 16 |
+| Título de página y contenido | 32 · 40 |
+| Secciones | 40 · 48 |
+| Título de sección y contenido | 16 |
+| Título de diálogo y formulario | 24 |
+
+| Por dentro, arriba y abajo | px |
+|---|---|
+| Avisos y opciones de un diálogo | 20 |
+| Paneles grises | 24 |
+| Celdas de tabla y filas de una lista | 20. La fila de una lista mide al menos 88 |
+| Cuerpo de un diálogo | 24 · 32 |
+| Pie de un diálogo | 20 y 24 · 24 y 24 |
+| Página con menú, en el teléfono | 32 y 120, para que el menú no tape nada |
+
 ## Botones
 | Botón | Para qué |
 |---|---|

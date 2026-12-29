@@ -10,7 +10,7 @@ export default function NotFound() {
         No encontramos esta página
       </h1>
       <p className="text-base/6 text-content-muted">Puede que el enlace esté incompleto o que no tengas acceso.</p>
-      <ButtonLink href="/onboarding" className="mt-3">
+      <ButtonLink href="/onboarding" className="mt-4">
         Ir a Bloque
       </ButtonLink>
     </main>

@@ -83,7 +83,7 @@ export function InviteDialog(props: InviteDialogProps) {
         )
       }
     >
-      <form ref={form} noValidate onSubmit={handleSubmit} className="mt-5 flex flex-col gap-x-3 sm:flex-row">
+      <form ref={form} noValidate onSubmit={handleSubmit} className="mt-6 flex flex-col gap-x-3 sm:flex-row">
         <div className="min-w-0 grow">
           <TextField
             label="Correo del invitado"
@@ -117,13 +117,13 @@ export function InviteDialog(props: InviteDialogProps) {
             )}
           </div>
         </div>
-        <Button type="submit" icon="plus" className="mt-4 shrink-0 sm:mt-7 sm:w-auto sm:self-start sm:px-7">
+        <Button type="submit" icon="plus" className="mt-8 shrink-0 sm:mt-7 sm:w-auto sm:self-start sm:px-7">
           Añadir a la lista
         </Button>
       </form>
       {items.length > 0 && (
         <>
-          <h3 className="mt-8 text-lg/[26px] font-semibold">
+          <h3 className="mt-10 text-lg/[26px] font-semibold">
             Vas a invitar a {plural(items.length, "persona", "personas")}
           </h3>
           <ul className="mt-2">

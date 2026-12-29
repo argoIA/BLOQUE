@@ -45,7 +45,7 @@ body {
 }
 
 html:has(nav[data-floating]) {
-  scroll-padding-bottom: 7rem;
+  scroll-padding-bottom: 7.5rem;
 }
 
 html:has(dialog[open]) {

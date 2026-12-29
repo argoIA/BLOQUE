@@ -19,7 +19,7 @@ export default async function BusinessLayout({ children, params }: LayoutProps<"
       <div>
         <AppNavigation businessId={business.id} />
       </div>
-      <main className="min-w-0 px-6 pt-6 pb-28 lg:px-0 lg:pt-2 lg:pb-0">{children}</main>
+      <main className="min-w-0 px-6 pt-8 pb-30 lg:px-0 lg:pt-2 lg:pb-0">{children}</main>
     </div>
   );
 }

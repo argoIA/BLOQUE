@@ -15,7 +15,7 @@ export default async function LoginPage() {
       <h1 className="font-display text-3xl/9 font-semibold tracking-[-0.012em] [font-stretch:106%]">
         Entra o crea tu cuenta
       </h1>
-      <p className="mt-2 mb-7 text-base/6 text-content-muted">
+      <p className="mt-2 mb-8 lg:mb-10 text-base/6 text-content-muted">
         Escribe tu correo y te enviamos un código. Sin contraseñas.
       </p>
       <LoginForm initialEmail={pending?.email ?? ""} />
