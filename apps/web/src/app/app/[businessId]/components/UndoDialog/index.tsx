@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { InlineMessage } from "@/components/InlineMessage";
+import { Lines } from "@/components/Lines";
 import type { Undo } from "../../notice";
 import { undoChange } from "../../undoChange";
 import { useAction } from "../../useAction";
@@ -47,7 +48,7 @@ export function UndoDialog({ businessId, undo, onClose, onUndone, onOutdated }: 
         </>
       }
     >
-      {effect && <p className="mt-4 text-lg/[26px]">{effect}</p>}
+      {effect && <p className="mt-4 text-lg/[26px]"><Lines text={effect} /></p>}
       <p className="mt-2 text-base/6 text-content-muted">
         {isNew
           ? `La ${noun} se borra y tendrás que escribirla de nuevo si la necesitas.`

@@ -3,7 +3,7 @@ import { PriceChange } from "@/components/PriceChange";
 import { listRow } from "@/components/Table/cell";
 import { perMeasure } from "@/lib/amounts";
 import { dayName } from "@/lib/days";
-import { boughtText } from "../../movementText";
+import { boughtLines } from "../../movementText";
 import { changeOf } from "../../priceNote";
 import type { historyByMaterial } from "../../supplierPrices";
 
@@ -40,7 +40,11 @@ export function PriceHistory({ home, supplierId, history, today }: PriceHistoryP
               <div className="flex justify-between gap-4">
                 <div className="min-w-0 wrap-anywhere">
                   <h3 className="text-base/6 font-semibold">{day}</h3>
-                  <p className="mt-3 text-sm/5 text-content-muted">{boughtText(record)}</p>
+                  {boughtLines(record).map((line) => (
+                    <p key={line} className="mt-3 text-sm/5 text-content-muted">
+                      {line}
+                    </p>
+                  ))}
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-3 tabular-nums">
                   <p className="text-base/6">{perMeasure(Number(record.unitCost), measure)}</p>

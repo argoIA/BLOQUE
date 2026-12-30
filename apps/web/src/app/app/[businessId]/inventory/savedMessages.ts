@@ -1,6 +1,6 @@
 import type { CostRise, Measure, NewPurchase, Supplier } from "@bloque/api/types";
 import { money, perMeasure, quantity } from "@/lib/amounts";
-import { listed, lowerFirst } from "@/lib/text";
+import { lowerFirst } from "@/lib/text";
 import type { Message } from "../notice";
 import { type Change, effectText } from "./effectText";
 import { offersOf, priceNote } from "./priceNote";
@@ -8,10 +8,12 @@ import { offersOf, priceNote } from "./priceNote";
 type Line = NewPurchase["lines"][number];
 
 const amountOf = ({ content, packages, measure }: Line) => quantity(Number(content) * Number(packages), measure);
-const amountsOf = (lines: Line[]) => listed(lines.map((line) => `${amountOf(line)} de ${lowerFirst(line.name)}`));
+const amountsOf = (lines: Line[]) => lines.map((line) => `${amountOf(line)} de ${lowerFirst(line.name)}`);
 
-export const enteredText = (lines: Line[]) =>
-  lines.length < 4 ? `Entraron ${amountsOf(lines)}.` : `Entraron ${lines.length} insumos.`;
+export function enteredText(lines: Line[]) {
+  if (lines.length > 3) return `Entraron ${lines.length} insumos.`;
+  return lines.length === 1 ? `Entraron ${amountsOf(lines)[0]}.` : ["Entraron:", ...amountsOf(lines)].join("\n");
+}
 
 const removalOf = ({ name, measure, content, packages }: Line): Change => ({
   name,
@@ -36,10 +38,10 @@ export function riseText({ lines, supplierName, purchasedOn }: NewPurchase, rate
   if (!first) return "";
   if (others.length === 0) {
     const { name, measure, unitCost, note } = first;
-    return `${name}: de ${perMeasure(note.before, measure)} a ${perMeasure(unitCost, measure)} (${note.percent} % más).`;
+    return `${name} subió ${note.percent} %.\nDe ${perMeasure(note.before, measure)} a ${perMeasure(unitCost, measure)}.`;
   }
-  const each = listed(rises.map(({ name, note }) => `${lowerFirst(name)} ${note.percent} %`));
-  return `${supplierName} subió ${rises.length} insumos: ${each}.`;
+  const each = rises.map(({ name, note }) => `${name}: ${note.percent} %`);
+  return [`${supplierName} subió ${rises.length} insumos:`, ...each].join("\n");
 }
 
 const gain = (value: number, ways: [string, string]) => `${value < 0 ? ways[1] : ways[0]} ${money(Math.abs(value))}`;
@@ -56,12 +58,12 @@ function dropText(drops: CostChange[]) {
   const { name, price, cost, previousCost } = first;
   const now = gain(Number(price) - Number(cost), ["ganas", "pierdes"]);
   const before = gain(Number(price) - Number(previousCost), ["ganabas", "perdías"]);
-  return `Con ${name} ahora ${now}. Antes ${before}.`;
+  return `Con ${name} ahora ${now}.\nAntes ${before}.`;
 }
 
 export function priceMessages(businessId: string, rise: string, costRises: CostChange[]): Message[] {
   const drops = worseProducts(costRises);
-  const text = [rise, dropText(drops)].filter(Boolean).join(" ");
+  const text = [rise, dropText(drops)].filter(Boolean).join("\n");
   if (!text) return [];
 
   const products = `/app/${businessId}/products`;

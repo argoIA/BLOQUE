@@ -1,6 +1,6 @@
 import type { PurchaseMovement, StockOutMovement } from "@bloque/api/types";
 import { expect, test } from "vitest";
-import { detailOf, fixLabel, movedQuantity, titleOf, traceOf } from "./movementText";
+import { detailsOf, fixLabel, movedQuantity, titleOf, traceLines } from "./movementText";
 
 const today = "2026-12-29";
 const person = { firstName: "María", lastName: "López" };
@@ -44,10 +44,14 @@ const changed = { ...person, action: "corrected" as const, changedAt: "2026-12-2
 
 test("describes a purchase and a stock-out", () => {
   expect(titleOf(purchase)).toBe("Compra a Agro Mérida");
-  expect(detailOf(purchase, today)).toBe("10 sacos a $42,00 · 22 dic · María López");
+  expect(detailsOf(purchase, today)).toEqual([
+    { name: "Compra", lines: ["10 sacos a $42,00"] },
+    { name: "Fecha", lines: ["22 dic"] },
+    { name: "Registró", prefix: "Por ", lines: ["María López"] },
+  ]);
   expect(movedQuantity(purchase, "kg")).toBe("+100\u00a0kg");
   expect(titleOf(out)).toBe("Se dañó");
-  expect(detailOf(out, today)).toBe("Hoy · María López");
+  expect(detailsOf(out, today).map(({ lines }) => lines)).toEqual([["Hoy"], ["María López"]]);
   expect(movedQuantity(out, "kg")).toBe("−2\u00a0kg");
   expect(fixLabel(out, today)).toBe("Corregir salida de hoy: se dañó");
   expect(fixLabel(purchase, today)).toBe("Corregir compra de 22 dic: Agro Mérida");
@@ -55,23 +59,30 @@ test("describes a purchase and a stock-out", () => {
 
 test("shows the rate of a purchase in bolívares", () => {
   const inVes = { ...purchase, currency: "VES" as const, price: "43702.3", rate: "950.05" };
-  expect(detailOf(inVes, today)).toContain("10 sacos a Bs\u00a043.702,30 (tasa 950,05)");
+  expect(detailsOf(inVes, today)[0]?.lines).toEqual([
+    "10 sacos a Bs\u00a043.702,30",
+    "Tasa: Bs\u00a0950,05 por dólar",
+  ]);
 });
 
 test("tells who corrected it and what it said before", () => {
   const corrected = { ...purchase, lastChange: { ...changed, before } };
-  expect(traceOf(corrected, "garlic", "kg", today)).toBe(
-    "Corregido por María López el 23 dic. Antes: 10 sacos a $24,00.",
-  );
+  expect(traceLines(corrected, "garlic", "kg", today)).toEqual([
+    "Corregido por María López el 23 dic",
+    "Antes: 10 sacos a $24,00",
+  ]);
   const moved = { ...changed, before: { ...before, supplierName: null, purchasedOn: "2026-12-20" } };
-  expect(traceOf({ ...purchase, lastChange: moved }, "garlic", "kg", today)).toContain(
-    "Antes: 10 sacos a $24,00, sin proveedor, el 20 dic.",
-  );
+  expect(traceLines({ ...purchase, lastChange: moved }, "garlic", "kg", today)).toEqual([
+    "Corregido por María López el 23 dic",
+    "Antes: 10 sacos a $24,00",
+    "Antes: sin proveedor",
+    "Antes: 20 dic",
+  ]);
 });
 
 test("stays quiet when only another line changed", () => {
   const same = { ...before, lines: [{ ...line, price: "42.0" }] };
-  expect(traceOf({ ...purchase, lastChange: { ...changed, before: same } }, "garlic", "kg", today)).toBeNull();
+  expect(traceLines({ ...purchase, lastChange: { ...changed, before: same } }, "garlic", "kg", today)).toEqual([]);
 });
 
 test("says a cancelled movement does not count", () => {
@@ -80,10 +91,16 @@ test("says a cancelled movement does not count", () => {
     status: "cancelled" as const,
     lastChange: { ...changed, action: "cancelled" as const, changedAt: "2026-12-29T15:00:00Z", before: null },
   };
-  expect(traceOf(cancelled, "garlic", "kg", today)).toBe("Anulado por María López hoy. No cuenta en el inventario.");
+  expect(traceLines(cancelled, "garlic", "kg", today)).toEqual([
+    "Anulado por María López hoy",
+    "No cuenta en el inventario",
+  ]);
 });
 
 test("tells the quantity a stock-out had", () => {
   const fixed = { ...out, lastChange: { ...changed, before: { quantity: "3" } } };
-  expect(traceOf(fixed, "garlic", "kg", today)).toBe("Corregido por María López el 23 dic. Antes: 3\u00a0kg.");
+  expect(traceLines(fixed, "garlic", "kg", today)).toEqual([
+    "Corregido por María López el 23 dic",
+    "Antes: 3\u00a0kg",
+  ]);
 });

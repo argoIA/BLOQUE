@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { DecimalField } from "@/components/DecimalField";
 import { InlineMessage } from "@/components/InlineMessage";
+import { Lines } from "@/components/Lines";
 import { positive, typedNumber } from "@/lib/amounts";
 import { dayName } from "@/lib/days";
 import { BottomBar } from "../../../components/BottomBar";
@@ -67,7 +68,7 @@ export function StockOutFix({ businessId, back, material, stockOut, today }: Sto
   );
 
   return (
-    <InnerView title="Corregir salida" subtitle={`${name} · ${dayName(movedOn, today)}`} back={back}>
+    <InnerView title="Corregir salida" subtitle={<Lines text={`${name}\n${dayName(movedOn, today)}`} />} back={back}>
       <form
         noValidate
         onSubmit={(event) => {

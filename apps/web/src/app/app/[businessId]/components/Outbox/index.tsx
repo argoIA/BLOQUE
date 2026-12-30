@@ -5,10 +5,11 @@ import { flushSync } from "react-dom";
 import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InlineMessage } from "@/components/InlineMessage";
+import { Lines } from "@/components/Lines";
 import { venezuelaDay } from "@/lib/days";
 import type { OutboxItem } from "../../outbox/item";
 import { useOutbox } from "../../outbox/useOutbox";
-import { describeItem, explainItem, fixPaths, pendingText, pendingTitle } from "../../outbox/words";
+import { describeItem, explainItem, itemName, fixPaths, pendingText, pendingTitle } from "../../outbox/words";
 import { ConfirmDialog } from "../ConfirmDialog";
 
 export function Outbox() {
@@ -49,7 +50,7 @@ export function Outbox() {
               )
             }
           >
-            {text}
+            <Lines text={text} />
           </InlineMessage>
         ))}
       </div>
@@ -64,14 +65,14 @@ export function Outbox() {
                 <ButtonLink
                   href={`/app/${businessId}/${fixPaths[item.kind]}?fix=${item.id}`}
                   size="md"
-                  aria-label={`Corregir. ${describeItem(item, today)}`}
+                  aria-label={`Corregir. ${itemName(item, today)}`}
                 >
                   Corregir
                 </ButtonLink>
               )}
               <Button
                 variant="secondary"
-                aria-label={`Descartar. ${describeItem(item, today)}`}
+                aria-label={`Descartar. ${itemName(item, today)}`}
                 onClick={() => setLeaving(item)}
               >
                 Descartar
@@ -79,7 +80,7 @@ export function Outbox() {
             </>
           }
         >
-          {describeItem(item, today)}. {explainItem(item, today)}
+          <Lines text={`${describeItem(item, today)}\n${explainItem(item, today)}`} />
         </InlineMessage>
       ))}
       {leaving && (

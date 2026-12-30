@@ -18,5 +18,5 @@ export function effectText(changes: Change[]) {
     more.length > 0 && `Vas a sumar otra vez al inventario ${amountsIn(more)}.`,
   ]
     .filter(Boolean)
-    .join(" ");
+    .join("\n");
 }

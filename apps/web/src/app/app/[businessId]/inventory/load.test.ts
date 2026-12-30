@@ -131,9 +131,9 @@ test("INV-27: a price is compared with the supplier, or with another one", () =>
 test("INV-27: after saving it says what rose and what is earned now", () => {
   const purchase = toPurchase(load({ lines: [{ ...garlic, price: "80" }] }));
   const rise = riseText(purchase, 1, [agro()]);
-  expect(rise).toBe("Ajo criollo: de $4,20/kg a $8,00/kg (90 % más).");
+  expect(rise).toBe("Ajo criollo subió 90 %.\nDe $4,20/kg a $8,00/kg.");
   const drop = { productId: "p", name: "Malla", price: "0.70", previousCost: "0.441", cost: "0.6405", suggestedPrice: "0.9" };
-  expect(priceMessages("b", rise, [drop])[0]?.text).toBe(`${rise} Con Malla ahora ganas $0,06. Antes ganabas $0,26.`);
+  expect(priceMessages("b", rise, [drop])[0]?.text).toBe(`${rise}\nCon Malla ahora ganas $0,06.\nAntes ganabas $0,26.`);
   expect(priceMessages("b", "", [])).toEqual([]);
 });
 

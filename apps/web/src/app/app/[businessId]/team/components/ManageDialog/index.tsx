@@ -2,6 +2,7 @@ import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { Icon } from "@/components/Icon";
 import { InlineMessage } from "@/components/InlineMessage";
+import { Lines } from "@/components/Lines";
 import { actionsFor, type MemberAction } from "../../memberActions";
 import { fullName, roleNames, type TeamMember } from "../../team";
 
@@ -25,7 +26,7 @@ export function ManageDialog({ businessName, member, onlyOwner, onPick, onClose 
       }
     >
       <p className="mt-1 text-base/6 wrap-anywhere text-content-muted">
-        {roleNames[member.role]} · {member.email}
+        <Lines text={`${roleNames[member.role]}\n${member.email}`} />
       </p>
       {onlyOwner ? (
         <div className="mt-6">

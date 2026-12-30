@@ -118,6 +118,8 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 | Pie de un diálogo | 20 y 24 · 24 y 24 |
 | Página con menú, en el teléfono | 32 y 120, para que el menú no tape nada |
 
+**Un dato por línea.** Nada de unir cantidad, fecha y persona con puntos, comas o guiones: primero qué, después cuándo y al final quién ("Por Andrés Argote", con `lib/shortName.ts`). Pueden seguir juntos dos datos que se leen como uno, como "5 sacos a $34,00". En los textos corridos lo hace `Lines`; en una tabla con sitio, cada dato va en su columna.
+
 ## Botones
 | Botón | Para qué |
 |---|---|

@@ -2,6 +2,7 @@ import type { Material, Supplier } from "@bloque/api/types";
 import type { ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { Summary } from "@/components/Summary";
+import { Lines } from "@/components/Lines";
 import { TextField } from "@/components/TextField";
 import { money, perMeasure, positiveNumber, quantity } from "@/lib/amounts";
 import { listed, lowerFirst } from "@/lib/text";
@@ -58,7 +59,7 @@ export function EntryStep(props: EntryStepProps) {
       </Button>
     </>
   );
-  const already = lines.length > 0 ? ` · Ya llevas ${listed(lines.map(({ name }) => lowerFirst(name)))}` : "";
+  const already = lines.length > 0 ? `\nYa llevas ${listed(lines.map(({ name }) => lowerFirst(name)))}` : "";
 
   return (
     <InnerView
@@ -66,7 +67,7 @@ export function EntryStep(props: EntryStepProps) {
       subtitle={
         asksSupplier
           ? "Si es solo un insumo, guárdalo aquí mismo."
-          : `${withoutSupplier ? "Sin proveedor" : supplier}${already}`
+          : <Lines text={`${withoutSupplier ? "Sin proveedor" : supplier}${already}`} />
       }
       back={back}
     >

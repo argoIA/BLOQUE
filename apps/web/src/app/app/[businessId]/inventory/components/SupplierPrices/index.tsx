@@ -25,9 +25,8 @@ export function SupplierPrices({ home, prices, today }: { home: string; prices: 
               className={`flex items-center justify-between gap-4 ${listCard}`}
             >
               <div className="min-w-0 text-base/6 wrap-anywhere">
-                <h3 className="font-semibold">
-                  {price.supplierName}: {perMeasure(Number(price.unitCost), price.measure)}
-                </h3>
+                <h3 className="font-semibold">{price.supplierName}</h3>
+                <p className="mt-3 tabular-nums">{perMeasure(Number(price.unitCost), price.measure)}</p>
                 <p className="mt-3 text-sm/5 text-content-muted">{dayName(price.purchasedOn, today)}</p>
                 {change && (
                   <p className="mt-3">

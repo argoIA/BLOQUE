@@ -1,6 +1,7 @@
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { InlineMessage } from "@/components/InlineMessage";
+import { Lines } from "@/components/Lines";
 
 type ConfirmDialogProps = {
   title: string;
@@ -41,7 +42,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         </>
       }
     >
-      {effect && <p className="mt-4 text-base/6 font-semibold">{effect}</p>}
+      {effect && <p className="mt-4 text-base/6 font-semibold"><Lines text={effect} /></p>}
       <p className={`${effect ? "mt-2" : "mt-4"} text-base/6 text-content-muted`}>{rest}</p>
     </Dialog>
   );

@@ -1,5 +1,6 @@
 import type { Product } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
+import { Lines } from "@/components/Lines";
 import { Table } from "@/components/Table";
 import { cell, cellDetail } from "@/components/Table/cell";
 import { LowStock } from "../../../components/LowStock";
@@ -30,11 +31,15 @@ export function ProductTable({ href, products }: { href: string; products: Produ
             <tr>
               <th scope="row" className={`${cell} text-left`}>
                 <strong className="font-bold">{product.name}</strong>
-                <span className={detail}>{materials}</span>
+                <span className={detail}>
+                  <Lines text={materials} />
+                </span>
                 <span className={detail}>{suppliers}</span>
                 {!product.enoughForOne && <LowStock>No alcanza para uno</LowStock>}
               </th>
-              <td className={`${cell} ${wideOnly}`}>{materials}</td>
+              <td className={`${cell} ${wideOnly}`}>
+                <Lines text={materials} />
+              </td>
               <td className={`${cell} ${wideOnly}`}>{suppliers}</td>
               <td className={amountCell}>{cost}</td>
               <td className={amountCell}>{price}</td>

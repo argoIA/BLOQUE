@@ -1,5 +1,5 @@
 import type { Material, NewPurchase, NewStockOut } from "@bloque/api/types";
-import { onDay } from "@/lib/days";
+import { dayName } from "@/lib/days";
 import { quantity } from "@/lib/amounts";
 import { listed, lowerFirst } from "@/lib/text";
 import { purchaseProblem, stockProblem } from "../inventory/refusals";
@@ -25,8 +25,8 @@ export const fixPaths: Record<Kind, string> = {
 };
 
 export function purchaseLabel({ supplierName, lines }: NewPurchase) {
-  const what = lines.length < 4 ? listed(lines.map(({ name }) => lowerFirst(name))) : `${lines.length} insumos`;
-  return `${supplierName ? `Compra a ${supplierName}` : "Carga"}: ${what}`;
+  const what = lines.length < 4 ? listed(lines.map(({ name }, index) => (index ? lowerFirst(name) : name))) : `${lines.length} insumos`;
+  return `${supplierName ? `Compra a ${supplierName}` : "Carga sin proveedor"}\n${what}`;
 }
 
 export const stockOutLabel = ({ quantity: taken }: NewStockOut, { name, measure }: Material) =>
@@ -34,8 +34,10 @@ export const stockOutLabel = ({ quantity: taken }: NewStockOut, { name, measure 
 
 export function describeItem(item: OutboxItem, today: string) {
   if (item.kind === "product") return `Producto: ${item.content.name}`;
-  return `${item.label}, ${onDay(item.kind === "purchase" ? item.content.purchasedOn : item.content.takenOn, today)}`;
+  return `${item.label}\n${dayName(item.kind === "purchase" ? item.content.purchasedOn : item.content.takenOn, today)}`;
 }
+
+export const itemName = (item: OutboxItem, today: string) => describeItem(item, today).replaceAll("\n", ", ");
 
 const repeatedName = (details: unknown) =>
   (details as { status: string } | null)?.status === "archived"

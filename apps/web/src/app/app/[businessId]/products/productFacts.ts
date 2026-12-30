@@ -7,7 +7,7 @@ export function productFacts(product: Product) {
   const cost = productCost(product);
 
   return {
-    materials: product.materials.map(({ name }) => name).join(", "),
+    materials: product.materials.map(({ name }) => name).join("\n"),
     suppliers: supplierNames([...new Set(product.materials.flatMap(({ suppliers }) => suppliers))]),
     cost: cost === null ? "—" : money(cost),
     price: money(Number(product.price)),

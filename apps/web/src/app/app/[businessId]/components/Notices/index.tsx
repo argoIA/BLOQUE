@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InlineMessage } from "@/components/InlineMessage";
+import { Lines } from "@/components/Lines";
 import { outdatedMessage, undoneMessage, type Message, type Undo } from "../../notice";
 import { useNotice } from "../../useNotice";
 import { UndoDialog } from "../UndoDialog";
@@ -45,7 +46,7 @@ export function Notices({ businessId }: { businessId: string }) {
             )
           }
         >
-          {text}
+          <Lines text={text} />
         </InlineMessage>
       ))}
       {undoing && (

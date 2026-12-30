@@ -1,5 +1,6 @@
 import type { Product } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
+import { Lines } from "@/components/Lines";
 import { LowStock } from "../../../components/LowStock";
 import { productFacts } from "../../productFacts";
 import { Gain } from "../Gain";
@@ -30,7 +31,9 @@ export function ProductCards({ href, products }: { href: string; products: Produ
             <dl className="my-7 grid grid-cols-2 gap-3 gap-y-6 text-base/6 wrap-anywhere">
               <div>
                 <dt className={term}>Insumos</dt>
-                <dd>{materials}</dd>
+                <dd>
+                  <Lines text={materials} />
+                </dd>
               </div>
               <div>
                 <dt className={term}>Proveedor</dt>

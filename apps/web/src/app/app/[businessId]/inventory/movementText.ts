@@ -1,8 +1,9 @@
 import type { Currency, Measure, Movement, Packaging, PriceRecord, StockOutReason } from "@bloque/api/types";
 import { count, money, quantity } from "@/lib/amounts";
 import { dayName, onDay, venezuelaDay } from "@/lib/days";
+import { shortName } from "@/lib/shortName";
 import { lowerFirst } from "@/lib/text";
-import { measureOf, packagings } from "./packaging";
+import { capital, measureOf, packagings } from "./packaging";
 
 export const reasonNames: Record<StockOutReason, string> = {
   damaged: "Se dañó",
@@ -14,8 +15,13 @@ type Bought = { packaging: Packaging; content: string; packages: string; price: 
 
 export const purchaseNoun = (supplierName: string | null) => (supplierName ? "compra" : "carga");
 
-const paid = (price: string, currency: Currency, rate: string | null | undefined) =>
-  `${money(Number(price), currency)}${currency === "VES" && rate ? ` (tasa ${count(Number(rate))})` : ""}`;
+const boughtOf = (line: Bought, currency: Currency, content = "") =>
+  `${packagesOf(line)}${content} a ${money(Number(line.price), currency)}`;
+
+const rateOf = (currency: Currency, rate: string | null | undefined) =>
+  currency === "VES" && rate ? `Tasa: ${money(Number(rate), "VES")} por dólar` : null;
+
+const present = (lines: (string | null | false | undefined)[]) => lines.filter((line): line is string => Boolean(line));
 
 function packagesOf({ packaging, packages }: Bought) {
   const { one, many } = packagings[packaging];
@@ -29,23 +35,27 @@ export const titleOf = (movement: Movement) => {
 
 type Priced = Pick<PriceRecord, "packaging" | "content" | "packages" | "price" | "currency" | "rate">;
 
-export const boughtText = (line: Priced) => `${packagesOf(line)} a ${paid(line.price, line.currency, line.rate)}`;
+export const boughtLines = (line: Priced) => present([boughtOf(line, line.currency), rateOf(line.currency, line.rate)]);
 
-export function detailOf(movement: Movement, today: string) {
+type Detail = { name: string; prefix?: string; lines: string[] };
+
+export function detailsOf(movement: Movement, today: string): Detail[] {
   const { movedOn, firstName, lastName } = movement;
-  const what = movement.kind === "purchase" ? [boughtText(movement)] : [];
-  return [...what, dayName(movedOn, today), `${firstName} ${lastName}`].join(" · ");
+  const when = { name: "Fecha", lines: [dayName(movedOn, today)] };
+  const who = { name: "Registró", prefix: "Por ", lines: [shortName(firstName, lastName)] };
+  if (movement.kind === "stock_out") return [when, who];
+  return [{ name: capital(purchaseNoun(movement.supplierName)), lines: boughtLines(movement) }, when, who];
 }
 
 export const movedQuantity = ({ kind, quantity: moved }: Movement, measure: Measure) =>
   `${kind === "purchase" ? "+" : "−"}${quantity(Number(moved), measure)}`;
 
-function beforeText(movement: Movement, materialId: string, measure: Measure, today: string) {
+function beforeLines(movement: Movement, materialId: string, measure: Measure, today: string) {
   const before = movement.lastChange?.before;
-  if (movement.kind === "stock_out") return before?.quantity && quantity(Number(before.quantity), measure);
+  if (movement.kind === "stock_out") return present([before?.quantity && quantity(Number(before.quantity), measure)]);
 
   const line = before?.lines?.find((item) => item.materialId === materialId);
-  if (!before || !line) return null;
+  if (!before || !line) return [];
   const { currency = "USD", rate, supplierName, purchasedOn } = before;
   const content = line.packaging === "loose" ? "" : ` de ${quantity(Number(line.content), measureOf(line.packaging))}`;
   const sameContent = Number(line.content) === Number(movement.content);
@@ -54,26 +64,25 @@ function beforeText(movement: Movement, materialId: string, measure: Measure, to
   const sameLine =
     sameContent &&
     Number(line.packages) === Number(movement.packages) &&
-    paid(line.price, currency, rate) === paid(movement.price, movement.currency, movement.rate);
-  if (sameLine && sameSupplier && sameDay) return null;
+    money(Number(line.price), currency) === money(Number(movement.price), movement.currency) &&
+    rateOf(currency, rate) === rateOf(movement.currency, movement.rate);
 
-  return [
-    `${packagesOf(line)}${sameContent ? "" : content} a ${paid(line.price, currency, rate)}`,
-    !sameSupplier && (supplierName ? `de ${supplierName}` : "sin proveedor"),
-    !sameDay && purchasedOn && onDay(purchasedOn, today),
-  ]
-    .filter(Boolean)
-    .join(", ");
+  return present([
+    !sameLine && boughtOf(line, currency, sameContent ? "" : content),
+    !sameLine && rateOf(currency, rate)?.replace("Tasa", "tasa"),
+    !sameSupplier && (supplierName ? `compra a ${supplierName}` : "sin proveedor"),
+    !sameDay && purchasedOn && dayName(purchasedOn, today).toLowerCase(),
+  ]);
 }
 
-export function traceOf(movement: Movement, materialId: string, measure: Measure, today: string) {
+export function traceLines(movement: Movement, materialId: string, measure: Measure, today: string) {
   const { lastChange, status } = movement;
-  if (!lastChange) return null;
-  const who = `por ${lastChange.firstName} ${lastChange.lastName} ${onDay(venezuelaDay(new Date(lastChange.changedAt)), today)}`;
-  if (status === "cancelled") return `Anulado ${who}. No cuenta en el inventario.`;
+  if (!lastChange) return [];
+  const who = `por ${shortName(lastChange.firstName, lastChange.lastName)} ${onDay(venezuelaDay(new Date(lastChange.changedAt)), today)}`;
+  if (status === "cancelled") return [`Anulado ${who}`, "No cuenta en el inventario"];
 
-  const before = beforeText(movement, materialId, measure, today);
-  return before ? `Corregido ${who}. Antes: ${before}.` : null;
+  const before = beforeLines(movement, materialId, measure, today);
+  return before.length > 0 ? [`Corregido ${who}`, ...before.map((line) => `Antes: ${line}`)] : [];
 }
 
 export function fixLabel(movement: Movement, today: string) {
