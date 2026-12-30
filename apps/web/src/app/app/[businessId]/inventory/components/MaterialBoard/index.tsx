@@ -5,6 +5,7 @@ import { BottomBar } from "../../../components/BottomBar";
 import { InnerView } from "../../../components/InnerView";
 import { LowStock } from "../../../components/LowStock";
 import { Notices } from "../../../components/Notices";
+import { WithPanel } from "../../../components/WithPanel";
 import { lowText } from "../../lowText";
 import { materialFacts } from "../../materialFacts";
 import { MovementList } from "../MovementList";
@@ -32,26 +33,27 @@ export function MaterialBoard(props: MaterialBoardProps) {
       back={home}
       notices={<Notices businessId={businessId} />}
     >
-      <div className="flex grow flex-col gap-10 pb-10 lg:flex-row-reverse lg:flex-wrap lg:items-start lg:justify-end lg:gap-x-12 lg:pb-0">
-        <div className="min-w-0 lg:max-w-100 lg:flex-[1_1_17.5rem] lg:rounded-sm lg:bg-surface-subtle lg:px-6 lg:py-8">
-          <div className="rounded-sm bg-surface-subtle px-4 py-6 lg:p-0">
-            <Summary rows={materialFacts(material, suppliers)} />
-          </div>
-          <ButtonLink variant="secondary" size="md" href={edit} className="mt-4 w-full lg:hidden">
-            Editar insumo
-          </ButtonLink>
-          <div className="mt-8 hidden flex-col gap-4 lg:flex">
-            {takeOut}
-            <ButtonLink variant="secondary" href={edit}>
+      <WithPanel
+        panel={
+          <>
+            <div className="rounded-sm bg-surface-subtle px-4 py-6 lg:p-0">
+              <Summary rows={materialFacts(material, suppliers)} />
+            </div>
+            <ButtonLink variant="secondary" size="md" href={edit} className="mt-4 w-full lg:hidden">
               Editar insumo
             </ButtonLink>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-10 lg:max-w-150 lg:flex-[1_1_20rem]">
-          <SupplierPrices prices={prices} today={today} />
-          <MovementList home={home} material={material} movements={movements} prices={prices} today={today} />
-        </div>
-      </div>
+            <div className="mt-8 hidden flex-col gap-4 lg:flex">
+              {takeOut}
+              <ButtonLink variant="secondary" href={edit}>
+                Editar insumo
+              </ButtonLink>
+            </div>
+          </>
+        }
+      >
+        <SupplierPrices home={home} prices={prices} today={today} />
+        <MovementList home={home} material={material} movements={movements} prices={prices} today={today} />
+      </WithPanel>
       <BottomBar>{takeOut}</BottomBar>
     </InnerView>
   );

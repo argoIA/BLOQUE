@@ -1,11 +1,12 @@
 import type { PriceRecord } from "@bloque/api/types";
+import { ButtonLink } from "@/components/ButtonLink";
 import { PriceChange } from "@/components/PriceChange";
 import { perMeasure } from "@/lib/amounts";
 import { dayName } from "@/lib/days";
 import { SectionTitle } from "../../../components/SectionTitle";
 import { changeOf } from "../../priceNote";
 
-export function SupplierPrices({ prices, today }: { prices: PriceRecord[]; today: string }) {
+export function SupplierPrices({ home, prices, today }: { home: string; prices: PriceRecord[]; today: string }) {
   const latest = prices.filter(({ isLatest }) => isLatest).sort((a, b) => Number(a.unitCost) - Number(b.unitCost));
   if (latest.length === 0) return null;
 
@@ -20,7 +21,7 @@ export function SupplierPrices({ prices, today }: { prices: PriceRecord[]; today
           return (
             <li
               key={price.supplierId}
-              className="flex items-center justify-between gap-4 rounded-sm border border-line-strong p-4 py-5"
+              className="flex items-center justify-between gap-4 rounded-sm border border-line-strong px-4 py-5"
             >
               <div className="min-w-0 text-base/6 wrap-anywhere">
                 <h3 className="font-semibold">
@@ -33,6 +34,14 @@ export function SupplierPrices({ prices, today }: { prices: PriceRecord[]; today
                   </p>
                 )}
               </div>
+              <ButtonLink
+                variant="secondary"
+                mobileIcon="eye"
+                href={`${home}/suppliers/${price.supplierId}`}
+                aria-label={`Ver ${price.supplierName}`}
+              >
+                Ver
+              </ButtonLink>
             </li>
           );
         })}

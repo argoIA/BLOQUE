@@ -31,4 +31,10 @@ export type PriceRecord = {
   unitCost: string;
   previousUnitCost: string | null;
   isLatest: boolean;
+  packaging: Packaging;
+  content: string;
+  packages: string;
+  price: string;
+  currency: Currency;
+  rate: string | null;
 };

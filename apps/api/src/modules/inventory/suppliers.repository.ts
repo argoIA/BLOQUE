@@ -21,6 +21,12 @@ const priceColumns: Columns = {
   unit_cost: "decimal",
   previous_unit_cost: "decimal",
   is_latest: "plain",
+  packaging: "plain",
+  content: "decimal",
+  packages: "decimal",
+  price: "decimal",
+  currency: "plain",
+  rate: "decimal",
 };
 
 export function findSuppliers(session: Session, businessId: string) {

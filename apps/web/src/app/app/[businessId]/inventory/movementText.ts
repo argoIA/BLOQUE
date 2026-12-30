@@ -1,6 +1,6 @@
-import type { Currency, Measure, Movement, Packaging, PurchaseMovement, StockOutReason } from "@bloque/api/types";
+import type { Currency, Measure, Movement, Packaging, PriceRecord, StockOutReason } from "@bloque/api/types";
 import { count, money, quantity } from "@/lib/amounts";
-import { dayName, venezuelaDay } from "@/lib/days";
+import { dayName, onDay, venezuelaDay } from "@/lib/days";
 import { lowerFirst } from "@/lib/text";
 import { measureOf, packagings } from "./packaging";
 
@@ -27,8 +27,9 @@ export const titleOf = (movement: Movement) => {
   return movement.supplierName ? `Compra a ${movement.supplierName}` : "Carga sin proveedor";
 };
 
-export const boughtText = (movement: PurchaseMovement) =>
-  `${packagesOf(movement)} a ${paid(movement.price, movement.currency, movement.rate)}`;
+type Priced = Pick<PriceRecord, "packaging" | "content" | "packages" | "price" | "currency" | "rate">;
+
+export const boughtText = (line: Priced) => `${packagesOf(line)} a ${paid(line.price, line.currency, line.rate)}`;
 
 export function detailOf(movement: Movement, today: string) {
   const { movedOn, firstName, lastName } = movement;
@@ -38,11 +39,6 @@ export function detailOf(movement: Movement, today: string) {
 
 export const movedQuantity = ({ kind, quantity: moved }: Movement, measure: Measure) =>
   `${kind === "purchase" ? "+" : "−"}${quantity(Number(moved), measure)}`;
-
-function changeDay(changedAt: string, today: string) {
-  const name = dayName(venezuelaDay(new Date(changedAt)), today);
-  return /^\d/.test(name) ? `el ${name}` : name.toLowerCase();
-}
 
 function beforeText(movement: Movement, materialId: string, measure: Measure, today: string) {
   const before = movement.lastChange?.before;
@@ -64,7 +60,7 @@ function beforeText(movement: Movement, materialId: string, measure: Measure, to
   return [
     `${packagesOf(line)}${sameContent ? "" : content} a ${paid(line.price, currency, rate)}`,
     !sameSupplier && (supplierName ? `de ${supplierName}` : "sin proveedor"),
-    !sameDay && purchasedOn && changeDay(`${purchasedOn}T12:00:00Z`, today),
+    !sameDay && purchasedOn && onDay(purchasedOn, today),
   ]
     .filter(Boolean)
     .join(", ");
@@ -73,7 +69,7 @@ function beforeText(movement: Movement, materialId: string, measure: Measure, to
 export function traceOf(movement: Movement, materialId: string, measure: Measure, today: string) {
   const { lastChange, status } = movement;
   if (!lastChange) return null;
-  const who = `por ${lastChange.firstName} ${lastChange.lastName} ${changeDay(lastChange.changedAt, today)}`;
+  const who = `por ${lastChange.firstName} ${lastChange.lastName} ${onDay(venezuelaDay(new Date(lastChange.changedAt)), today)}`;
   if (status === "cancelled") return `Anulado ${who}. No cuenta en el inventario.`;
 
   const before = beforeText(movement, materialId, measure, today);

@@ -28,13 +28,14 @@ import { VoidDialog } from "../VoidDialog";
 export type PurchaseFormProps = {
   businessId: string;
   back: string;
+  leaveTo: string;
   purchase: Purchase;
   origin: { id: string; measure: Measure } | null;
   offers: Offer[];
   today: string;
 };
 
-export function PurchaseForm({ businessId, back, purchase, origin, offers, today }: PurchaseFormProps) {
+export function PurchaseForm({ businessId, back, leaveTo, purchase, origin, offers, today }: PurchaseFormProps) {
   const { load, rate, known, hasConverted, setLoad, pay } = useLoad(() => loadFrom(purchase), ratesOf(purchase));
   const { errors, problem, show, clear } = useErrors();
   const [removed, setRemoved] = useState<{ line: Line; index: number } | null>(null);
@@ -44,7 +45,7 @@ export function PurchaseForm({ businessId, back, purchase, origin, offers, today
     noun,
     kind: "purchase",
     id: purchase.id,
-    leaveTo: back,
+    leaveTo,
     measure: origin?.measure ?? null,
     today,
     onProblem: show,

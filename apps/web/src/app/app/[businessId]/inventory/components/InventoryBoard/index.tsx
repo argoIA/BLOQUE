@@ -26,6 +26,11 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
         <PageTitle>Inventario</PageTitle>
         {!isEmpty && (
           <div className="hidden flex-wrap gap-3 lg:flex">
+            {suppliers.length > 0 && (
+              <ButtonLink variant="secondary" href={`${href}/suppliers`} className="lg:w-auto lg:px-6">
+                Proveedores
+              </ButtonLink>
+            )}
             <ButtonLink variant="secondary" href={`${href}/out`} className="lg:w-auto lg:px-6">
               Sacar del inventario
             </ButtonLink>
@@ -73,6 +78,11 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
             )}
           </div>
         </>
+      )}
+      {!isEmpty && suppliers.length > 0 && (
+        <ButtonLink variant="secondary" size="md" href={`${href}/suppliers`} className="mt-8 w-full lg:hidden">
+          Proveedores
+        </ButtonLink>
       )}
       {hasRetired && <RetiredLink href={`${href}/archived`}>Ver los que ya no usas</RetiredLink>}
     </>

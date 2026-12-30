@@ -17,6 +17,11 @@ export function shortDay(day: string, today: string) {
   return year === today.slice(0, 4) ? text : `${text} ${year}`;
 }
 
+export function onDay(day: string, today: string) {
+  const name = dayName(day, today);
+  return /^\d/.test(name) ? `el ${name}` : name.toLowerCase();
+}
+
 export function dayName(day: string, today: string) {
   if (day === today) return "Hoy";
   if (day === dayBefore(today)) return "Ayer";

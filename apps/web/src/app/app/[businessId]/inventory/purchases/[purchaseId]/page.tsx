@@ -14,20 +14,26 @@ export default async function PurchasePage({
 }: PageProps<"/app/[businessId]/inventory/purchases/[purchaseId]">) {
   const { businessId, home } = await readOwner(params, "inventory");
   const { purchaseId } = await params;
-  const { material } = await searchParams;
+  const { material, supplier } = await searchParams;
   const [purchase, materials, prices] = await Promise.all([
     readPurchase(businessId, purchaseId),
     readMaterials(businessId),
     readPrices(businessId),
   ]);
   const origin = materials.find(({ id, status }) => id === material && status === "active") ?? null;
-  const back = origin ? `${home}/${origin.id}` : home;
+  const isFromSupplier = prices.some(({ supplierId, purchaseId: id }) => supplierId === supplier && id === purchaseId);
+  const supplierPage = `${home}/suppliers/${purchase.supplierId}`;
+  const isOnlyPurchase = !prices.some(
+    ({ supplierId, purchaseId: id }) => supplierId === supplier && id !== purchaseId,
+  );
+  const back = origin ? `${home}/${origin.id}` : isFromSupplier ? supplierPage : home;
   if (purchase.status === "cancelled") redirect(back);
 
   return (
     <PurchaseFix
       businessId={businessId}
       back={back}
+      leaveTo={isFromSupplier && isOnlyPurchase ? home : back}
       purchase={purchase}
       origin={origin && { id: origin.id, measure: origin.measure }}
       offers={offersWithout(purchaseId, prices)}

@@ -1,6 +1,7 @@
 begin;
 \ir setup.psql
 select no_plan();
+delete from public.exchange_rates;
 select public.save_exchange_rate('bcv_usd', tests.today() - 3, 400, 'BCV');
 select public.save_exchange_rate('bcv_usd', tests.today() - 1, 500, 'BCV');
 select tests.act_as('maria');
@@ -61,9 +62,9 @@ select results_eq($$select last_currency::text, last_rate_kind::text, (materials
   from public.find_suppliers(tests.id('caracas')) where name = 'Hierbas'$$, $$values ('VES', 'bcv_usd', 20::numeric)$$,
   'INV-11: a supplier remembers currency, rate and last price in dollars');
 
-select results_eq($$select round(unit_cost, 2), round(previous_unit_cost, 2), is_latest
+select results_eq($$select round(unit_cost, 2), round(previous_unit_cost, 2), is_latest, trim_scale(packages * content) * round(unit_cost, 2) = trim_scale(packages * price)
   from public.find_price_history(tests.id('caracas'), (select id from public.find_suppliers(tests.id('caracas')) where name = 'Agro Mérida'))$$,
-  $$values (6.00, 4.00, true), (4.00, null, false)$$, 'INV-26: each price is compared with the previous one of that supplier');
+  $$values (6.00, 4.00, true, true), (4.00, null, false, true)$$, 'INV-26: each price is compared with the previous one of that supplier');
 
 reset role;
 select public.save_exchange_rate('bcv_usd', tests.today() - 3, 410, 'BCV');
