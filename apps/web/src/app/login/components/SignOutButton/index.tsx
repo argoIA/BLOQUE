@@ -2,7 +2,7 @@
 
 import { type ComponentProps, startTransition, useState } from "react";
 import { countUnsent, forgetUnsent } from "@/app/app/[businessId]/outbox/store";
-import { canReach } from "@/app/app/[businessId]/outbox/transport";
+import { canReach } from "@/lib/serverTime";
 import { Button } from "@/components/Button";
 import { InlineMessage } from "@/components/InlineMessage";
 import { clearDrafts } from "@/lib/drafts";

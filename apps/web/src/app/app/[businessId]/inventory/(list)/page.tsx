@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { readMembership } from "../membership";
-import { Remember } from "../components/Remember";
-import { InventoryBoard } from "./components/InventoryBoard";
-import { SellerInventory } from "./components/SellerInventory";
-import { readSellerStock, readStockData, readSuppliers } from "./readInventory";
+import { readMembership } from "../../membership";
+import { Remember } from "../../components/Remember";
+import { InventoryBoard } from "../components/InventoryBoard";
+import { SellerInventory } from "../components/SellerInventory";
+import { readSellerStock, readStockData, readSuppliers } from "../readInventory";
 
 export const metadata: Metadata = { title: "Inventario · Bloque" };
 
@@ -13,7 +13,7 @@ export default async function InventoryPage({ params }: PageProps<"/app/[busines
     const page = await readSellerStock(business.id);
     return (
       <>
-        <Remember page={page} />
+        <Remember last={{ name: "sellerInventory", page }} />
         <SellerInventory {...page} />
       </>
     );

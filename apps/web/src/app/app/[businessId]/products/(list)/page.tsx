@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Remember } from "../components/Remember";
-import { readStockData } from "../inventory/readInventory";
-import { readMembership } from "../membership";
-import { ProductsBoard } from "./components/ProductsBoard";
-import { SellerProducts } from "./components/SellerProducts";
-import { toView, viewCookie } from "./productsView";
-import { readProducts, readSellerProducts } from "./readProducts";
+import { Remember } from "../../components/Remember";
+import { readStockData } from "../../inventory/readInventory";
+import { readMembership } from "../../membership";
+import { ProductsBoard } from "../components/ProductsBoard";
+import { SellerProducts } from "../components/SellerProducts";
+import { toView, viewCookie } from "../productsView";
+import { readProducts, readSellerProducts } from "../readProducts";
 
 export const metadata: Metadata = { title: "Productos · Bloque" };
 
@@ -16,7 +16,7 @@ export default async function ProductsPage({ params }: PageProps<"/app/[business
     const page = await readSellerProducts(business.id);
     return (
       <>
-        <Remember page={page} />
+        <Remember last={{ name: "sellerProducts", page }} />
         <SellerProducts {...page} />
       </>
     );

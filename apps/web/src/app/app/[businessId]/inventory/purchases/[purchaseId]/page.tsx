@@ -42,7 +42,7 @@ export default async function PurchasePage({
 
   return (
     <>
-      <Remember page={page} />
+      <Remember last={{ name: "purchase", page }} />
       <PurchaseFix {...page} />
     </>
   );

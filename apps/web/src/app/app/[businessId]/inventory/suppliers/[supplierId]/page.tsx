@@ -26,7 +26,7 @@ export default async function SupplierPage({
 
   return (
     <>
-      <Remember page={page} />
+      <Remember last={{ name: "supplier", page }} />
       <SupplierBoard {...page} />
     </>
   );

@@ -30,7 +30,7 @@ export default async function ProductPage({
 
   return (
     <>
-      <Remember page={page} />
+      <Remember last={{ name: "product", page }} />
       <ProductForm {...page} />
     </>
   );

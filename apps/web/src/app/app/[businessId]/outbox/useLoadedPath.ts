@@ -1,3 +1,8 @@
 import { useSelectedLayoutSegments } from "next/navigation";
 
-export const useLoadedPath = (businessId: string) => [`/app/${businessId}`, ...useSelectedLayoutSegments()].join("/");
+const isGroup = (segment: string) => segment.startsWith("(");
+
+export function useLoadedPath(businessId: string) {
+  const segments = useSelectedLayoutSegments().filter((segment) => !isGroup(segment));
+  return [`/app/${businessId}`, ...segments].join("/");
+}

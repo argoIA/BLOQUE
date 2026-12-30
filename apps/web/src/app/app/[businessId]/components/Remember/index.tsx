@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { useKeepPage } from "../../lastPages";
+import { type LastPage, useKeepPage } from "../../lastPages";
 import { type Seen, useOutbox } from "../../outbox/useOutbox";
 
-export function Remember({ page, ...seen }: Omit<Seen, "productsAt"> & { page?: unknown }) {
-  useKeepPage(page);
+export function Remember({ last, ...seen }: Omit<Seen, "productsAt"> & { last?: LastPage }) {
+  useKeepPage(last);
   const { remember } = useOutbox();
   const { stock, suppliers, products, view } = seen;
 

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { firstNameOf } from "@/lib/shortName";
-import { HomeBoard } from "./components/HomeBoard";
-import { Remember } from "./components/Remember";
-import { SellerHome } from "./components/SellerHome";
-import { readStockData } from "./inventory/readInventory";
-import { readMembership } from "./membership";
-import { readProducts } from "./products/readProducts";
-import { readTeam } from "./team/readTeam";
+import { HomeBoard } from "../components/HomeBoard";
+import { Remember } from "../components/Remember";
+import { SellerHome } from "../components/SellerHome";
+import { readStockData } from "../inventory/readInventory";
+import { readMembership } from "../membership";
+import { readProducts } from "../products/readProducts";
+import { readTeam } from "../team/readTeam";
 
 export const metadata: Metadata = { title: "Inicio · Bloque" };
 
@@ -23,7 +23,7 @@ export default async function HomePage({ params }: PageProps<"/app/[businessId]"
 
   return (
     <>
-      <Remember page={page} stock={stock} products={products} />
+      <Remember last={{ name: "home", page }} stock={stock} products={products} />
       <HomeBoard {...page} />
     </>
   );

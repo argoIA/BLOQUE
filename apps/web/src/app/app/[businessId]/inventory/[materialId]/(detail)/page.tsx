@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { venezuelaDay } from "@/lib/days";
-import { readOwner } from "../../readOwner";
-import { MaterialBoard } from "../components/MaterialBoard";
-import { readMovements, readPrices, readStockData, readSuppliers } from "../readInventory";
-import { Remember } from "../../components/Remember";
+import { readOwner } from "../../../readOwner";
+import { MaterialBoard } from "../../components/MaterialBoard";
+import { readMovements, readPrices, readStockData, readSuppliers } from "../../readInventory";
+import { Remember } from "../../../components/Remember";
 
 export const metadata: Metadata = { title: "Insumo · Bloque" };
 
@@ -34,7 +34,7 @@ export default async function MaterialPage({ params }: PageProps<"/app/[business
 
   return (
     <>
-      <Remember page={page} />
+      <Remember last={{ name: "material", page }} />
       <MaterialBoard {...page} />
     </>
   );

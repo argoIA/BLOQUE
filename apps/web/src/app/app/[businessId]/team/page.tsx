@@ -18,7 +18,7 @@ export default async function TeamPage({ params }: PageProps<"/app/[businessId]/
 
   return (
     <>
-      <Remember page={page} />
+      <Remember last={{ name: "team", page }} />
       <TeamBoard {...page} />
     </>
   );

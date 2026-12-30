@@ -151,6 +151,8 @@ Propios, de trazo, como un dibujo técnico.
 - En el menú, la marca de la sección actual se desliza hasta la nueva, en vertical y en horizontal. Tarda 250 ms a la de al lado y 50 ms más por cada sección de distancia, con la curva `cubic-bezier(0.4, 0, 0.2, 1)`.
 - Mientras carga una página, el menú y la cabecera siguen ahí, y se muestra la misma pantalla con sus componentes reales dentro de `Loading`: lo que falta se ve en gris y no se puede pulsar. Lo que ya se sabe (título, botones, encabezados y etiquetas) se muestra desde el principio.
 - El hueco en gris no lleva medidas propias: cada `loading.tsx` usa los componentes de su `page.tsx`, con los últimos datos vistos o con los de `samples.ts`. Así no se separan al cambiar un espaciado. Lo comprueba `loading.test.ts`.
+- Cada `loading.tsx` cubre solo su página: si una sección tiene páginas dentro, su `page.tsx` y su `loading.tsx` van en un grupo de rutas, como `(home)`. Los últimos datos vistos se guardan por pantalla (`lastPages.ts`), así que un skeleton nunca recibe los de otra.
+- Si una página falla, el menú y la cabecera siguen ahí. El mensaje dice si falló Bloque o la conexión, y «Reintentar» la vuelve a cargar sin recargar.
 - Respeta el rol (un vendedor no ve huecos de costos) y la vista elegida en Productos.
 - Con movimiento reducido, los cambios son inmediatos.
 

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { venezuelaDay } from "@/lib/days";
-import { readOwner } from "../../readOwner";
-import { SupplierList } from "../components/SupplierList";
-import { readPrices, readSuppliers } from "../readInventory";
-import { Remember } from "../../components/Remember";
+import { readOwner } from "../../../readOwner";
+import { SupplierList } from "../../components/SupplierList";
+import { readPrices, readSuppliers } from "../../readInventory";
+import { Remember } from "../../../components/Remember";
 
 export const metadata: Metadata = { title: "Proveedores · Bloque" };
 
@@ -22,7 +22,7 @@ export default async function SuppliersPage({ params }: PageProps<"/app/[busines
 
   return (
     <>
-      <Remember page={page} />
+      <Remember last={{ name: "suppliers", page }} />
       <SupplierList {...page} />
     </>
   );

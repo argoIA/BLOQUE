@@ -1,5 +1,4 @@
 import { venezuelaDay } from "@/lib/days";
-import type { ComponentProps } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InventoryBoard } from "../../inventory/components/InventoryBoard";
 import { LoadBoard } from "../../inventory/components/LoadBoard";
@@ -16,9 +15,9 @@ import { PageTitle } from "../PageTitle";
 import { SellerHome } from "../SellerHome";
 
 export function OfflinePage({ place }: { place: string }) {
-  const { businessId, seen } = useOutbox();
+  const { businessId, seen, isOffline } = useOutbox();
   const { stock, suppliers, products, productsAt = 0, view = "cards" } = seen;
-  const home = useLastPage<ComponentProps<typeof HomeBoard>>();
+  const home = useLastPage("home");
   const { role } = useViewer();
   const today = venezuelaDay(new Date());
 
@@ -32,6 +31,15 @@ export function OfflinePage({ place }: { place: string }) {
   if (stock && place === "products/new") return <NewProduct stock={stock} />;
   if (stock && products && place === "products") {
     return <ProductsBoard {...{ businessId, products, stock }} at={productsAt} initialView={view} />;
+  }
+
+  if (!isOffline) {
+    return (
+      <>
+        <PageTitle>Abriendo…</PageTitle>
+        <Outbox />
+      </>
+    );
   }
 
   return (

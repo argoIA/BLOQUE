@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { serverTime } from "./transport";
+import { serverTime } from "@/lib/serverTime";
 
 const wait = 5000;
 const checkEvery = 20_000;

@@ -1,25 +1,17 @@
-import { notFound, redirect } from "next/navigation";
-import { apiFor } from "@/lib/api";
-import { readSession } from "@/lib/supabase/server";
+import type { Member, PendingInvitation } from "@bloque/api/types";
+import { businessApi, readBody } from "../businessApi";
 import { describeInvitation, problemsFirst } from "./invitationState";
 import type { SentInvitation, TeamMember } from "./team";
 
 export async function readTeam(businessId: string): Promise<{ members: TeamMember[]; invitations: SentInvitation[] }> {
-  const session = await readSession();
-  if (!session) redirect("/login");
-
-  const team = apiFor(session.token).businesses[":businessId"];
-  const param = { businessId: encodeURIComponent(businessId) };
-
-  const membersResponse = await team.members.$get({ param });
-  if (membersResponse.status === 404) notFound();
-  if (!membersResponse.ok) throw new Error("Reading the members failed");
-  const { members } = await membersResponse.json();
+  const { api, param } = await businessApi(businessId);
+  const { members } = await readBody<{ members: Member[] }>(await api.members.$get({ param }), "members");
   if (!members.some(({ you, role }) => you && role === "owner")) return { members, invitations: [] };
 
-  const invitationsResponse = await team.invitations.$get({ param });
-  if (!invitationsResponse.ok) throw new Error("Reading the invitations failed");
-  const { invitations } = await invitationsResponse.json();
+  const { invitations } = await readBody<{ invitations: PendingInvitation[] }>(
+    await api.invitations.$get({ param }),
+    "invitations",
+  );
   const now = new Date();
 
   return {

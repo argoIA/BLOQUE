@@ -1,6 +1,5 @@
 "use client";
 
-import type { ComponentProps } from "react";
 import { Loading } from "@/components/Loading";
 import { useLastPage } from "../lastPages";
 import { useOutbox } from "../outbox/useOutbox";
@@ -11,7 +10,7 @@ import { TeamBoard } from "./components/TeamBoard";
 export default function TeamLoading() {
   const { businessId } = useOutbox();
   const { businessName, role } = useViewer();
-  const last = useLastPage<ComponentProps<typeof TeamBoard>>();
+  const last = useLastPage("team");
 
   return (
     <Loading>

@@ -39,12 +39,12 @@ export function useWorkspace() {
   useEffect(() => {
     if (place === null) return;
     const before = document.title;
-    const title = `${titles[place] ?? "Sin conexión"} · Bloque`;
+    const title = `${titles[place] ?? (isOffline ? "Sin conexión" : "Abriendo…")} · Bloque`;
     document.title = title;
     return () => {
       if (document.title === title) document.title = before;
     };
-  }, [place]);
+  }, [place, isOffline]);
 
   return {
     place,

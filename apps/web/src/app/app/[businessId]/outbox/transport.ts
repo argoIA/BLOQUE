@@ -1,6 +1,5 @@
+import { patience } from "@/lib/serverTime";
 import type { OutboxItem, SendResult } from "./item";
-
-const patience = 15_000;
 
 export async function sendItem(businessId: string, { kind, content }: OutboxItem): Promise<SendResult> {
   try {
@@ -15,15 +14,3 @@ export async function sendItem(businessId: string, { kind, content }: OutboxItem
     return { status: "unsent" };
   }
 }
-
-export async function serverTime(): Promise<number | null> {
-  try {
-    const signal = AbortSignal.timeout(patience);
-    const response = await fetch("/api/ping", { method: "HEAD", cache: "no-store", signal });
-    return Number(response.headers.get("X-Server-Time")) || null;
-  } catch {
-    return null;
-  }
-}
-
-export const canReach = async () => (await serverTime()) !== null;
