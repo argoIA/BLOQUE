@@ -19,7 +19,7 @@ type RetiredListProps = {
   businessId: string;
   home: string;
   title: string;
-  kind: "material-status";
+  kind: "material-status" | "product-status";
   words: { search: string; none: string; blocked: string };
   items: Item[];
   restore: (

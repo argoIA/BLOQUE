@@ -58,17 +58,17 @@ Crear, editar, dejar de vender y recuperar. Todavía no se ve en ninguna pantall
 ## Code
 | Regla | Archivos |
 |---|---|
-| PROD-01 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-02 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-03 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-04 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-05 | pendiente |
-| PROD-06 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-07 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-08 | `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-09 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-10 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
+| PROD-01 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/new/`, `apps/web/src/app/app/[businessId]/products/components/ProductForm/`, `apps/web/src/app/app/[businessId]/products/product.ts` |
+| PROD-02 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/UseFields/`, `apps/web/src/app/app/[businessId]/products/product.ts` |
+| PROD-03 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/products/productFacts.ts` |
+| PROD-04 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/Gain/`, `apps/web/src/app/app/[businessId]/products/components/ProductForm/` |
+| PROD-05 | `apps/web/src/app/app/[businessId]/products/page.tsx`, `apps/web/src/app/app/[businessId]/products/productsView.ts`, `apps/web/src/app/app/[businessId]/products/components/ProductsBoard/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/` |
+| PROD-06 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/`, `apps/web/src/app/app/[businessId]/products/components/SellerProducts/` |
+| PROD-07 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/[productId]/`, `apps/web/src/app/app/[businessId]/products/components/PriceAdvice/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/inventory/savedMessages.ts` |
+| PROD-08 | `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/archived/`, `apps/web/src/app/app/[businessId]/products/useProductSave.ts`, `apps/web/src/app/app/[businessId]/components/RetiredList/`, `apps/web/src/app/app/[businessId]/undoChange.ts` |
+| PROD-09 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/readOwner.ts` |
+| PROD-10 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/page.tsx`, `apps/web/src/app/app/[businessId]/products/components/SellerProducts/` |
 | PROD-11 | pendiente |
-| PROD-12 | `supabase/migrations/20261229232000_keep_product_changes.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
-| PROD-13 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/` (falta la pantalla) |
+| PROD-12 | `supabase/migrations/20261229232000_keep_product_changes.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/useProductSave.ts`, `apps/web/src/app/app/[businessId]/products/productActions.ts` |
+| PROD-13 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/useProductSave.ts`, `apps/web/src/app/app/[businessId]/useAction.ts` |
 | PROD-14 | `supabase/migrations/20261229232000_keep_product_changes.sql`, `supabase/migrations/20261229232500_keep_product_archiving.sql` |

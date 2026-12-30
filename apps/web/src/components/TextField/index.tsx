@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 
 type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
+  hideLabel?: boolean;
   hint?: string;
   error?: string;
   success?: string;
@@ -22,7 +23,7 @@ const starts = {
   long: { normal: "pl-12", error: "pl-[47px]" },
 };
 
-export function TextField({ label, hint, error, success, sign, unit, id, disabled, ...props }: TextFieldProps) {
+export function TextField({ label, hideLabel = false, hint, error, success, sign, unit, id, disabled, ...props }: TextFieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const messageId = `${inputId}-message`;
@@ -37,12 +38,12 @@ export function TextField({ label, hint, error, success, sign, unit, id, disable
     <div className="relative flex flex-col">
       <label
         htmlFor={inputId}
-        className={`text-[15px]/5 font-medium ${disabled ? "text-content-muted" : "text-content"}`}
+        className={hideLabel ? "sr-only" : `mb-2 text-[15px]/5 font-medium ${disabled ? "text-content-muted" : "text-content"}`}
       >
         {label}
         {unit && <span className="sr-only"> {unit}</span>}
       </label>
-      <div className="relative mt-2">
+      <div className="relative">
         {sign && (
           <span
             aria-hidden

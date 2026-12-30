@@ -3,6 +3,7 @@
 import type { Material, Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { money } from "@/lib/amounts";
+import { EmptyState } from "../../../components/EmptyState";
 import { Notices } from "../../../components/Notices";
 import { PageTitle } from "../../../components/PageTitle";
 import { RetiredLink } from "../../../components/RetiredLink";
@@ -50,17 +51,14 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
       )}
       <Notices businessId={businessId} />
       {isEmpty ? (
-        <div className="mt-8 rounded-sm bg-surface-muted p-6 lg:mt-10">
-          <h2 className="font-display text-lg/[26px] font-semibold tracking-[-0.012em] [font-stretch:106%]">
-            Todavía no hay nada
-          </h2>
-          <p className="mt-1 text-base/6 text-content-muted">
-            Carga lo que ya tienes en el almacén o lo que acabas de comprar: ajo, mallas, etiquetas.
-          </p>
-          <ButtonLink href={`${href}/new`} icon="plus" className="mt-6 lg:w-auto lg:px-7">
+        <EmptyState
+          title="Todavía no hay nada"
+          text="Carga lo que ya tienes en el almacén o lo que acabas de comprar: ajo, mallas, etiquetas."
+        >
+          <ButtonLink href={`${href}/new`} icon="plus" className="lg:w-auto lg:px-7">
             Cargar inventario
           </ButtonLink>
-        </div>
+        </EmptyState>
       ) : (
         <>
           <div className="mt-6 flex flex-col gap-4 lg:hidden">

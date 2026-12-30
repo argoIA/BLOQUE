@@ -5,12 +5,13 @@ import { BottomBar } from "../BottomBar";
 type FormWithPanelProps = {
   summary: ReactNode;
   buttons: ReactNode;
+  secondary?: ReactNode;
   problem: string | null;
   onSubmit: () => void;
   children: ReactNode;
 };
 
-export function FormWithPanel({ summary, buttons, problem, onSubmit, children }: FormWithPanelProps) {
+export function FormWithPanel({ summary, buttons, secondary, problem, onSubmit, children }: FormWithPanelProps) {
   return (
     <form
       noValidate
@@ -25,11 +26,15 @@ export function FormWithPanel({ summary, buttons, problem, onSubmit, children }:
         <div aria-live="polite" className="rounded-sm bg-surface-subtle px-4 py-6 lg:hidden">
           {summary}
         </div>
+        {secondary && <div className="lg:hidden">{secondary}</div>}
         {problem && <InlineMessage tone="error">{problem}</InlineMessage>}
       </div>
       <div className="hidden min-w-0 rounded-sm bg-surface-subtle px-6 py-8 lg:block lg:max-w-100 lg:flex-[1_1_17.5rem]">
         <div aria-live="polite">{summary}</div>
-        <div className="mt-8 flex flex-col gap-4">{buttons}</div>
+        <div className="mt-8 flex flex-col gap-4">
+          {buttons}
+          {secondary}
+        </div>
       </div>
       <BottomBar>{buttons}</BottomBar>
     </form>

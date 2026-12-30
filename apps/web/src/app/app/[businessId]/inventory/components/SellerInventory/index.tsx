@@ -22,7 +22,7 @@ export function SellerInventory({ materials }: { materials: SellerMaterial[] }) 
     <>
       <PageTitle>Inventario</PageTitle>
       <p className="mt-2 text-base/6 text-content-muted">Lo que queda en el almacén.</p>
-      <div className="mt-8 lg:mt-10">
+      <div className="mt-8 lg:mt-10 lg:max-w-160">
         <SearchField {...search} label="Buscar insumo" none="No hay ningún insumo con ese nombre." />
         {materials.length === 0 && (
           <p className="rounded-sm bg-surface-muted p-6 text-base/6">

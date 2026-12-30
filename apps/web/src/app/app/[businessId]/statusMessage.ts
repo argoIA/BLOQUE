@@ -1,6 +1,12 @@
 import type { Message, UndoTarget } from "./notice";
 
-type Changed = { kind: "material-status"; id: string; name: string; version: number; status: "active" | "archived" };
+type Changed = {
+  kind: "material-status" | "product-status";
+  id: string;
+  name: string;
+  version: number;
+  status: "active" | "archived";
+};
 
 export function statusMessage({ name, status, ...target }: Changed): Message {
   const isOff = status === "archived";

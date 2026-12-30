@@ -23,6 +23,8 @@ function sendUndo(token: string, businessId: string, target: UndoTarget) {
       });
     case "material-status":
       return business.materials[":id"].$patch({ param, json: { version, status: target.status } });
+    case "product-status":
+      return business.products[":id"].$patch({ param, json: { version, status: target.status } });
   }
 }
 
