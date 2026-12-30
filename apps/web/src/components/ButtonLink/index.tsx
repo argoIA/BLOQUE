@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { iconOnMobile, textFromDesktop } from "@/components/Button/mobileIcon";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/components/Icon/paths";
 
@@ -7,6 +8,7 @@ type ButtonLinkProps = ComponentProps<typeof Link> & {
   variant?: "primary" | "secondary";
   size?: "sm" | "md" | "lg";
   icon?: IconName;
+  mobileIcon?: IconName;
 };
 
 const base = "inline-flex items-center justify-center rounded-sm text-center wrap-anywhere";
@@ -28,14 +30,22 @@ export function ButtonLink({
   variant = "primary",
   size = "lg",
   icon,
+  mobileIcon,
   className = "",
   children,
   ...props
 }: ButtonLinkProps) {
   return (
-    <Link className={`${base} ${sizes[size]} ${variants[variant]} ${className}`} {...props}>
+    <Link className={`${base} ${mobileIcon ? iconOnMobile : sizes[size]} ${variants[variant]} ${className}`} {...props}>
       {icon && <Icon name={icon} size={18} className="shrink-0" />}
-      {children}
+      {mobileIcon ? (
+        <>
+          <Icon name={mobileIcon} size={22} className="lg:hidden" />
+          <span className={textFromDesktop}>{children}</span>
+        </>
+      ) : (
+        children
+      )}
     </Link>
   );
 }

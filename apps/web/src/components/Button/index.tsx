@@ -4,6 +4,7 @@ import type { ButtonHTMLAttributes, MouseEvent } from "react";
 import { BlockLoader } from "@/components/BlockLoader";
 import { Icon } from "@/components/Icon";
 import type { IconName } from "@/components/Icon/paths";
+import { iconOnMobile, textFromDesktop } from "./mobileIcon";
 
 type Size = "sm" | "md" | "lg";
 
@@ -12,6 +13,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: Size;
   loading?: boolean;
   icon?: IconName;
+  mobileIcon?: IconName;
 };
 
 const base = "inline-flex items-center rounded-sm";
@@ -70,6 +72,7 @@ export function Button({
   loading = false,
   disabled = false,
   icon,
+  mobileIcon,
   type = "button",
   className = "",
   children,
@@ -77,7 +80,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const style = variants[variant];
-  const box = style.size ? boxes[size ?? style.size] : "";
+  const box = mobileIcon ? iconOnMobile : style.size ? boxes[size ?? style.size] : "";
   const look = loading ? style.loading : disabled ? style.disabled : style.enabled;
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
@@ -96,7 +99,8 @@ export function Button({
       {...props}
     >
       {loading ? <BlockLoader /> : icon && <Icon name={icon} size={18} />}
-      <span>{children}</span>
+      {mobileIcon && !loading && <Icon name={mobileIcon} size={22} className="lg:hidden" />}
+      <span className={mobileIcon && textFromDesktop}>{children}</span>
     </button>
   );
 }

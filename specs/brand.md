@@ -123,6 +123,8 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 | `danger` | Su regla está en los tokens |
 | `ghost` | Acciones menores dentro del texto |
 
+**Solo icono en el teléfono** (`mobileIcon`, en `Button` y `ButtonLink`): para acciones que cualquiera reconoce, como ver (`eye`) y gestionar (`gear`). Por debajo de `lg` se ve el icono en un cuadro de 48 px, y desde `lg` el texto. El lector de pantalla oye siempre la acción con el nombre de la fila: "Ver Ajo criollo". Si el icono no se entiende solo (corregir, recuperar, reenviar), se queda el texto.
+
 Los enlaces de volver con flecha, encima de un formulario, se quedan como enlaces: son navegación.
 
 ## Elegir y escribir números
@@ -135,7 +137,7 @@ Los enlaces de volver con flecha, encima de un formulario, se quedan como enlace
 Propios, de trazo, como un dibujo técnico.
 - Cuadrícula de 24 y trazo de 1,75. El trazo crece con el icono, así el punto sigue siendo cuadrado.
 - Puntas rectas y esquinas en ángulo: nada redondeado. Los puntos son cuadrados, del mismo ancho que el trazo, con aire entre la barra y el punto.
-- Los estados van dentro del hexágono del bloque, no en un círculo. Las acciones (volver, cerrar, añadir) van sin contenedor.
+- Los estados van dentro del hexágono del bloque, no en un círculo. Las acciones (volver, cerrar, añadir, ver, gestionar) van sin contenedor.
 - Toman el color del texto que acompañan.
 - Una línea que muere en la punta de una flecha o dentro de otro trazo lleva punta plana, para que no asome.
 - El hexágono discontinuo empieza a mitad de lado: así cada esquina queda entera.

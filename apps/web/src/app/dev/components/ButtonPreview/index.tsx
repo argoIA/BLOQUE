@@ -50,6 +50,11 @@ export function ButtonPreview() {
           Cambiar correo
         </Button>
       </State>
+      <State name="con mobileIcon">
+        <Button variant="secondary" mobileIcon="gear" aria-label="Gestionar a Luis Pérez">
+          Gestionar
+        </Button>
+      </State>
     </div>
   );
 }

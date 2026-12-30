@@ -18,32 +18,33 @@ export function MemberTable({ members, onManage }: MemberTableProps) {
           <span className="hidden lg:inline">Nombre</span>
         </>
       ),
-      className: onManage ? "w-[62%] lg:w-[28%]" : "w-[64%] lg:w-[38%]",
+      className: onManage ? "lg:w-[28%]" : "w-[64%] lg:w-[38%]",
     },
     { name: "Correo", className: `hidden lg:table-cell ${onManage ? "lg:w-[31%]" : "lg:w-[40%]"}` },
     onManage
       ? { name: "Rol", className: "hidden lg:table-cell lg:w-[17%]" }
       : { name: "Rol", className: "w-[36%] lg:w-[22%]", align: "end" as const },
-    ...(onManage ? [{ name: "Acciones", className: "w-[38%] lg:w-[24%]", align: "end" as const }] : []),
+    ...(onManage ? [{ name: <span className="sr-only lg:not-sr-only">Acciones</span>, className: "w-15 lg:w-[24%]", align: "end" as const }] : []),
   ];
 
   return (
     <Table label="Miembros" columns={columns}>
       {members.map((member) => {
         const manageable = onManage && (member.you || member.role === "seller");
+        const ownsRole = onManage && !manageable && (
+          <>Solo {firstNameOf(member.firstName)} puede cambiar su rol</>
+        );
         const manage = manageable ? (
           <Button
             variant="secondary"
-            size="sm"
+            mobileIcon="gear"
             aria-label={member.you ? "Gestionar tu acceso" : `Gestionar a ${fullName(member)}`}
             onClick={() => onManage(member)}
           >
             Gestionar
           </Button>
         ) : (
-          <span className="block text-sm/5 text-content-muted">
-            Solo {firstNameOf(member.firstName)} puede cambiar su rol
-          </span>
+          <span className="hidden text-sm/5 text-content-muted lg:block">{ownsRole}</span>
         );
 
         return (
@@ -60,6 +61,9 @@ export function MemberTable({ members, onManage }: MemberTableProps) {
                     <span className={`${cellDetail} text-content-muted lg:hidden`}>
                       {onManage ? roleNames[member.role] : <EmailText email={member.email} />}
                     </span>
+                    {ownsRole && (
+                      <span className={`${cellDetail} text-content-muted lg:hidden`}>{ownsRole}</span>
+                    )}
                   </span>
                 </span>
               </th>

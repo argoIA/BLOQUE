@@ -27,6 +27,11 @@ export function ButtonLinkPreview() {
           Ver
         </ButtonLink>
       </State>
+      <State name="con mobileIcon">
+        <ButtonLink href="/dev" variant="secondary" mobileIcon="eye" aria-label="Ver Ajo criollo">
+          Ver
+        </ButtonLink>
+      </State>
     </div>
   );
 }

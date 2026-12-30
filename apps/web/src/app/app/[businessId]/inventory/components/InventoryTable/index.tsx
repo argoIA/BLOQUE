@@ -10,14 +10,14 @@ import { StockLeft } from "../StockLeft";
 type InventoryTableProps = { href: string; materials: Material[]; suppliers: Supplier[]; total: number };
 
 const columns = [
-  { name: "Insumo", className: "w-[47%] lg:w-[22%]" },
+  { name: "Insumo", className: "lg:w-[22%]" },
   { name: "Proveedor", className: "hidden lg:table-cell lg:w-[22%]" },
-  { name: "Queda", className: "w-[30%] lg:w-[15%]", align: "right" as const },
+  { name: "Queda", className: "w-24 lg:w-[15%]", align: "right" as const },
   { name: "Costo promedio", className: "hidden lg:table-cell lg:w-[17%]", align: "right" as const },
   { name: "Valor", className: "hidden lg:table-cell lg:w-[14%]", align: "right" as const },
   {
     name: <span className="sr-only">Ficha</span>,
-    className: "w-[23%] lg:w-[10%]",
+    className: "w-15 lg:w-[10%]",
     align: "right" as const,
   },
 ];
@@ -47,7 +47,7 @@ export function InventoryTable({ href, materials, suppliers, total }: InventoryT
         return (
           <tbody key={id}>
             <tr>
-              <th scope="row" className={`${cell} text-left`}>
+              <th scope="row" className={`${cell} pr-0 text-left lg:pr-4`}>
                 <strong className="font-bold">{name}</strong>
                 <span className={`${detail} lg:hidden`}>{from}</span>
                 <span className={`${detail} lg:hidden`}>Costo promedio {cost}</span>
@@ -59,8 +59,8 @@ export function InventoryTable({ href, materials, suppliers, total }: InventoryT
               </td>
               <td className={`${amountCell} hidden lg:table-cell`}>{cost}</td>
               <td className={`${amountCell} hidden lg:table-cell`}>{money(Number(stockValue))}</td>
-              <td className={`${cell} text-right`}>
-                <ButtonLink variant="secondary" size="sm" href={`${href}/${id}`} aria-label={`Ver ${name}`}>
+              <td className={`${cell} pl-0 text-right`}>
+                <ButtonLink variant="secondary" mobileIcon="eye" href={`${href}/${id}`} aria-label={`Ver ${name}`}>
                   Ver
                 </ButtonLink>
               </td>
