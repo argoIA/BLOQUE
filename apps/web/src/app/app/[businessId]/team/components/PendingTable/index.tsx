@@ -49,7 +49,7 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
         return (
           <tbody key={id}>
             <tr>
-              <th scope="row" className={`${cell} pr-2 pb-0 text-left lg:pb-6`}>
+              <th scope="row" className={`${cell} pr-2 pb-0 text-left lg:pb-8`}>
                 <span className="block font-semibold">
                   <EmailText email={email} />
                 </span>
@@ -57,14 +57,14 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
                   <InvitationState state={state} when={when} />
                 </span>
               </th>
-              <td className={`${cell} pb-0 pl-0 whitespace-nowrap lg:pb-6 ${endAligned}`}>{roleNames[role]}</td>
+              <td className={`${cell} pb-0 pl-0 whitespace-nowrap lg:pb-8 ${endAligned}`}>{roleNames[role]}</td>
               <td className={`${cell} hidden lg:table-cell`}>
                 <InvitationState state={state} when={when} />
               </td>
               <td className={`${cell} hidden lg:table-cell`}>{actions}</td>
             </tr>
             <tr className="lg:hidden">
-              <td colSpan={2} className="bg-surface px-3 pt-5 pb-6">
+              <td colSpan={2} className="bg-surface px-3 pt-6 pb-8">
                 {actions}
               </td>
             </tr>

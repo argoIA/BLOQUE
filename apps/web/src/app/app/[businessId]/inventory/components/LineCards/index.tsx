@@ -1,6 +1,7 @@
 import { CellField } from "@/components/CellField";
 import { IconButton } from "@/components/IconButton";
 import { PriceChange } from "@/components/PriceChange";
+import { listRow } from "@/components/Table/cell";
 import { signs } from "@/lib/amounts";
 import { lowerFirst } from "@/lib/text";
 import { lineFields, type LineListProps } from "../../lineFields";
@@ -17,11 +18,11 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
         const fields = lineFields(line, load.currency);
 
         return (
-          <li key={line.id} className="bg-surface px-3 py-6 text-base/6 not-last:border-b not-last:border-line">
+          <li key={line.id} className={`${listRow} text-base/6`}>
             <div className="flex items-start gap-3">
               <p className="min-w-0 flex-1 font-semibold wrap-anywhere">
                 {line.name}
-                <span className="mt-2 block text-sm/5 font-normal text-content-muted">
+                <span className="mt-3 block text-sm/5 font-normal text-content-muted">
                   {describeLine(line, editsContent)}
                 </span>
               </p>
@@ -32,7 +33,7 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
                 className="-my-3 -mr-3 text-content-muted"
               />
             </div>
-            <div className="mt-4 grid grid-cols-2 items-end gap-3">
+            <div className="mt-6 grid grid-cols-2 items-end gap-3">
               <CellField
                 {...fields.packages}
                 value={line.packages}
@@ -48,7 +49,7 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
               />
             </div>
             {editsContent && line.packaging !== "loose" && (
-              <div className="mt-4">
+              <div className="mt-6">
                 <CellField
                   {...fields.content}
                   value={line.content}
@@ -57,12 +58,12 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
                 />
               </div>
             )}
-            <p className="mt-4 flex justify-between gap-3">
+            <p className="mt-6 flex justify-between gap-3">
               <span className="text-content-muted">Te sale a {unit}</span>
               <strong className="text-right font-semibold">{total}</strong>
             </p>
             {note && (
-              <p className="mt-2">
+              <p className="mt-3">
                 <PriceChange tone={note.tone}>{note.text}</PriceChange>
               </p>
             )}

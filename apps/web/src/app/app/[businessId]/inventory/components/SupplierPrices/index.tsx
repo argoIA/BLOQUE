@@ -1,6 +1,7 @@
 import type { PriceRecord } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { PriceChange } from "@/components/PriceChange";
+import { listCard } from "@/components/Table/cell";
 import { perMeasure } from "@/lib/amounts";
 import { dayName } from "@/lib/days";
 import { SectionTitle } from "../../../components/SectionTitle";
@@ -21,15 +22,15 @@ export function SupplierPrices({ home, prices, today }: { home: string; prices: 
           return (
             <li
               key={price.supplierId}
-              className="flex items-center justify-between gap-4 rounded-sm border border-line-strong px-4 py-5"
+              className={`flex items-center justify-between gap-4 ${listCard}`}
             >
               <div className="min-w-0 text-base/6 wrap-anywhere">
                 <h3 className="font-semibold">
                   {price.supplierName}: {perMeasure(Number(price.unitCost), price.measure)}
                 </h3>
-                <p className="mt-1 text-sm/5 text-content-muted">{dayName(price.purchasedOn, today)}</p>
+                <p className="mt-3 text-sm/5 text-content-muted">{dayName(price.purchasedOn, today)}</p>
                 {change && (
-                  <p className="mt-2">
+                  <p className="mt-3">
                     <PriceChange tone={change.tone}>{change.text}</PriceChange>
                   </p>
                 )}

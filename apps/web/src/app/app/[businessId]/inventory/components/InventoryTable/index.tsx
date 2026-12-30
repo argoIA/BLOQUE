@@ -29,12 +29,12 @@ export function InventoryTable({ href, materials, suppliers, total }: InventoryT
       columns={columns}
       footer={
         <tr className="hidden lg:table-row">
-          <th scope="row" className="px-4 pt-5 pb-3 text-left text-base/6 font-medium">
+          <th scope="row" className="px-4 pt-7 pb-5 text-left text-base/6 font-medium">
             Total en mercancía
           </th>
           <td className={wideOnly} />
           <td colSpan={2} />
-          <td className="px-4 pt-5 pb-3 text-right text-base/6 font-semibold tabular-nums">{money(total)}</td>
+          <td className="px-4 pt-7 pb-5 text-right text-base/6 font-semibold tabular-nums">{money(total)}</td>
           <td />
         </tr>
       }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InlineMessage } from "@/components/InlineMessage";
+import { listRow } from "@/components/Table/cell";
 import type { ActionResult } from "@/lib/attempt";
 import { outdatedMessage } from "../../notice";
 import { statusMessage } from "../../statusMessage";
@@ -57,7 +58,7 @@ export function RetiredList({ businessId, home, title, kind, words, items, resto
             {found.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-4 bg-surface px-3 py-6 not-last:border-b not-last:border-line"
+                className={`flex items-center justify-between gap-4 ${listRow}`}
               >
                 <span className="min-w-0 text-base/6 font-semibold wrap-anywhere">{item.name}</span>
                 <Button

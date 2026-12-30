@@ -19,12 +19,12 @@ export function HomeList({ title, items, base }: HomeListProps) {
           <li key={id}>
             <Link
               href={`${base}/${to}`}
-              className="flex min-h-22 items-center gap-3 rounded-sm bg-surface px-4 py-5 hover:bg-surface-muted active:bg-line forced-colors:border"
+              className="flex min-h-22 items-center gap-3 rounded-sm bg-surface px-4 py-7 hover:bg-surface-muted active:bg-line forced-colors:border"
             >
               {tone && <Icon name={tones[tone].icon} size={22} className={`shrink-0 ${tones[tone].color}`} />}
               <span className="min-w-0 flex-1 wrap-anywhere">
                 <span className="block text-base/6 font-semibold">{name}</span>
-                <span className="block text-[15px]/[22px] text-content-muted">
+                <span className="mt-2 block text-[15px]/[22px] text-content-muted">
                   {isEmail ? <EmailText email={text} /> : text}
                 </span>
               </span>

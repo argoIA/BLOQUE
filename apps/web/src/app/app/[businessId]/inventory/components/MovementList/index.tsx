@@ -1,6 +1,7 @@
 import type { Material, Movement, PriceRecord } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { PriceChange } from "@/components/PriceChange";
+import { listRow } from "@/components/Table/cell";
 import { SectionTitle } from "../../../components/SectionTitle";
 import { detailOf, fixLabel, movedQuantity, titleOf, traceOf } from "../../movementText";
 import { changeOf } from "../../priceNote";
@@ -30,12 +31,12 @@ export function MovementList({ home, material: { id, measure }, movements, price
               : `${home}/${id}/stock-outs/${movement.id}`;
 
           return (
-            <li key={movement.id} className="bg-surface px-3 py-6 not-last:border-b not-last:border-line">
+            <li key={movement.id} className={listRow}>
               <div className="flex justify-between gap-4 text-base/6">
                 <h3 className={`min-w-0 font-semibold wrap-anywhere ${crossed}`}>{titleOf(movement)}</h3>
                 <p className={`shrink-0 text-right tabular-nums ${crossed}`}>{movedQuantity(movement, measure)}</p>
               </div>
-              <div className="mt-2 flex flex-col gap-2 text-sm/5 wrap-anywhere text-content-muted">
+              <div className="mt-3 flex flex-col gap-3 text-sm/5 wrap-anywhere text-content-muted">
                 <p className={crossed}>{detailOf(movement, today)}</p>
                 {movement.kind === "stock_out" && movement.note && <p>«{movement.note}»</p>}
                 {change && <PriceChange tone={change.tone}>{change.text}</PriceChange>}
@@ -47,7 +48,7 @@ export function MovementList({ home, material: { id, measure }, movements, price
                   size="md"
                   href={href}
                   aria-label={fixLabel(movement, today)}
-                  className="mt-4"
+                  className="mt-6"
                 >
                   Corregir
                 </ButtonLink>

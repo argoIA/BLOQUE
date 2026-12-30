@@ -17,7 +17,7 @@ export function Table({ label, columns, footer, children }: TableProps) {
               <th
                 key={index}
                 scope="col"
-                className={`px-3 py-3 text-sm/5 font-medium text-content-muted lg:px-4 ${aligned[align ?? "start"]} ${className}`}
+                className={`px-3 py-4 text-sm/5 font-medium text-content-muted lg:px-4 ${aligned[align ?? "start"]} ${className}`}
               >
                 {name}
               </th>

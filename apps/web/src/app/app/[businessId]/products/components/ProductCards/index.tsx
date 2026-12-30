@@ -4,7 +4,7 @@ import { LowStock } from "../../../components/LowStock";
 import { productFacts } from "../../productFacts";
 import { Gain } from "../Gain";
 
-const term = "text-sm/5 text-content-muted";
+const term = "mb-2 text-sm/5 text-content-muted";
 const amount = "text-lg/[26px] font-semibold";
 
 export function ProductCards({ href, products }: { href: string; products: Product[] }) {
@@ -14,7 +14,7 @@ export function ProductCards({ href, products }: { href: string; products: Produ
         const { materials, suppliers, cost, price, gain } = productFacts(product);
 
         return (
-          <li key={product.id} className="flex min-w-0 flex-col rounded-sm border border-line px-5 py-6">
+          <li key={product.id} className="flex min-w-0 flex-col rounded-sm border border-line px-5 py-8">
             <div className="flex items-start justify-between gap-3">
               <h2 className="mt-[11px] min-w-0 text-lg/[26px] font-bold wrap-anywhere">{product.name}</h2>
               <ButtonLink
@@ -28,7 +28,7 @@ export function ProductCards({ href, products }: { href: string; products: Produ
               </ButtonLink>
             </div>
             {!product.enoughForOne && <LowStock>No alcanza para uno</LowStock>}
-            <dl className="my-5 grid grid-cols-2 gap-3 text-base/6 wrap-anywhere">
+            <dl className="my-7 grid grid-cols-2 gap-3 gap-y-6 text-base/6 wrap-anywhere">
               <div>
                 <dt className={term}>Insumos</dt>
                 <dd>{materials}</dd>
@@ -38,7 +38,7 @@ export function ProductCards({ href, products }: { href: string; products: Produ
                 <dd>{suppliers}</dd>
               </div>
             </dl>
-            <dl className="mt-auto flex flex-wrap justify-between gap-3 border-t border-line pt-5 tabular-nums">
+            <dl className="mt-auto flex flex-wrap justify-between gap-3 border-t border-line pt-7 tabular-nums">
               <div>
                 <dt className={term}>Te cuesta</dt>
                 <dd className={amount}>{cost}</dd>

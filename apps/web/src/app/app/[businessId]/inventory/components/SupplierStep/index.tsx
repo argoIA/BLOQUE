@@ -1,6 +1,7 @@
 import type { Supplier } from "@bloque/api/types";
 import { useState, type SubmitEvent } from "react";
 import { Button } from "@/components/Button";
+import { listCard } from "@/components/Table/cell";
 import { TextField } from "@/components/TextField";
 import { listed, lowerFirst } from "@/lib/text";
 import { BottomBar } from "../../../components/BottomBar";
@@ -8,8 +9,7 @@ import { InnerView } from "../../../components/InnerView";
 
 type SupplierStepProps = { back: string; suppliers: Supplier[]; typed: string; onPick: (name: string) => void };
 
-const card =
-  "flex w-full cursor-pointer items-center justify-between gap-4 rounded-sm border border-line-strong bg-surface px-4 py-5 text-left text-base/6 hover:bg-surface-muted active:bg-line";
+const card = `flex w-full cursor-pointer items-center justify-between gap-4 bg-surface text-left text-base/6 hover:bg-surface-muted active:bg-line ${listCard}`;
 
 export function SupplierStep({ back, suppliers, typed, onPick }: SupplierStepProps) {
   const [name, setName] = useState(typed);
@@ -36,7 +36,7 @@ export function SupplierStep({ back, suppliers, typed, onPick }: SupplierStepPro
                 <button type="button" onClick={() => onPick(supplier.name)} className={card}>
                   <span className="min-w-0 wrap-anywhere">
                     <span className="block font-semibold">{supplier.name}</span>
-                    <span className="mt-1 block text-[15px]/5 text-content-muted">
+                    <span className="mt-3 block text-[15px]/5 text-content-muted">
                       {listed(supplier.materials.map((item, index) => (index ? lowerFirst(item.name) : item.name)))}
                     </span>
                   </span>

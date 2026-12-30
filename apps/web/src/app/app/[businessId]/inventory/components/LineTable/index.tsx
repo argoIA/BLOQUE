@@ -37,11 +37,11 @@ export function LineTable({ load, costOf, errors, editsContent = false, inUsd, o
           columns={columns}
           footer={
             <tr className="text-base/6">
-              <th scope="row" colSpan={columns.length - 3} className="px-4 pt-5 pb-3 text-left font-medium">
+              <th scope="row" colSpan={columns.length - 3} className="px-4 pt-7 pb-5 text-left font-medium">
                 Total
                 {inUsd && <span className="block text-sm/5 font-normal text-content-muted">{inUsd}</span>}
               </th>
-              <td colSpan={2} className="px-4 pt-5 pb-3 text-right align-top font-semibold tabular-nums">
+              <td colSpan={2} className="px-4 pt-7 pb-5 text-right align-top font-semibold tabular-nums">
                 {money(loadTotal(load), load.currency)}
               </td>
               <td />
@@ -57,7 +57,7 @@ export function LineTable({ load, costOf, errors, editsContent = false, inUsd, o
                 <tr>
                   <th scope="row" className={`${cell} text-left font-semibold!`}>
                     {line.name}
-                    <span className={`${cellDetail} mb-2 text-content-muted`}>
+                    <span className={`${cellDetail} mb-3 text-content-muted`}>
                       {describeLine(line, editsContent)}
                     </span>
                     {note && <PriceChange tone={note.tone}>{note.text}</PriceChange>}

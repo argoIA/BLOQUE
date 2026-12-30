@@ -1,6 +1,7 @@
 import type { PriceRecord, Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { PriceChange } from "@/components/PriceChange";
+import { listCard } from "@/components/Table/cell";
 import { dayName } from "@/lib/days";
 import { BottomBar } from "../../../components/BottomBar";
 import { InnerView } from "../../../components/InnerView";
@@ -19,15 +20,15 @@ export function SupplierList({ home, suppliers, prices, today }: SupplierListPro
             return (
               <li
                 key={id}
-                className="flex items-center justify-between gap-4 rounded-sm border border-line-strong px-4 py-5"
+                className={`flex items-center justify-between gap-4 ${listCard}`}
               >
                 <div className="min-w-0 wrap-anywhere">
                   <h2 className="text-base/6 font-semibold">{name}</h2>
-                  <p className="mt-1 text-sm/5 text-content-muted">
+                  <p className="mt-3 text-sm/5 text-content-muted">
                     Última compra: {dayName(lastPurchasedOn, today).toLowerCase()}
                   </p>
                   {rises > 0 && (
-                    <p className="mt-2">
+                    <p className="mt-3">
                       <PriceChange tone="up">{risesText(rises)}</PriceChange>
                     </p>
                   )}
