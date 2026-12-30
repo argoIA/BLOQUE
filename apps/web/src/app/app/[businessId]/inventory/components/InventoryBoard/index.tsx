@@ -53,9 +53,9 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
         </div>
       ) : (
         <>
-          <div className="mt-6 grid grid-cols-2 gap-3 lg:hidden">
+          <div className="mt-6 flex flex-col gap-4 lg:hidden">
             <ButtonLink href={`${href}/new`} icon="plus">
-              Cargar
+              Cargar inventario
             </ButtonLink>
           </div>
           <div className="mt-8 lg:mt-10">
