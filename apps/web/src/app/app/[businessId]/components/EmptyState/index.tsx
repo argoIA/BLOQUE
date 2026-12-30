@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type EmptyStateProps = { title: string; text: string; children: ReactNode };
+type EmptyStateProps = { title: string; text: string; children?: ReactNode };
 
 export function EmptyState({ title, text, children }: EmptyStateProps) {
   return (

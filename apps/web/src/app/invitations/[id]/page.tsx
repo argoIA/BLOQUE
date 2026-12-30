@@ -57,7 +57,7 @@ export default async function InvitationPage({ params }: PageProps<"/invitations
           En este dispositivo está abierta la cuenta de <strong className="font-semibold">{session.email}</strong>, y
           esta invitación es para <strong className="font-semibold">{email}</strong>.
         </p>
-        <SignOutButton action={switchAccount.bind(null, id)} variant="primary">
+        <SignOutButton userId={session.userId} action={switchAccount.bind(null, id)} variant="primary">
           Cambiar de cuenta
         </SignOutButton>
         <ButtonLink href="/onboarding" variant="secondary" className="mt-4">

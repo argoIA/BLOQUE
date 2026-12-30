@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { Remember } from "../components/Remember";
 import { readMaterials } from "../inventory/readInventory";
 import { readMembership } from "../membership";
 import { ProductsBoard } from "./components/ProductsBoard";
@@ -19,12 +20,17 @@ export default async function ProductsPage({ params }: PageProps<"/app/[business
     cookies(),
   ]);
 
+  const view = toView(saved.get(viewCookie)?.value);
+
   return (
-    <ProductsBoard
-      businessId={business.id}
-      products={products}
-      hasMaterials={materials.some(({ status }) => status === "active")}
-      initialView={toView(saved.get(viewCookie)?.value)}
-    />
+    <>
+      <Remember products={products} materials={materials} view={view} />
+      <ProductsBoard
+        businessId={business.id}
+        products={products}
+        hasMaterials={materials.some(({ status }) => status === "active")}
+        initialView={view}
+      />
+    </>
   );
 }

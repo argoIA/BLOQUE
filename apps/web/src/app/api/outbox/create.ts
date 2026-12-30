@@ -1,0 +1,45 @@
+import type { NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
+import type { Receipt } from "@/app/app/[businessId]/outbox/item";
+import { apiFor } from "@/lib/api";
+import { attempt, explainRefusal, type ActionResult } from "@/lib/attempt";
+
+const created = (version: number): ActionResult<Receipt> => ({
+  status: "done",
+  value: { version, materials: [], costRises: [] },
+});
+
+const paramOf = (businessId: string) => ({ businessId: encodeURIComponent(businessId) });
+
+export function savePurchase(businessId: string, purchase: NewPurchase): Promise<ActionResult<Receipt>> {
+  return attempt<Receipt>(async (token) => {
+    const { purchases } = apiFor(token).businesses[":businessId"];
+    const param = paramOf(businessId);
+    const response = await purchases.$post({ param, json: purchase });
+    if (!response.ok) return explainRefusal(response);
+
+    const { version, materials } = (await response.json()).purchase;
+    const rises = await purchases[":id"]["cost-rises"]
+      .$get({ param: { ...param, id: encodeURIComponent(purchase.id) } })
+      .catch(() => null);
+    return {
+      status: "done",
+      value: { version, materials, costRises: rises?.ok ? (await rises.json()).costRises : [] },
+    };
+  });
+}
+
+export function takeOut(businessId: string, stockOut: NewStockOut): Promise<ActionResult<Receipt>> {
+  return attempt<Receipt>(async (token) => {
+    const param = paramOf(businessId);
+    const response = await apiFor(token).businesses[":businessId"]["stock-outs"].$post({ param, json: stockOut });
+    return response.ok ? created((await response.json()).stockOut.version) : explainRefusal(response);
+  });
+}
+
+export function createProduct(businessId: string, product: NewProduct): Promise<ActionResult<Receipt>> {
+  return attempt<Receipt>(async (token) => {
+    const param = paramOf(businessId);
+    const response = await apiFor(token).businesses[":businessId"].products.$post({ param, json: product });
+    return response.ok ? created((await response.json()).product.version) : explainRefusal(response);
+  });
+}

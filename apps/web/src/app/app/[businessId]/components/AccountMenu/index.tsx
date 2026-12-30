@@ -4,9 +4,9 @@ import { initialsOf } from "@/components/Avatar/initials";
 import type { ProfileColor } from "@/components/Avatar/profileColors";
 import { Separator } from "@/components/Separator";
 
-type AccountMenuProps = { firstName: string; lastName: string; profileColor: ProfileColor; email: string };
+type AccountMenuProps = { firstName: string; lastName: string; profileColor: ProfileColor; email: string; userId: string };
 
-export function AccountMenu({ firstName, lastName, profileColor, email }: AccountMenuProps) {
+export function AccountMenu({ firstName, lastName, profileColor, email, userId }: AccountMenuProps) {
   return (
     <>
       <button
@@ -32,7 +32,7 @@ export function AccountMenu({ firstName, lastName, profileColor, email }: Accoun
         </div>
         <Separator />
         <div className="p-4">
-          <SignOutButton variant="menu" icon="sign-out" />
+          <SignOutButton userId={userId} variant="menu" icon="sign-out" />
         </div>
       </div>
     </>

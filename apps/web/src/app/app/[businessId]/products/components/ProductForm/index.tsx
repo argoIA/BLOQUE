@@ -24,16 +24,17 @@ type ProductFormProps = {
   materials: Material[];
   product: Product | null;
   previousCost: number | null;
+  fix?: { id: string; draft: ProductDraft };
 };
 
 const notSaved = "No pudimos guardarlo. Lo que escribiste sigue aquí. Inténtalo otra vez.";
 
-export function ProductForm({ businessId, home, materials, product, previousCost }: ProductFormProps) {
-  const [draft, setDraft] = useState(() => (product ? draftOf(product) : emptyProduct(materials)));
+export function ProductForm({ businessId, home, materials, product, previousCost, fix }: ProductFormProps) {
+  const [draft, setDraft] = useState(() => (fix?.draft ?? (product ? draftOf(product) : emptyProduct(materials))));
   const [isAsking, setIsAsking] = useState(false);
   const priceBox = useRef<HTMLDivElement>(null);
   const { errors, problem, show, clear } = useErrors();
-  const saving = useProductSave({ businessId, home, product, onProblem: show });
+  const saving = useProductSave({ businessId, home, product, fixing: fix?.id, onProblem: show });
   const cost = draftCost(draft.uses, materials);
   const price = positiveNumber(draft.price);
   const gain = cost === null || Number.isNaN(price) ? null : price - cost;

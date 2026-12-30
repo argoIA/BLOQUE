@@ -1,8 +1,10 @@
 import type { Supplier } from "@bloque/api/types";
 import { outdatedMessage, type Message } from "../notice";
+import type { Receipt } from "../outbox/item";
+import { useOutbox } from "../outbox/useOutbox";
+import { purchaseLabel } from "../outbox/words";
 import { useAction } from "../useAction";
 import { useLeave } from "../useLeave";
-import { savePurchase, type PurchaseReceipt } from "./actions";
 import type { Errors } from "./checkLoad";
 import { type Load, toPurchase } from "./load";
 import type { UsedRate } from "./rates";
@@ -25,6 +27,7 @@ type SendLoadProps = {
 };
 
 export function useSendLoad({ businessId, rate, suppliers, onSaved, onProblem }: SendLoadProps) {
+  const { save } = useOutbox();
   const goTo = useLeave();
   const home = `/app/${businessId}/inventory`;
 
@@ -43,7 +46,7 @@ export function useSendLoad({ businessId, rate, suppliers, onSaved, onProblem }:
     onFailed: () => onProblem({}, connectionProblem),
   });
 
-  function messagesFor(load: Load, { version, costRises }: PurchaseReceipt): Message[] {
+  function messagesFor(load: Load, { version, costRises }: Receipt): Message[] {
     const purchase = toPurchase(load);
     const rise = riseText(purchase, load.currency === "VES" ? (rate?.value ?? NaN) : 1, suppliers);
     const undo = {
@@ -59,12 +62,19 @@ export function useSendLoad({ businessId, rate, suppliers, onSaved, onProblem }:
     ];
   }
 
+  async function deliver(load: Load) {
+    const purchase = toPurchase(load);
+    const result = await save(purchaseLabel(purchase), { kind: "purchase", content: purchase, draft: load });
+    if (result.status === "signed-out") onSaved();
+    return result;
+  }
+
   return {
     isSaving: pending,
     send: (load: Load) =>
       run(
-        () => savePurchase(businessId, toPurchase(load)),
-        (receipt) => leave(messagesFor(load, receipt)),
+        () => deliver(load),
+        (receipt) => leave(receipt ? messagesFor(load, receipt) : []),
       ),
   };
 }

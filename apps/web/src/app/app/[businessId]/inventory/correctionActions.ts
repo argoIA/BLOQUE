@@ -1,6 +1,6 @@
 "use server";
 
-import type { NewStockOut, PurchaseCorrection } from "@bloque/api/types";
+import type { PurchaseCorrection } from "@bloque/api/types";
 import { refresh } from "next/cache";
 import { apiFor } from "@/lib/api";
 import { attempt, explainRefusal, type ActionResult } from "@/lib/attempt";
@@ -33,17 +33,6 @@ export async function correctPurchase(
       readCosts(business, businessId),
     ]);
     return { status: "done", value: { version: saved.version, stock, costRises: costChanges(before, after) } };
-  });
-}
-
-export async function takeOut(businessId: string, stockOut: NewStockOut): Promise<ActionResult<number>> {
-  return attempt<number>(async (token) => {
-    const param = { businessId: encodeURIComponent(businessId) };
-    const response = await apiFor(token).businesses[":businessId"]["stock-outs"].$post({ param, json: stockOut });
-
-    refresh();
-    if (!response.ok) return explainRefusal(response);
-    return { status: "done", value: (await response.json()).stockOut.version };
   });
 }
 

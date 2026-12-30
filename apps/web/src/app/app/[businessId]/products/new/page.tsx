@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { Remember } from "../../components/Remember";
 import { readMaterials } from "../../inventory/readInventory";
 import { readOwner } from "../../readOwner";
-import { ProductForm } from "../components/ProductForm";
+import { NewProduct } from "../components/NewProduct";
 
 export const metadata: Metadata = { title: "Nuevo producto · Bloque" };
 
 export default async function NewProductPage({ params }: PageProps<"/app/[businessId]/products/new">) {
-  const { businessId, home } = await readOwner(params, "products");
-  const materials = (await readMaterials(businessId)).filter(({ status }) => status === "active");
-  if (materials.length === 0) redirect(home);
+  const { businessId } = await readOwner(params, "products");
+  const materials = await readMaterials(businessId);
 
-  return <ProductForm businessId={businessId} home={home} materials={materials} product={null} previousCost={null} />;
+  return (
+    <>
+      <Remember materials={materials} />
+      <NewProduct materials={materials} />
+    </>
+  );
 }

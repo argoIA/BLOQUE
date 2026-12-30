@@ -13,16 +13,15 @@ import { FormWithPanel } from "../../../components/FormWithPanel";
 import { InnerView } from "../../../components/InnerView";
 import { reasonNames } from "../../movementText";
 import { capital, measureWord, packagings } from "../../packaging";
-import { checkStockOut, type CountIn, emptyStockOut, type StockOutDraft, stockOutTotals } from "../../stockOut";
+import { checkStockOut, type CountIn, type StockOutDraft, stockOutTotals } from "../../stockOut";
 import { useErrors } from "../../useErrors";
 import { useSendStockOut } from "../../useSendStockOut";
 
 type StockOutFormProps = {
-  businessId: string;
   home: string;
   back: string;
   materials: Material[];
-  chosen: string;
+  start: StockOutDraft;
   today: string;
 };
 
@@ -49,10 +48,10 @@ function wordsFor(material: Material | undefined, countIn: CountIn) {
   };
 }
 
-export function StockOutForm({ businessId, home, back, materials, chosen, today }: StockOutFormProps) {
-  const [draft, setDraft] = useState(() => emptyStockOut(chosen));
+export function StockOutForm({ home, back, materials, start, today }: StockOutFormProps) {
+  const [draft, setDraft] = useState(start);
   const { errors, problem, show, clear } = useErrors();
-  const { isSaving, send } = useSendStockOut({ businessId, home, today, onProblem: show });
+  const { isSaving, send } = useSendStockOut({ home, today, onProblem: show });
   const material = materials.find(({ id }) => id === draft.materialId);
   const { choices, question } = wordsFor(material, draft.countIn);
   const { leaving, left, cost } = stockOutTotals(draft, material);

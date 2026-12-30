@@ -1,8 +1,8 @@
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { readDraft, removeDraft, saveDraft } from "@/lib/drafts";
 import { sameName } from "@/lib/text";
+import { useLeave } from "../../../useLeave";
 import { pickSupplier } from "../../changeLoad";
 import { checkEntry, checkLines } from "../../checkLoad";
 import { emptyLoad, isEntryBlank, isStarted, type Line, type Load, parseLoad, withEntry } from "../../load";
@@ -17,11 +17,13 @@ import { type Asking, LoadDialogs } from "../LoadDialogs";
 import { PaymentFields } from "../PaymentFields";
 import { SupplierStep } from "../SupplierStep";
 
-export function LoadFlow({ businessId, draftKey, materials, suppliers, today }: LoadBoardProps) {
-  const router = useRouter();
+type LoadFlowProps = LoadBoardProps & { businessId: string; draftKey: string; start?: Load };
+
+export function LoadFlow({ businessId, draftKey, start, materials, suppliers, today }: LoadFlowProps) {
+  const goTo = useLeave();
   const home = `/app/${businessId}/inventory`;
   const { load, rate, known, hasConverted, setLoad, pay, forgetConversion } = useLoad(() =>
-    parseLoad(readDraft(draftKey), today),
+    parseLoad(readDraft(draftKey), today, start),
   );
   const { errors, problem, show, clear, clearAll } = useErrors();
   const [removed, setRemoved] = useState<{ line: Line; index: number } | null>(null);
@@ -187,7 +189,7 @@ export function LoadFlow({ businessId, draftKey, materials, suppliers, today }: 
           onDiscard={() => {
             finish();
             setLoad(() => emptyLoad(today));
-            router.push(home);
+            goTo(home, []);
           }}
         />
       )}

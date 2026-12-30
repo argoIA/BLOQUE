@@ -114,7 +114,7 @@ Ve el insumo, la cantidad, cuánto había tras la última compra y si queda poco
 ## Reglas: sin conexión
 
 ### INV-32 · Cargar y sacar aguantan un corte
-Lo guardado queda en el dispositivo como "por enviar", sigue ahí si se apaga y se envía una sola vez al volver la conexión con la app abierta. La pantalla dice cuántos cambios faltan. Si el servidor rechaza uno, se dice por qué y se puede corregir o descartar.
+Lo guardado queda en el dispositivo como "por enviar", sigue ahí si se apaga y se envía una sola vez al volver la conexión con la app abierta. Se envía en el orden en que se guardó. La pantalla dice cuántos cambios faltan. Si el servidor rechaza uno, se dice por qué y se puede corregir o descartar. Si un insumo cargado sin conexión ya existía, lo que espera pasa a usar el que ya estaba. Cada usuario ve solo lo suyo, en su negocio. Sin conexión se puede ir entre Inventario, Productos, cargar, sacar y crear un producto con lo último que se vio; las listas no cuentan lo que falta por enviar, los formularios sí.
 
 ### INV-33 · Corregir, anular, deshacer y dejar de usar necesitan conexión
 Cambian algo que otra persona pudo tocar.
@@ -168,5 +168,5 @@ Cambian algo que otra persona pudo tocar.
 | INV-29 | `apps/web/src/app/app/[businessId]/components/SearchField/` |
 | INV-30 | `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/readOwner.ts` |
 | INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/components/SellerInventory/` |
-| INV-32 | pendiente |
+| INV-32 | `apps/web/src/app/app/[businessId]/outbox/`, `apps/web/src/app/app/[businessId]/components/OutboxProvider/`, `apps/web/src/app/app/[businessId]/components/Outbox/`, `apps/web/src/app/app/[businessId]/components/Workspace/`, `apps/web/src/app/app/[businessId]/components/OfflinePage/`, `apps/web/src/app/app/[businessId]/components/Remember/`, `apps/web/src/app/api/outbox/`, `apps/web/src/app/api/ping/`, `apps/web/src/app/app/[businessId]/inventory/components/LoadBoard/`, `apps/web/src/app/app/[businessId]/inventory/components/NewStockOut/` |
 | INV-33 | `apps/web/src/app/app/[businessId]/inventory/correctionActions.ts`, `apps/web/src/app/app/[businessId]/inventory/materialActions.ts`, `apps/web/src/app/app/[businessId]/undoChange.ts` |

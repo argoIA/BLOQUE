@@ -1,0 +1,104 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
+import { InlineMessage } from "@/components/InlineMessage";
+import { venezuelaDay } from "@/lib/days";
+import type { OutboxItem } from "../../outbox/item";
+import { useOutbox } from "../../outbox/useOutbox";
+import { describeItem, explainItem, fixPaths, pendingText, pendingTitle } from "../../outbox/words";
+import { ConfirmDialog } from "../ConfirmDialog";
+
+export function Outbox() {
+  const { businessId, items, news, hasJustKept, settle, isOffline, discard } = useOutbox();
+  const [leaving, setLeaving] = useState<OutboxItem | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const today = venezuelaDay(new Date());
+  const refused = (items ?? []).filter(({ refusal }) => refusal !== null);
+  const waiting = (items ?? []).length - refused.length;
+  const isReady = hasJustKept && waiting > 0;
+
+  useEffect(() => {
+    if (!isReady) return;
+    box.current?.focus();
+    settle();
+  }, [isReady, settle]);
+
+  const isEmpty = waiting === 0 && refused.length === 0 && news.length === 0;
+
+  return (
+    <div ref={box} tabIndex={-1} className={`flex flex-col gap-4 outline-none! ${isEmpty ? "" : "mt-6"}`}>
+      <div role="status" className={`flex flex-col gap-4 ${waiting === 0 && news.length === 0 ? "hidden" : ""}`}>
+        {waiting > 0 && (
+          <InlineMessage tone="to-send" title={pendingTitle(waiting)}>
+            {pendingText(waiting, isOffline)}
+          </InlineMessage>
+        )}
+        {news.map(({ tone, title, text, link }) => (
+          <InlineMessage
+            key={title}
+            tone={tone}
+            title={title}
+            action={
+              link && (
+                <ButtonLink href={link.href} size="md">
+                  {link.label}
+                </ButtonLink>
+              )
+            }
+          >
+            {text}
+          </InlineMessage>
+        ))}
+      </div>
+      {refused.map((item) => (
+        <InlineMessage
+          key={item.id}
+          tone="error"
+          title="No se guardó."
+          action={
+            <>
+              {item.refusal?.code !== "id_reused" && (
+                <ButtonLink
+                  href={`/app/${businessId}/${fixPaths[item.kind]}?fix=${item.id}`}
+                  size="md"
+                  aria-label={`Corregir. ${describeItem(item, today)}`}
+                >
+                  Corregir
+                </ButtonLink>
+              )}
+              <Button
+                variant="secondary"
+                aria-label={`Descartar. ${describeItem(item, today)}`}
+                onClick={() => setLeaving(item)}
+              >
+                Descartar
+              </Button>
+            </>
+          }
+        >
+          {describeItem(item, today)}. {explainItem(item, today)}
+        </InlineMessage>
+      ))}
+      {leaving && (
+        <ConfirmDialog
+          title="¿Descartar este cambio?"
+          effect={describeItem(leaving, today)}
+          rest="Se borra de este dispositivo y no llega a guardarse en Bloque."
+          confirm="Descartar"
+          confirming="Descartando…"
+          back="No descartar"
+          pending={false}
+          problem={null}
+          onConfirm={() => {
+            discard(leaving.id);
+            setLeaving(null);
+            box.current?.focus();
+          }}
+          onClose={() => setLeaving(null)}
+        />
+      )}
+    </div>
+  );
+}

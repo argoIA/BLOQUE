@@ -58,6 +58,7 @@
 | Corregir, anular, deshacer, editar y archivar necesitan conexión | Cambian algo que otra persona pudo tocar | A |
 | Lo "por enviar" se guarda en disco, no en memoria. Si se apaga el equipo, sigue ahí al volver a abrir la app | Un corte de luz apaga el ordenador | P |
 | La sincronización ocurre con la app abierta | Es lo que funciona en todos los dispositivos sin una app nativa (por comprobar) | P |
+| Lo "por enviar" vive en IndexedDB, separado por usuario y negocio. Cerrar sesión lo borra, y antes avisa | Son costos y proveedores: no se quedan en un equipo que usa otra persona | P |
 | Entrar, registrarse e invitar sí necesitan conexión | Dependen de un correo | P |
 | Un pedido "por enviar" no está confirmado, y la pantalla lo dice claro | El teléfono no sabe qué queda en el almacén | A |
 | El servidor confirma los pedidos por orden de llegada, y solo si hay suficiente | Es el único que ve todo el inventario | A |

@@ -55,16 +55,16 @@ export const withEntry = (load: Load, knownId: string | undefined): Load => ({
   entry: newEntry(),
 });
 
-export function parseLoad(draft: string | null, day: string): Load {
+export function parseLoad(draft: string | null, day: string, start = emptyLoad(day)): Load {
   try {
     const saved = draft && (JSON.parse(draft) as Load);
     if (saved && typeof saved.id === "string" && Array.isArray(saved.lines) && saved.entry && isStarted(saved)) {
       return saved;
     }
   } catch {
-    return emptyLoad(day);
+    return start;
   }
-  return emptyLoad(day);
+  return start;
 }
 
 export function repeatLoad(supplier: Supplier, archived: Set<string>, day: string): Load {

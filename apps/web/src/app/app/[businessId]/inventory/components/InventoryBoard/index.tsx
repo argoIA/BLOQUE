@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { money } from "@/lib/amounts";
 import { EmptyState } from "../../../components/EmptyState";
 import { Notices } from "../../../components/Notices";
+import { Outbox } from "../../../components/Outbox";
 import { PageTitle } from "../../../components/PageTitle";
 import { RetiredLink } from "../../../components/RetiredLink";
 import { SearchField } from "../../../components/SearchField";
@@ -50,6 +51,7 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
         </p>
       )}
       <Notices businessId={businessId} />
+      <Outbox />
       {isEmpty ? (
         <EmptyState
           title="Todavía no hay nada"

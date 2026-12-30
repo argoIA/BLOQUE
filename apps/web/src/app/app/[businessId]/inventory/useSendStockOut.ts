@@ -1,9 +1,10 @@
 import type { Material } from "@bloque/api/types";
 import { outdatedMessage, type Message } from "../notice";
+import { useOutbox } from "../outbox/useOutbox";
+import { stockOutLabel } from "../outbox/words";
 import { useAction } from "../useAction";
 import { useLeave } from "../useLeave";
 import type { Errors } from "./checkLoad";
-import { takeOut } from "./correctionActions";
 import { stockProblem } from "./refusals";
 import { type StockOutDraft, takenMessage, toStockOut } from "./stockOut";
 
@@ -14,13 +15,13 @@ const alreadySaved: Message = {
 };
 
 type SendStockOutProps = {
-  businessId: string;
   home: string;
   today: string;
   onProblem: (errors: Errors, problem: string | null) => void;
 };
 
-export function useSendStockOut({ businessId, home, today, onProblem }: SendStockOutProps) {
+export function useSendStockOut({ home, today, onProblem }: SendStockOutProps) {
+  const { save } = useOutbox();
   const goTo = useLeave();
   const { run, pending } = useAction({
     onOutdated: () => goTo(home, [outdatedMessage]),
@@ -35,10 +36,12 @@ export function useSendStockOut({ businessId, home, today, onProblem }: SendStoc
 
   return {
     isSaving: pending,
-    send: (draft: StockOutDraft, material: Material) =>
+    send(draft: StockOutDraft, material: Material) {
+      const content = toStockOut(draft, material, today);
       run(
-        () => takeOut(businessId, toStockOut(draft, material, today)),
-        (version) => goTo(home, [takenMessage(draft, material, version)]),
-      ),
+        () => save(stockOutLabel(content, material), { kind: "stock-out", content, draft }),
+        (receipt) => goTo(home, receipt ? [takenMessage(draft, material, receipt.version)] : []),
+      );
+    },
   };
 }

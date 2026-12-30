@@ -2,15 +2,17 @@ import type { Product } from "@bloque/api/types";
 import { useState } from "react";
 import { outdatedMessage, type Message } from "../notice";
 import { statusMessage } from "../statusMessage";
+import { useOutbox } from "../outbox/useOutbox";
 import { useAction } from "../useAction";
 import { useLeave } from "../useLeave";
 import { draftOf, type ProductDraft, toContent } from "./product";
-import { changeProductStatus, createProduct, saveProduct } from "./productActions";
+import { changeProductStatus, saveProduct } from "./productActions";
 
 type ProductSaveProps = {
   businessId: string;
   home: string;
   product: Product | null;
+  fixing: string | undefined;
   onProblem: (errors: Partial<Record<string, string>>, problem: string | null) => void;
 };
 
@@ -37,9 +39,10 @@ const updatedMessage = (name: string): Message => ({
   text: `Los cambios de ${name} ya están guardados.`,
 });
 
-export function useProductSave({ businessId, home, product, onProblem }: ProductSaveProps) {
+export function useProductSave({ businessId, home, product, fixing, onProblem }: ProductSaveProps) {
+  const { save } = useOutbox();
   const goTo = useLeave();
-  const [newId] = useState(() => crypto.randomUUID());
+  const [newId] = useState(() => fixing ?? crypto.randomUUID());
   const [isRetiring, setIsRetiring] = useState(false);
   const { run, failed, pending } = useAction({
     onOutdated: () => goTo(home, [outdatedMessage]),
@@ -61,8 +64,11 @@ export function useProductSave({ businessId, home, product, onProblem }: Product
       const content = toContent(draft);
       setIsRetiring(false);
       if (!product) {
-        const create = () => createProduct(businessId, { id: newId, ...content });
-        return run(create, () => goTo(home, [createdMessage(content.name)]));
+        const creation = { kind: "product" as const, content: { id: newId, ...content }, draft };
+        return run(
+          () => save(content.name, creation),
+          (receipt) => goTo(home, receipt ? [createdMessage(content.name)] : []),
+        );
       }
       if (JSON.stringify(content) === JSON.stringify(toContent(draftOf(product)))) return goTo(home, []);
       run(

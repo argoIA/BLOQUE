@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { type View, ViewSwitch } from "@/components/ViewSwitch";
 import { EmptyState } from "../../../components/EmptyState";
 import { Notices } from "../../../components/Notices";
+import { Outbox } from "../../../components/Outbox";
 import { PageTitle } from "../../../components/PageTitle";
 import { RetiredLink } from "../../../components/RetiredLink";
 import { SearchField } from "../../../components/SearchField";
@@ -53,6 +54,7 @@ export function ProductsBoard({ businessId, products, hasMaterials, initialView 
         Lo que les vendes a tus clientes. La ganancia es antes de gastos.
       </p>
       <Notices businessId={businessId} />
+      <Outbox />
       {isEmpty && hasMaterials && (
         <EmptyState
           title="Todavía no hay productos"
