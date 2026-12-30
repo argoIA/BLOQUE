@@ -1,41 +1,64 @@
 import { expect, test } from "vitest";
-import { homeFor } from "./home";
+import { type Home, homeForOwner, homeForSeller } from "./home";
+
+type Team = Parameters<typeof homeForOwner>[0];
+type Stock = Parameters<typeof homeForOwner>[1];
 
 const maria = { you: true, role: "owner" as const };
 const luis = { you: false, role: "seller" as const };
 const invitation = (id: string, state: "current" | "expired" | "failed") => ({ id, email: `${id}@x.com`, state });
-const home = (members: Parameters<typeof homeFor>[0]["members"], ...invitations: ReturnType<typeof invitation>[]) =>
-  homeFor({ members, invitations }, "Distribuidora Caracas");
+const material = (name: string, stock: string, isLow: boolean, status: "active" | "archived" = "active") => ({
+  id: name,
+  name,
+  measure: "kg" as const,
+  status,
+  stock,
+  isLow,
+});
+const alone: Team = { members: [maria], invitations: [] };
+const together: Team = { members: [maria, luis], invitations: [] };
+const full: Stock = { materials: [material("Ajo", "50", false)], products: [{ status: "active" }] };
+const idsOf = (home: Home) => ("items" in home ? home.items.map(({ id, to }) => `${id} > ${to}`) : home.title);
 
-test("TEAM-36: an owner who is alone is asked to invite the team", () => {
-  expect(home([maria])).toEqual({
-    title: "Prepara tu negocio",
-    items: [{ id: "invite", title: "Invita a tu equipo", text: "Cada persona entra con su propio correo." }],
-  });
+test("TEAM-36: a new owner is asked to load the inventory and to invite the team", () => {
+  expect(idsOf(homeForOwner(alone, { materials: [], products: [] }))).toEqual(["load > inventory/new", "invite > team"]);
 });
 
-test("TEAM-36: an owner sees the failed invitations first and then the expired ones", () => {
-  const sent = [invitation("ana", "expired"), invitation("luis", "current"), invitation("rosa", "failed")];
+test("TEAM-36: with materials and no products, the next step is the first product", () => {
+  expect(idsOf(homeForOwner(together, { ...full, products: [] }))).toEqual(["create > products/new"]);
+});
 
-  expect(home([maria], ...sent)).toEqual({
-    title: "Por atender (2)",
+test("TEAM-36: failed invitations go first, then the expired ones and the materials running low", () => {
+  const invitations = [invitation("ana", "expired"), invitation("luis", "current"), invitation("rosa", "failed")];
+  const materials = [material("Cebolla", "0", true), material("Ajo", "5", true), material("Malla", "0", true, "archived")];
+
+  expect(homeForOwner({ members: [maria], invitations }, { ...full, materials })).toMatchObject({
+    title: "Por atender (4)",
     items: [
-      { id: "rosa", title: "No se pudo enviar una invitación", text: "rosa@x.com", tone: "error" },
-      { id: "ana", title: "Caducó una invitación", text: "ana@x.com", tone: "warning" },
+      { id: "rosa", tone: "error", isEmail: true, to: "team" },
+      { id: "ana", tone: "warning", to: "team" },
+      { title: "Cebolla: se acabó", to: "inventory/Cebolla" },
+      { title: "Ajo: queda poco", text: "Tienes 5\u00a0kg.", to: "inventory/Ajo" },
     ],
   });
 });
 
-test.each([
-  ["with a team", [maria, luis], []],
-  ["waiting for a current invitation", [maria], [invitation("luis", "current")]],
-])("TEAM-36: an owner %s has nothing to attend to", (_, members, invitations) => {
-  expect(home(members, ...invitations)).toEqual({ title: "Todo en orden", text: "No tienes nada por atender." });
+test("TEAM-36: many materials running low become one line", () => {
+  const materials = ["A", "B", "C", "D"].map((name) => material(name, "1", true));
+
+  expect(homeForOwner(together, { ...full, materials })).toMatchObject({
+    title: "Por atender (1)",
+    items: [{ title: "Queda poco de 4 insumos", to: "inventory" }],
+  });
 });
 
-test("TEAM-36: a seller sees the team", () => {
-  expect(home([{ ...maria, you: false }, { ...luis, you: true }])).toEqual({
-    title: "Qué puedes ver",
-    items: [{ id: "team", title: "Tu equipo", text: "Con quién trabajas en Distribuidora Caracas." }],
-  });
+test.each([
+  ["with a team", together],
+  ["waiting for a current invitation", { members: [maria], invitations: [invitation("luis", "current")] }],
+])("TEAM-36: an owner %s has nothing to attend to", (_, team) => {
+  expect(homeForOwner(team, full)).toEqual({ title: "Todo en orden", text: "No tienes nada por atender." });
+});
+
+test("TEAM-36: a seller sees the products, the inventory and the team", () => {
+  expect(idsOf(homeForSeller("Distribuidora Caracas"))).toEqual(["products > products", "inventory > inventory", "team > team"]);
 });

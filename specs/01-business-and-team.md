@@ -40,7 +40,7 @@ Quien ya tiene negocio no vuelve a los pasos del registro. Quien llega a su invi
 La dirección dice en qué negocio se está. Al aceptar una invitación se entra a ese negocio, aunque la persona ya tenga otro. Un negocio ajeno responde "no encontrado". Quien tiene varios elige al entrar.
 
 ### TEAM-36 · El menú lleva a las secciones del negocio
-Está en todas las páginas, igual para todos los roles, y marca la sección actual: Inicio y Equipo. El nombre de cada sección se lee también en el teléfono. Una sección aparece cuando existe. Inicio saluda con el primer nombre y muestra lo que hay por atender: a un dueño, invitar a su equipo si está solo y las invitaciones que fallaron o caducaron; a un vendedor, su equipo. Cerrar sesión está en la cuenta, arriba a la derecha.
+Está en todas las páginas, igual para todos los roles, y marca la sección actual: Inicio, Inventario, Productos y Equipo. El nombre de cada sección se lee también en el teléfono. Una sección aparece cuando existe. Inicio saluda con el primer nombre y muestra lo que hay por atender: a un dueño, las invitaciones que fallaron o caducaron y los insumos de los que queda poco (si son más de tres, en una sola línea); si no hay nada, el paso que le falta: cargar el inventario, crear su primer producto o invitar a su equipo. A un vendedor, los productos, el inventario y su equipo. También dice si hay cambios por enviar. Cerrar sesión está en la cuenta, arriba a la derecha. Si quedan cambios sin enviar en el dispositivo, avisa antes de cerrarla, porque se pierden.
 
 ## Reglas: negocio
 
@@ -196,5 +196,5 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-33 | `apps/web/src/lib/drafts.ts`, `apps/web/src/app/onboarding/business/businessDraft.ts`, `apps/web/src/app/login/components/SignOutButton/` |
 | TEAM-34 | `supabase/migrations/20261224210000_preview_invitations.sql`, `supabase/migrations/20261229190000_preview_inviter.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/invitations/` |
 | TEAM-35 | `apps/web/src/app/app/`, `apps/web/src/app/onboarding/nextStep.ts` (falta la lista para elegir; por ahora se entra al más antiguo) |
-| TEAM-36 | `apps/web/src/components/Navigation/`, `apps/web/src/app/app/[businessId]/`, `apps/web/src/app/app/[businessId]/home.ts`, `apps/web/src/app/app/[businessId]/components/HomeList/`, `apps/web/src/app/app/[businessId]/components/HomeClear/`, `apps/web/src/lib/shortName.ts` |
+| TEAM-36 | `apps/web/src/components/Navigation/`, `apps/web/src/app/app/[businessId]/`, `apps/web/src/app/app/[businessId]/home.ts`, `apps/web/src/app/app/[businessId]/components/HomeList/`, `apps/web/src/app/app/[businessId]/components/HomeClear/`, `apps/web/src/lib/shortName.ts`, `apps/web/src/app/app/[businessId]/components/Outbox/`, `apps/web/src/app/login/components/SignOutButton/`, `apps/web/src/app/login/components/SignOutDialog/` |
 | TEAM-37 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/`, `apps/web/src/lib/emailTypos.ts` |
