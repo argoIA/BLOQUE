@@ -7,6 +7,7 @@ import { LowStock } from "../../../components/LowStock";
 import { PageTitle } from "../../../components/PageTitle";
 import { SearchField } from "../../../components/SearchField";
 import { useSearch } from "../../../components/SearchField/useSearch";
+import { lowText } from "../../lowText";
 import { StockLeft } from "../StockLeft";
 
 const columns = [
@@ -35,7 +36,7 @@ export function SellerInventory({ materials }: { materials: SellerMaterial[] }) 
                 <tr>
                   <th scope="row" className={`${cell} text-left`}>
                     <strong className="font-bold">{material.name}</strong>
-                    {material.isLow && <LowStock>Queda poco</LowStock>}
+                    {material.isLow && <LowStock>{lowText(material.stock)}</LowStock>}
                   </th>
                   <td className={`${cell} text-right tabular-nums`}>
                     <StockLeft material={material} />

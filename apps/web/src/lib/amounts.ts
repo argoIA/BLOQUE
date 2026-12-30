@@ -30,6 +30,7 @@ export const perMeasure = (value: number, measure: Measure) =>
   `${value < 0.1 ? `$${thousandths.format(value)}` : money(value)}/${measure === "kg" ? "kg" : "unidad"}`;
 
 export const typedMoney = (value: number) => cents.format(value);
+export const typedPrice = (value: string) => format([2, 6]).format(Number(value));
 export const typedNumber = (value: string) => precise.format(Number(value));
 
 export function positive(text: string, maxDecimals?: number) {

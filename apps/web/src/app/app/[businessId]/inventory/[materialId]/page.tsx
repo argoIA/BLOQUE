@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { venezuelaDay } from "@/lib/days";
+import { readOwner } from "../../readOwner";
+import { MaterialBoard } from "../components/MaterialBoard";
+import { readMaterials, readMovements, readPrices, readSuppliers } from "../readInventory";
+
+export const metadata: Metadata = { title: "Insumo · Bloque" };
+
+export default async function MaterialPage({ params }: PageProps<"/app/[businessId]/inventory/[materialId]">) {
+  const { businessId, home } = await readOwner(params, "inventory");
+  const { materialId } = await params;
+  const material = (await readMaterials(businessId)).find(({ id }) => id === materialId);
+  if (!material) notFound();
+  if (material.status === "archived") redirect(`${home}/archived`);
+
+  const [movements, prices, suppliers] = await Promise.all([
+    readMovements(businessId, materialId),
+    readPrices(businessId, { materialId }),
+    readSuppliers(businessId),
+  ]);
+
+  return (
+    <MaterialBoard
+      businessId={businessId}
+      home={home}
+      material={material}
+      movements={movements}
+      prices={prices}
+      suppliers={suppliers}
+      today={venezuelaDay(new Date())}
+    />
+  );
+}

@@ -5,6 +5,7 @@ import { cell, cellDetail } from "@/components/Table/cell";
 import { money, perMeasure } from "@/lib/amounts";
 import { LowStock } from "../../../components/LowStock";
 import { supplierNames, suppliersOf } from "../../suppliersOf";
+import { lowText } from "../../lowText";
 import { StockLeft } from "../StockLeft";
 
 type InventoryTableProps = { href: string; materials: Material[]; suppliers: Supplier[]; total: number };
@@ -51,7 +52,7 @@ export function InventoryTable({ href, materials, suppliers, total }: InventoryT
                 <strong className="font-bold">{name}</strong>
                 <span className={`${detail} lg:hidden`}>{from}</span>
                 <span className={`${detail} lg:hidden`}>Costo promedio {cost}</span>
-                {isLow && <LowStock>Queda poco</LowStock>}
+                {isLow && <LowStock>{lowText(material.stock)}</LowStock>}
               </th>
               <td className={`${cell} hidden lg:table-cell`}>{from}</td>
               <td className={amountCell}>

@@ -15,6 +15,7 @@ import { OptionGroupPreview } from "./components/OptionGroupPreview";
 import { OtpInputPreview } from "./components/OtpInputPreview";
 import { PriceChangePreview } from "./components/PriceChangePreview";
 import { SelectPreview } from "./components/SelectPreview";
+import { SelectFieldPreview } from "./components/SelectFieldPreview";
 import { SeparatorPreview } from "./components/SeparatorPreview";
 import { SkeletonPreview } from "./components/SkeletonPreview";
 import { SummaryPreview } from "./components/SummaryPreview";
@@ -40,6 +41,7 @@ export const previews = {
   OtpInput: OtpInputPreview,
   PriceChange: PriceChangePreview,
   Select: SelectPreview,
+  SelectField: SelectFieldPreview,
   Separator: SeparatorPreview,
   Skeleton: SkeletonPreview,
   Summary: SummaryPreview,

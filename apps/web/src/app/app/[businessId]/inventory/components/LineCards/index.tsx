@@ -32,16 +32,6 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
                 className="-my-3 -mr-3 text-content-muted"
               />
             </div>
-            {editsContent && line.packaging !== "loose" && (
-              <div className="mt-4">
-                <CellField
-                  {...fields.content}
-                  value={line.content}
-                  invalid={`content:${line.id}` in errors}
-                  onChange={(event) => onChange(line, { content: event.target.value })}
-                />
-              </div>
-            )}
             <div className="mt-4 grid grid-cols-2 items-end gap-3">
               <CellField
                 {...fields.packages}
@@ -57,6 +47,16 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
                 onChange={(event) => onChange(line, { price: event.target.value })}
               />
             </div>
+            {editsContent && line.packaging !== "loose" && (
+              <div className="mt-4">
+                <CellField
+                  {...fields.content}
+                  value={line.content}
+                  invalid={`content:${line.id}` in errors}
+                  onChange={(event) => onChange(line, { content: event.target.value })}
+                />
+              </div>
+            )}
             <p className="mt-4 flex justify-between gap-3">
               <span className="text-content-muted">Te sale a {unit}</span>
               <strong className="text-right font-semibold">{total}</strong>

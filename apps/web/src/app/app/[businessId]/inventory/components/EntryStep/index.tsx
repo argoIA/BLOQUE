@@ -1,12 +1,11 @@
 import type { Material, Supplier } from "@bloque/api/types";
 import type { ReactNode } from "react";
 import { Button } from "@/components/Button";
-import { InlineMessage } from "@/components/InlineMessage";
 import { Summary } from "@/components/Summary";
 import { TextField } from "@/components/TextField";
 import { money, perMeasure, positiveNumber, quantity } from "@/lib/amounts";
 import { listed, lowerFirst } from "@/lib/text";
-import { BottomBar } from "../../../components/BottomBar";
+import { FormWithPanel } from "../../../components/FormWithPanel";
 import { InnerView } from "../../../components/InnerView";
 import type { Errors } from "../../checkLoad";
 import { entryCosts } from "../../entryCosts";
@@ -71,38 +70,25 @@ export function EntryStep(props: EntryStepProps) {
       }
       back={back}
     >
-      <form
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
-          (lines.length > 0 ? onReview : onSave)();
-        }}
-        className="flex grow flex-col lg:flex-row lg:flex-wrap lg:items-start lg:gap-x-12 lg:gap-y-8"
+      <FormWithPanel
+        summary={summary}
+        buttons={buttons}
+        problem={problem}
+        onSubmit={lines.length > 0 ? onReview : onSave}
       >
-        <div className="flex min-w-0 flex-col gap-7 pb-10 lg:max-w-100 lg:flex-[1_1_20rem] lg:pb-0">
-          {asksSupplier && (
-            <SupplierField load={load} error={errors.supplier} onChange={(change) => onChange(change, "supplier")} />
-          )}
-          <EntryFields
-            load={load}
-            materials={materials}
-            errors={errors}
-            note={note}
-            averagePrice={averagePrice}
-            payment={lines.length === 0 && payment}
-            onChange={(change) => onChange({ entry: { ...entry, ...change } }, Object.keys(change).join())}
-          />
-          <div aria-live="polite" className="rounded-sm bg-surface-subtle px-4 py-6 lg:hidden">
-            {summary}
-          </div>
-          {problem && <InlineMessage tone="error">{problem}</InlineMessage>}
-        </div>
-        <div className="hidden min-w-0 rounded-sm bg-surface-subtle px-6 py-8 lg:block lg:max-w-100 lg:flex-[1_1_17.5rem]">
-          <div aria-live="polite">{summary}</div>
-          <div className="mt-8 flex flex-col gap-4">{buttons}</div>
-        </div>
-        <BottomBar>{buttons}</BottomBar>
-      </form>
+        {asksSupplier && (
+          <SupplierField load={load} error={errors.supplier} onChange={(change) => onChange(change, "supplier")} />
+        )}
+        <EntryFields
+          load={load}
+          materials={materials}
+          errors={errors}
+          note={note}
+          averagePrice={averagePrice}
+          payment={lines.length === 0 && payment}
+          onChange={(change) => onChange({ entry: { ...entry, ...change } }, Object.keys(change).join())}
+        />
+      </FormWithPanel>
     </InnerView>
   );
 }

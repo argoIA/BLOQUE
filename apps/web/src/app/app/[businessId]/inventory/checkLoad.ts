@@ -15,7 +15,7 @@ export function dayProblem(day: string, today: string) {
   return day > today ? "Elige hoy o un día anterior." : undefined;
 }
 
-function checkPayment(payment: Payment, hasRate: boolean, today: string): Errors {
+export function checkPayment(payment: Payment, hasRate: boolean, today: string): Errors {
   const day = dayProblem(payment.day, today);
   return {
     ...(day && { day }),

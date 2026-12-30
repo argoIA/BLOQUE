@@ -9,6 +9,7 @@ import { InnerView } from "../../../components/InnerView";
 import type { Errors } from "../../checkLoad";
 import { lineCost, loadTotal } from "../../lineCosts";
 import { isEntryBlank, type Line, type Load } from "../../load";
+import { offersOf } from "../../priceNote";
 import { rateSentence, toUsd, type UsedRate } from "../../rates";
 import { LineCards } from "../LineCards";
 import { LineTable } from "../LineTable";
@@ -36,6 +37,7 @@ export function LinesStep(props: LinesStepProps) {
   const { load, rate, suppliers, errors, problem, isSaving, removed, back, payment } = props;
   const { onLine, onRemove, onRestore, onSave, onAddAnother, onDiscard } = props;
   const { lines, currency, withoutSupplier, supplier } = load;
+  const offers = offersOf(suppliers);
   const total = loadTotal(load);
   const isPartial = lines.some(({ packages }) => packages.trim() === "");
   const inUsd =
@@ -45,7 +47,7 @@ export function LinesStep(props: LinesStepProps) {
   const list = {
     load,
     errors,
-    costOf: (line: Line) => lineCost(line, load, rate, suppliers),
+    costOf: (line: Line) => lineCost(line, load, rate, offers),
     onChange: onLine,
     onRemove,
   };

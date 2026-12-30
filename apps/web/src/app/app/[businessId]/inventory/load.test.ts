@@ -3,9 +3,9 @@ import { expect, test } from "vitest";
 import { applyRates, changePayment, pickSupplier } from "./changeLoad";
 import { checkEntry, checkLines } from "./checkLoad";
 import { emptyLoad, type Line, type Load, newEntry, parseLoad, toPurchase, withEntry } from "./load";
-import { priceNote } from "./priceNote";
+import { offersOf, priceNote } from "./priceNote";
 import { rateFor, type RatesByDay } from "./rates";
-import { priceMessage, riseText } from "./savedMessages";
+import { priceMessages, riseText } from "./savedMessages";
 import { similarTo } from "./similarTo";
 
 const today = "2026-12-29";
@@ -122,10 +122,10 @@ test("a purchase leaves out what did not come, and loose goods have content 1", 
 
 test("INV-27: a price is compared with the supplier, or with another one", () => {
   const asked = { materialId: "ajo", measure: "kg" as const, unitCost: 4.6, day: today };
-  expect(priceNote([agro()], { ...asked, supplier: "Agro Mérida" })?.text).toBe("Subió 10 %. Antes: $4,20/kg");
-  expect(priceNote([agro()], { ...asked, supplier: "Finca Tovar" })?.text).toBe("Más caro que Agro Mérida: $4,20/kg");
-  expect(priceNote([agro()], { ...asked, supplier: "Agro Mérida", unitCost: 4.2 })?.text).toBe("Mismo precio");
-  expect(priceNote([agro()], { ...asked, supplier: "Agro Mérida", day: "2026-12-01" })).toBeNull();
+  expect(priceNote(offersOf([agro()]), { ...asked, supplier: "Agro Mérida" })?.text).toBe("Subió 10 %. Antes: $4,20/kg");
+  expect(priceNote(offersOf([agro()]), { ...asked, supplier: "Finca Tovar" })?.text).toBe("Más caro que Agro Mérida: $4,20/kg");
+  expect(priceNote(offersOf([agro()]), { ...asked, supplier: "Agro Mérida", unitCost: 4.2 })?.text).toBe("Mismo precio");
+  expect(priceNote(offersOf([agro()]), { ...asked, supplier: "Agro Mérida", day: "2026-12-01" })).toBeNull();
 });
 
 test("INV-27: after saving it says what rose and what is earned now", () => {
@@ -133,8 +133,8 @@ test("INV-27: after saving it says what rose and what is earned now", () => {
   const rise = riseText(purchase, 1, [agro()]);
   expect(rise).toBe("Ajo criollo: de $4,20/kg a $8,00/kg (90 % más).");
   const drop = { productId: "p", name: "Malla", price: "0.70", previousCost: "0.441", cost: "0.6405", suggestedPrice: "0.9" };
-  expect(priceMessage(rise, [drop])?.text).toBe(`${rise} Con Malla ahora ganas $0,06. Antes ganabas $0,26.`);
-  expect(priceMessage("", [])).toBeNull();
+  expect(priceMessages("b", rise, [drop])[0]?.text).toBe(`${rise} Con Malla ahora ganas $0,06. Antes ganabas $0,26.`);
+  expect(priceMessages("b", "", [])).toEqual([]);
 });
 
 test("INV-01: a similar name is suggested, an equal one is not", () => {

@@ -3,7 +3,7 @@ import { positiveNumber, typedMoney } from "@/lib/amounts";
 import { sameName } from "@/lib/text";
 import { contentOf, type Line, type Load, quantityOf } from "./load";
 import { measureOf } from "./packaging";
-import { priceNote } from "./priceNote";
+import { offersOf, priceNote } from "./priceNote";
 import { toUsd, type UsedRate } from "./rates";
 
 export const unitCostOf = (entry: Line, load: Load, rate: UsedRate | null) =>
@@ -20,7 +20,7 @@ export function entryCosts(load: Load, rate: UsedRate | null, materials: Materia
     entered: quantityOf(entry),
     note: withoutSupplier
       ? null
-      : priceNote(suppliers, { supplier, materialId: known?.measure === measure ? known.id : undefined, measure, unitCost, day }),
+      : priceNote(offersOf(suppliers), { supplier, materialId: known?.measure === measure ? known.id : undefined, measure, unitCost, day }),
     averagePrice: withoutSupplier && known?.measure === measure ? average(known) : null,
   };
 

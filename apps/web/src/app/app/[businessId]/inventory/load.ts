@@ -1,5 +1,5 @@
 import type { Currency, NewPurchase, Packaging, RateKind, Supplier } from "@bloque/api/types";
-import { positive, typedMoney, typedNumber } from "@/lib/amounts";
+import { positive, typedNumber, typedPrice } from "@/lib/amounts";
 import { measureOf } from "./packaging";
 
 export type Line = {
@@ -83,7 +83,7 @@ export function repeatLoad(supplier: Supplier, archived: Set<string>, day: strin
         name,
         packaging,
         content: typedNumber(content),
-        price: currency === "USD" ? typedMoney(Number(priceUsd)) : "",
+        price: currency === "USD" ? typedPrice(priceUsd) : "",
       })),
   };
 }

@@ -33,7 +33,7 @@ export function OptionGroup<Value extends string>({
   const messageId = `${id}-message`;
 
   return (
-    <fieldset aria-describedby={error ? messageId : undefined} className="relative min-w-0">
+    <fieldset data-invalid={error ? "" : undefined} aria-describedby={error ? messageId : undefined} className="relative min-w-0">
       <legend className={legendHidden ? "sr-only" : "mb-2 text-[15px]/5 font-medium"}>{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (

@@ -11,6 +11,7 @@ export default function InventoryLoading() {
         <span className="sr-only">Cargando…</span>
         <Skeleton className="h-6 w-60" />
         <Skeleton className="mt-6 h-15 w-full lg:hidden" />
+        <Skeleton className="mt-4 h-15 w-full lg:hidden" />
         <Skeleton className="mt-8 h-79 w-full lg:mt-10" />
       </div>
     </>

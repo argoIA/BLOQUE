@@ -30,12 +30,13 @@ export function purchaseProblem({ code, details }: Refusal): { errors: Errors; p
   return { errors: {}, problem: "Revisa los datos e inténtalo otra vez." };
 }
 
-export function stockProblem(details: unknown, today: string) {
+type StockChange = { today: string; movesDay?: boolean; ending: string };
+
+export function stockProblem(details: unknown, { today, movesDay = false, ending }: StockChange) {
   const { name, measure, reason, gone, available, shortOn } = details as StockDetails;
   const material = lowerFirst(name);
   if (reason === "not_enough") return `Solo tienes ${quantity(Number(available), measure)}.`;
-  if (reason === "not_yet") {
-    return `El ${shortDay(shortOn, today)} ya habías sacado ${material}. Elige una fecha anterior.`;
-  }
-  return `De ${material} ya salieron ${quantity(Number(gone), measure)}.`;
+  if (reason === "already_out") return `De ${material} ya salieron ${quantity(Number(gone), measure)}. ${ending}`;
+  const day = shortOn === today ? "Hoy" : `El ${shortDay(shortOn, today)}`;
+  return `${day} ya habías sacado ${material} de aquí. ${movesDay ? "Elige una fecha anterior." : ending}`;
 }

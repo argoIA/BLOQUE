@@ -1,14 +1,13 @@
 import type { Supplier } from "@bloque/api/types";
-import { useRouter } from "next/navigation";
 import { outdatedMessage, type Message } from "../notice";
 import { useAction } from "../useAction";
-import { useNotice } from "../useNotice";
+import { useLeave } from "../useLeave";
 import { savePurchase, type PurchaseReceipt } from "./actions";
 import type { Errors } from "./checkLoad";
 import { type Load, toPurchase } from "./load";
 import type { UsedRate } from "./rates";
 import { purchaseProblem } from "./refusals";
-import { enteredText, priceMessage, removedText, riseText, worseProducts } from "./savedMessages";
+import { enteredText, priceMessages, removedText, riseText } from "./savedMessages";
 
 const connectionProblem = "No pudimos guardarla. Lo que escribiste sigue aquí. Inténtalo otra vez.";
 const alreadySaved: Message = {
@@ -26,14 +25,12 @@ type SendLoadProps = {
 };
 
 export function useSendLoad({ businessId, rate, suppliers, onSaved, onProblem }: SendLoadProps) {
-  const router = useRouter();
-  const { show } = useNotice();
+  const goTo = useLeave();
   const home = `/app/${businessId}/inventory`;
 
   function leave(messages: Message[]) {
     onSaved();
-    show({ path: home, messages });
-    router.push(home);
+    goTo(home, messages);
   }
 
   const { run, pending } = useAction({
@@ -49,25 +46,16 @@ export function useSendLoad({ businessId, rate, suppliers, onSaved, onProblem }:
   function messagesFor(load: Load, { version, costRises }: PurchaseReceipt): Message[] {
     const purchase = toPurchase(load);
     const rise = riseText(purchase, load.currency === "VES" ? (rate?.value ?? NaN) : 1, suppliers);
-    const warning = priceMessage(rise, costRises);
-    const [worse, ...others] = worseProducts(costRises);
-    const products = `/app/${businessId}/products`;
-    const link = worse && {
-      href: others.length > 0 ? products : `${products}/${worse.productId}?was=${worse.previousCost}`,
-      label: others.length > 0 ? "Ver productos" : "Revisar precio",
-    };
     const undo = {
-      kind: "purchase" as const,
-      id: load.id,
-      version,
-      noun: load.withoutSupplier ? "carga" : "compra",
+      target: { kind: "purchase" as const, id: load.id, version },
+      noun: load.withoutSupplier ? ("carga" as const) : ("compra" as const),
       effect: removedText(purchase.lines),
       isNew: true,
     };
 
     return [
       { tone: "success", title: "Inventario actualizado.", text: enteredText(purchase.lines), undo },
-      ...(warning ? [{ ...warning, link }] : []),
+      ...priceMessages(businessId, rise, costRises),
     ];
   }
 

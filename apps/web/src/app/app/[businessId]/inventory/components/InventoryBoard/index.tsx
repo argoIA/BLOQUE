@@ -24,6 +24,9 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
         <PageTitle>Inventario</PageTitle>
         {!isEmpty && (
           <div className="hidden flex-wrap gap-3 lg:flex">
+            <ButtonLink variant="secondary" href={`${href}/out`} className="lg:w-auto lg:px-6">
+              Sacar del inventario
+            </ButtonLink>
             <ButtonLink href={`${href}/new`} icon="plus" className="lg:w-auto lg:px-7">
               Cargar inventario
             </ButtonLink>
@@ -56,6 +59,9 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
           <div className="mt-6 flex flex-col gap-4 lg:hidden">
             <ButtonLink href={`${href}/new`} icon="plus">
               Cargar inventario
+            </ButtonLink>
+            <ButtonLink variant="secondary" href={`${href}/out`}>
+              Sacar del inventario
             </ButtonLink>
           </div>
           <div className="mt-8 lg:mt-10">

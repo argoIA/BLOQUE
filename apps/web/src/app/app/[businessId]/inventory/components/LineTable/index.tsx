@@ -17,8 +17,8 @@ const amountCell = `${cell} text-right tabular-nums`;
 export function LineTable({ load, costOf, errors, editsContent = false, inUsd, onChange, onRemove }: LineTableProps) {
   const columns = [
     { name: "Insumo", className: editsContent ? "w-[22%]" : "w-[26%]" },
-    ...(editsContent ? [{ name: "Contenido", className: "w-[14%]", ...right }] : []),
     { name: "Cantidad", className: editsContent ? "w-[13%]" : "w-[17%]", ...right },
+    ...(editsContent ? [{ name: "Contenido", className: "w-[14%]", ...right }] : []),
     { name: "Precio", className: "w-[17%]", ...right },
     { name: "Te sale a", className: editsContent ? "w-[13%]" : "w-[16%]", ...right },
     { name: "Total", className: editsContent ? "w-[13%]" : "w-[16%]", ...right },
@@ -57,6 +57,15 @@ export function LineTable({ load, costOf, errors, editsContent = false, inUsd, o
                   </span>
                   {note && <PriceChange tone={note.tone}>{note.text}</PriceChange>}
                 </th>
+                <td className={amountCell}>
+                  <CellField
+                    label={fields.packages.label}
+                    align="end"
+                    value={line.packages}
+                    invalid={`packages:${line.id}` in errors}
+                    onChange={(event) => onChange(line, { packages: event.target.value })}
+                  />
+                </td>
                 {editsContent && (
                   <td className={amountCell}>
                     {line.packaging === "loose" ? (
@@ -72,15 +81,6 @@ export function LineTable({ load, costOf, errors, editsContent = false, inUsd, o
                     )}
                   </td>
                 )}
-                <td className={amountCell}>
-                  <CellField
-                    label={fields.packages.label}
-                    align="end"
-                    value={line.packages}
-                    invalid={`packages:${line.id}` in errors}
-                    onChange={(event) => onChange(line, { packages: event.target.value })}
-                  />
-                </td>
                 <td className={amountCell}>
                   <CellField
                     label={fields.price.label}

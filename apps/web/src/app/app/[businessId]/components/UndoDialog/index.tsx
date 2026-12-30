@@ -36,7 +36,7 @@ export function UndoDialog({ businessId, undo, onClose, onUndone, onOutdated }: 
           <Button
             variant={isNew ? "danger" : "primary"}
             loading={pending}
-            onClick={() => run(() => undoChange(businessId, undo), onUndone)}
+            onClick={() => run(() => undoChange(businessId, undo.target), onUndone)}
             className="sm:w-auto sm:px-6"
           >
             {pending ? "Deshaciendo…" : failed ? "Reintentar" : `Deshacer ${noun}`}

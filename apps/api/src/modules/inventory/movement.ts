@@ -8,7 +8,14 @@ type LineBefore = { materialId: string; packaging: Packaging; content: string; p
 export type LastChange = Person & {
   action: "corrected" | "cancelled";
   changedAt: string;
-  before: { quantity?: string; currency?: Currency; purchasedOn?: string; lines?: LineBefore[] } | null;
+  before: {
+    quantity?: string;
+    supplierName?: string | null;
+    purchasedOn?: string;
+    currency?: Currency;
+    rate?: string | null;
+    lines?: LineBefore[];
+  } | null;
 };
 
 type MovementBase = Person & {

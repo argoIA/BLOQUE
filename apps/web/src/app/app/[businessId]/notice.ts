@@ -1,8 +1,11 @@
+export type UndoTarget =
+  | { kind: "purchase" | "stock-out"; id: string; version: number }
+  | { kind: "material"; id: string; version: number; name: string; lowStockAt: string | null }
+  | { kind: "material-status"; id: string; version: number; status: "active" | "archived" };
+
 export type Undo = {
-  kind: "purchase";
-  id: string;
-  version: number;
-  noun: string;
+  target: UndoTarget;
+  noun: "compra" | "carga" | "salida" | "corrección" | "anulación" | "cambio";
   effect: string;
   isNew: boolean;
 };
