@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InlineMessage } from "@/components/InlineMessage";
@@ -92,9 +93,9 @@ export function Outbox() {
           pending={false}
           problem={null}
           onConfirm={() => {
+            flushSync(() => setLeaving(null));
+            document.querySelector<HTMLElement>("main h1")?.focus();
             discard(leaving.id);
-            setLeaving(null);
-            box.current?.focus();
           }}
           onClose={() => setLeaving(null)}
         />
