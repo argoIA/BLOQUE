@@ -126,7 +126,7 @@ Los enlaces de volver con flecha, encima de un formulario, se quedan como enlace
 
 ## Elegir y escribir números
 - **Grupo de opciones** (`OptionGroup`): de dos a cinco respuestas a la vista. La elegida se distingue por cuatro señales, no solo por el color: fondo muy suave, borde de 2 px en grafito, letra 600 y una marca de verificación en la esquina. Miden al menos 48 px de alto, con 8 px entre ellas. Todas miden lo mismo: en una fila, o de dos en dos (`pairs`).
-- **Cantidades y dinero** (`DecimalField`): el símbolo va delante y dentro del campo, en texto secundario. El lector de pantalla oye la moneda completa. La coma separa los decimales y `1.500` es mil quinientos (`lib/parseDecimal.ts`).
+- **Cantidades y dinero** (`DecimalField`): el símbolo va delante y dentro del campo, en texto secundario. El lector de pantalla oye la moneda completa. La coma separa los decimales y `1.500` es mil quinientos (`lib/parseDecimal.ts`). En todo campo de número, también en las celdas (`CellField`), solo entran cifras, coma y punto: una letra no hace nada y al pegar "Bs 1.500,50" queda `1.500,50` (`lib/onlyNumbers.ts`).
 - **Selector de vista** (`ViewSwitch`): botones de icono de 44 px, con 4 px entre ellos, sobre fondo muy suave. La marca se desliza como la del menú y tarda siempre 250 ms.
 - En alto contraste, lo elegido lleva un borde de 3 px y el foco va por fuera, para que se vean los dos.
 

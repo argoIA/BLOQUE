@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type InputHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes, type Ref } from "react";
 import { FieldMessage } from "@/components/FieldMessage";
 import { Icon } from "@/components/Icon";
 
@@ -11,6 +11,7 @@ type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   success?: string;
   sign?: string;
   unit?: string;
+  ref?: Ref<HTMLInputElement>;
 };
 
 const input =

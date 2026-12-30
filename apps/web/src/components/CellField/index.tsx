@@ -1,4 +1,7 @@
+"use client";
+
 import type { InputHTMLAttributes } from "react";
+import { onlyNumbers } from "@/lib/onlyNumbers";
 
 type CellFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "aria-label"> & {
   label: string;
@@ -32,6 +35,7 @@ export function CellField({ label, caption, sign, invalid = false, align = "star
           </span>
         )}
         <input
+          ref={onlyNumbers}
           type="text"
           inputMode="decimal"
           autoComplete="off"
