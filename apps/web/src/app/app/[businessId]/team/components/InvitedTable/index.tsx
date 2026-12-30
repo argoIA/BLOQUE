@@ -1,6 +1,6 @@
 import { EmailText } from "@/components/EmailText";
 import { Table } from "@/components/Table";
-import { cell, endAligned } from "@/components/Table/cell";
+import { cell, cellDetail, endAligned } from "@/components/Table/cell";
 import { suggestEmail } from "@/lib/emailTypos";
 import { roleNames, type NewInvitation } from "../../team";
 
@@ -28,7 +28,7 @@ export function InvitedTable({ invitations }: { invitations: NewInvitation[] }) 
                   <EmailText email={email} />
                 </span>
                 {suggestion && (
-                  <span className="block text-sm/5 text-warning">Revisa este correo: ¿es {suggestion}?</span>
+                  <span className={`${cellDetail} text-warning`}>Revisa este correo: ¿es {suggestion}?</span>
                 )}
               </th>
               <td className={`${cell} pl-0 whitespace-nowrap ${endAligned}`}>{roleNames[role]}</td>

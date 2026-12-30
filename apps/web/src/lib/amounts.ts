@@ -23,7 +23,7 @@ export const count = (value: number) => short.format(value);
 export const quantity = (value: number, measure: Measure) => {
   const shown = Math.abs(value) > 0 && Math.abs(value) < 0.01 ? precise.format(value) : count(value);
   if (measure === "kg") return `${shown}\u00a0kg`;
-  return `${shown}\u00a0${value === 1 ? "unidad" : "unidades"}`;
+  return `${shown} ${value === 1 ? "unidad" : "unidades"}`;
 };
 
 export const perMeasure = (value: number, measure: Measure) =>

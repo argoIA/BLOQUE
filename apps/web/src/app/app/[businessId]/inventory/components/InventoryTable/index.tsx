@@ -1,7 +1,7 @@
 import type { Material, Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Table } from "@/components/Table";
-import { cell } from "@/components/Table/cell";
+import { cell, cellDetail } from "@/components/Table/cell";
 import { money, perMeasure } from "@/lib/amounts";
 import { LowStock } from "../../../components/LowStock";
 import { supplierNames, suppliersOf } from "../../suppliersOf";
@@ -22,7 +22,7 @@ const columns = [
   },
 ];
 const amountCell = `${cell} text-right tabular-nums`;
-const detail = "block text-sm/5 font-normal text-content-muted";
+const detail = `${cellDetail} text-content-muted`;
 
 export function InventoryTable({ href, materials, suppliers, total }: InventoryTableProps) {
   return (

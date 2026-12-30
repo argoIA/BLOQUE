@@ -17,11 +17,11 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
         const fields = lineFields(line, load.currency);
 
         return (
-          <li key={line.id} className="bg-surface px-3 py-5 text-base/6 not-last:border-b not-last:border-line">
+          <li key={line.id} className="bg-surface px-3 py-6 text-base/6 not-last:border-b not-last:border-line">
             <div className="flex items-start gap-3">
               <p className="min-w-0 flex-1 font-semibold wrap-anywhere">
                 {line.name}
-                <span className="block text-sm/5 font-normal text-content-muted">
+                <span className="mt-2 block text-sm/5 font-normal text-content-muted">
                   {describeLine(line, editsContent)}
                 </span>
               </p>

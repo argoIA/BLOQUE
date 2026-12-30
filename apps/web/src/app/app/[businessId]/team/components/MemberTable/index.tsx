@@ -3,7 +3,7 @@ import { initialsOf } from "@/components/Avatar/initials";
 import { Button } from "@/components/Button";
 import { EmailText } from "@/components/EmailText";
 import { Table } from "@/components/Table";
-import { cell, endAligned } from "@/components/Table/cell";
+import { cell, cellDetail, endAligned } from "@/components/Table/cell";
 import { firstNameOf } from "@/lib/shortName";
 import { fullName, roleNames, type TeamMember } from "../../team";
 
@@ -57,7 +57,7 @@ export function MemberTable({ members, onManage }: MemberTableProps) {
                       {fullName(member)}
                       {member.you && <span className="font-normal text-content-muted"> (tú)</span>}
                     </span>
-                    <span className="block text-sm/5 text-content-muted lg:hidden">
+                    <span className={`${cellDetail} text-content-muted lg:hidden`}>
                       {onManage ? roleNames[member.role] : <EmailText email={member.email} />}
                     </span>
                   </span>

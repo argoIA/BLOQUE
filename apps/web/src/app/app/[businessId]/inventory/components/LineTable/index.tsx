@@ -2,7 +2,7 @@ import { CellField } from "@/components/CellField";
 import { IconButton } from "@/components/IconButton";
 import { PriceChange } from "@/components/PriceChange";
 import { Table } from "@/components/Table";
-import { cell } from "@/components/Table/cell";
+import { cell, cellDetail } from "@/components/Table/cell";
 import { money, signs } from "@/lib/amounts";
 import { lowerFirst } from "@/lib/text";
 import { loadTotal } from "../../lineCosts";
@@ -52,7 +52,7 @@ export function LineTable({ load, costOf, errors, editsContent = false, inUsd, o
               <tr>
                 <th scope="row" className={`${cell} text-left font-semibold!`}>
                   {line.name}
-                  <span className="mb-2 block text-sm/5 font-normal text-content-muted">
+                  <span className={`${cellDetail} mb-2 text-content-muted`}>
                     {describeLine(line, editsContent)}
                   </span>
                   {note && <PriceChange tone={note.tone}>{note.text}</PriceChange>}

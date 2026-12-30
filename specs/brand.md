@@ -109,7 +109,8 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 |---|---|
 | Avisos y opciones de un diálogo | 20 |
 | Paneles grises | 24 |
-| Celdas de tabla y filas de una lista | 20. La fila de una lista mide al menos 88 |
+| Celdas de tabla | 24. Entre las líneas de una celda, 8 (`Table/cell.ts`) |
+| Filas de una lista | 20. La fila de una lista mide al menos 88 |
 | Cuerpo de un diálogo | 24 · 32 |
 | Pie de un diálogo | 20 y 24 · 24 y 24 |
 | Página con menú, en el teléfono | 32 y 120, para que el menú no tape nada |

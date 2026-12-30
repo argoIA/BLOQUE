@@ -1,4 +1,5 @@
 import type { SellerMaterial } from "@bloque/api/types";
+import { cellDetail } from "@/components/Table/cell";
 import { quantity } from "@/lib/amounts";
 
 export function StockLeft({ material: { stock, stockAfterPurchase, measure } }: { material: SellerMaterial }) {
@@ -8,7 +9,7 @@ export function StockLeft({ material: { stock, stockAfterPurchase, measure } }: 
     <>
       <span className="block">{quantity(Number(stock), measure)}</span>
       {isLess && (
-        <span className="block text-sm/5 text-content-muted">de {quantity(Number(stockAfterPurchase), measure)}</span>
+        <span className={`${cellDetail} text-content-muted`}>de {quantity(Number(stockAfterPurchase), measure)}</span>
       )}
     </>
   );

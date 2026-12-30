@@ -1,7 +1,7 @@
 import { Button } from "@/components/Button";
 import { EmailText } from "@/components/EmailText";
 import { Table } from "@/components/Table";
-import { cell, endAligned } from "@/components/Table/cell";
+import { cell, cellDetail, endAligned } from "@/components/Table/cell";
 import { roleNames, type SentInvitation } from "../../team";
 import { InvitationState } from "../InvitationState";
 
@@ -49,22 +49,22 @@ export function PendingTable({ invitations, onResend, onCancel }: PendingTablePr
         return (
           <tbody key={id}>
             <tr>
-              <th scope="row" className={`${cell} pr-2 pb-0 text-left lg:pb-5`}>
+              <th scope="row" className={`${cell} pr-2 pb-0 text-left lg:pb-6`}>
                 <span className="block font-semibold">
                   <EmailText email={email} />
                 </span>
-                <span className="block text-sm/5 lg:hidden">
+                <span className={`${cellDetail} lg:hidden`}>
                   <InvitationState state={state} when={when} />
                 </span>
               </th>
-              <td className={`${cell} pb-0 pl-0 whitespace-nowrap lg:pb-5 ${endAligned}`}>{roleNames[role]}</td>
+              <td className={`${cell} pb-0 pl-0 whitespace-nowrap lg:pb-6 ${endAligned}`}>{roleNames[role]}</td>
               <td className={`${cell} hidden lg:table-cell`}>
                 <InvitationState state={state} when={when} />
               </td>
               <td className={`${cell} hidden lg:table-cell`}>{actions}</td>
             </tr>
             <tr className="lg:hidden">
-              <td colSpan={2} className="bg-surface px-3 pt-4 pb-5">
+              <td colSpan={2} className="bg-surface px-3 pt-5 pb-6">
                 {actions}
               </td>
             </tr>
