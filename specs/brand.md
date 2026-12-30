@@ -126,7 +126,7 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 | `danger` | Su regla está en los tokens |
 | `ghost` | Acciones menores dentro del texto |
 
-**Solo icono en el teléfono** (`mobileIcon`, en `Button` y `ButtonLink`): para acciones que cualquiera reconoce, como ver (`eye`) y gestionar (`gear`). Por debajo de `lg` se ve el icono en un cuadro de 48 px, y desde `lg` el texto. El lector de pantalla oye siempre la acción con el nombre de la fila: "Ver Ajo criollo". Si el icono no se entiende solo (corregir, recuperar, reenviar), se queda el texto.
+**Solo icono en el teléfono** (`mobileIcon`, en `Button` y `ButtonLink`): para acciones que cualquiera reconoce, como ver (`eye`), editar (`pencil`) y gestionar (`gear`). Por debajo de `lg` se ve el icono en un cuadro de 48 px, y desde `lg` el texto. El lector de pantalla oye siempre la acción con el nombre de la fila: "Ver Ajo criollo". Si el icono no se entiende solo (corregir, anular, recuperar, reenviar), se queda el texto. También se queda en un botón a todo el ancho.
 
 Los enlaces de volver con flecha, encima de un formulario, se quedan como enlaces: son navegación.
 
