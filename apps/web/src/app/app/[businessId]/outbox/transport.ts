@@ -16,11 +16,14 @@ export async function sendItem(businessId: string, { kind, content }: OutboxItem
   }
 }
 
-export async function canReach() {
+export async function serverTime(): Promise<number | null> {
   try {
-    await fetch("/api/ping", { method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(patience) });
-    return true;
+    const signal = AbortSignal.timeout(patience);
+    const response = await fetch("/api/ping", { method: "HEAD", cache: "no-store", signal });
+    return Number(response.headers.get("X-Server-Time")) || null;
   } catch {
-    return false;
+    return null;
   }
 }
+
+export const canReach = async () => (await serverTime()) !== null;

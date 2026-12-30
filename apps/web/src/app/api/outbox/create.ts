@@ -5,7 +5,7 @@ import { attempt, explainRefusal, type ActionResult } from "@/lib/attempt";
 
 const created = (version: number): ActionResult<Receipt> => ({
   status: "done",
-  value: { version, materials: [], costRises: [] },
+  value: { version, materials: [], costRises: [], savedAt: Date.now() },
 });
 
 const paramOf = (businessId: string) => ({ businessId: encodeURIComponent(businessId) });
@@ -18,12 +18,14 @@ export function savePurchase(businessId: string, purchase: NewPurchase): Promise
     if (!response.ok) return explainRefusal(response);
 
     const { version, materials } = (await response.json()).purchase;
+    const savedAt = Date.now();
     const rises = await purchases[":id"]["cost-rises"]
       .$get({ param: { ...param, id: encodeURIComponent(purchase.id) } })
       .catch(() => null);
+    const costRises = rises?.ok ? (await rises.json()).costRises : [];
     return {
       status: "done",
-      value: { version, materials, costRises: rises?.ok ? (await rises.json()).costRises : [] },
+      value: { version, materials, costRises, savedAt },
     };
   });
 }

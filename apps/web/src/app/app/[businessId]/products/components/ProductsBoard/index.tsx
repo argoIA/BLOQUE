@@ -5,17 +5,28 @@ import { useState } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { type View, ViewSwitch } from "@/components/ViewSwitch";
 import { EmptyState } from "../../../components/EmptyState";
+import { LastSeen } from "../../../components/LastSeen";
 import { Notices } from "../../../components/Notices";
 import { Outbox } from "../../../components/Outbox";
 import { PageTitle } from "../../../components/PageTitle";
 import { RetiredLink } from "../../../components/RetiredLink";
 import { SearchField } from "../../../components/SearchField";
 import { useSearch } from "../../../components/SearchField/useSearch";
+import type { StockData } from "../../../outbox/projected";
+import { useOutbox } from "../../../outbox/useOutbox";
+import { useStock } from "../../../outbox/useStock";
 import { type ProductsView, rememberView } from "../../productsView";
+import { stockedProducts } from "../../stockedProducts";
 import { ProductCards } from "../ProductCards";
 import { ProductTable } from "../ProductTable";
 
-type ProductsBoardProps = { businessId: string; products: Product[]; hasMaterials: boolean; initialView: ProductsView };
+type ProductsBoardProps = {
+  businessId: string;
+  products: Product[];
+  stock: StockData;
+  at: number;
+  initialView: ProductsView;
+};
 
 const views: View<ProductsView>[] = [
   {
@@ -27,8 +38,11 @@ const views: View<ProductsView>[] = [
   { value: "table", label: "Tabla", hint: "Tabla: una fila por producto, para comparar precios.", icon: "table" },
 ];
 
-export function ProductsBoard({ businessId, products, hasMaterials, initialView }: ProductsBoardProps) {
-  const active = products.filter(({ status }) => status === "active");
+export function ProductsBoard({ businessId, products, stock, at, initialView }: ProductsBoardProps) {
+  const { isCounting } = useOutbox();
+  const materials = useStock(stock);
+  const hasMaterials = materials.some(({ status }) => status === "active");
+  const active = stockedProducts(products, materials).filter(({ status }) => status === "active");
   const { found, ...search } = useSearch(active);
   const [view, setView] = useState(initialView);
   const href = `/app/${businessId}/products`;
@@ -53,6 +67,7 @@ export function ProductsBoard({ businessId, products, hasMaterials, initialView 
       <p className="mt-2 text-base/6 text-content-muted">
         Lo que les vendes a tus clientes. La ganancia es antes de gastos.
       </p>
+      <LastSeen at={at} />
       <Notices businessId={businessId} />
       <Outbox />
       {isEmpty && hasMaterials && (
@@ -82,7 +97,7 @@ export function ProductsBoard({ businessId, products, hasMaterials, initialView 
             </p>
             <ViewSwitch label="Vista" views={views} value={view} onChange={choose} />
           </div>
-          <div className="mt-8 lg:mt-6">
+          <div className={`mt-8 lg:mt-6 ${isCounting ? "invisible" : ""}`}>
             <SearchField {...search} label="Buscar producto" none="No hay ningún producto con ese nombre." />
             {found.length > 0 && (
               <>

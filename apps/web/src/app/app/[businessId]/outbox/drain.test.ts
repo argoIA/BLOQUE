@@ -5,7 +5,7 @@ import type { OutboxStore } from "./store";
 
 const done = (materials: { sentId: string; id: string }[] = []): SendResult => ({
   status: "done",
-  value: { version: 1, materials, costRises: [] },
+  value: { version: 1, materials, costRises: [], savedAt: 1 },
 });
 
 const stockOut = (id: string, savedAt: number, materialId = "garlic"): OutboxItem => ({
@@ -26,8 +26,8 @@ function memory(...initial: OutboxItem[]) {
     all: async () => items.toSorted((a, b) => a.savedAt - b.savedAt),
     put: async (item) => void (items = [...items.filter(({ id }) => id !== item.id), item]),
     remove: async (id) => void (items = items.filter((item) => item.id !== id)),
-    finish: async (id, renames) =>
-      void (items = items.filter((item) => item.id !== id).map((item) => withRenames(item, renames))),
+    finish: async ({ id }, { materials }) =>
+      void (items = items.filter((item) => item.id !== id).map((item) => withRenames(item, materials))),
   };
   return { store, left: () => items };
 }

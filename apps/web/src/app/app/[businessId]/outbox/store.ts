@@ -1,14 +1,15 @@
-import { type OutboxItem, type Rename, withRenames } from "./item";
+import { type OutboxItem, type Receipt, type Sent, withRenames } from "./item";
 
 export type OutboxStore = {
   all: () => Promise<OutboxItem[]>;
   put: (item: OutboxItem) => Promise<void>;
   remove: (id: string) => Promise<void>;
-  finish: (id: string, renames: Rename[]) => Promise<void>;
+  finish: (item: OutboxItem, receipt: Receipt) => Promise<void>;
 };
 
 const table = "outbox";
 const channel = "bloque-outbox";
+const here = Math.random();
 
 function open() {
   return new Promise<IDBDatabase>((resolve, reject) => {
@@ -40,16 +41,16 @@ async function change<Value>(
   }
 }
 
-function announce() {
+function announce(sent: Sent | null = null) {
   const line = new BroadcastChannel(channel);
-  line.postMessage("changed");
+  line.postMessage({ from: here, sent });
   line.close();
 }
 
-export function onOutboxChange(listener: () => void) {
+export function onOutboxChange(listener: (sentElsewhere: Sent | null) => void) {
   if (typeof BroadcastChannel === "undefined") return () => {};
   const line = new BroadcastChannel(channel);
-  line.onmessage = listener;
+  line.onmessage = ({ data }) => listener(data.from === here ? null : data.sent);
   return () => line.close();
 }
 
@@ -72,17 +73,17 @@ export function outboxOf(owner: string): OutboxStore {
       await change("readwrite", (items) => items.delete(id));
       announce();
     },
-    finish: async (id, renames) => {
+    finish: async (item, { materials, savedAt }) => {
       await change("readwrite", (items) => {
-        items.delete(id);
+        items.delete(item.id);
         read(items, (left) =>
-          left.forEach((item) => {
-            const renamed = withRenames(item, renames);
-            if (renamed !== item) items.put(renamed);
+          left.forEach((one) => {
+            const renamed = withRenames(one, materials);
+            if (renamed !== one) items.put(renamed);
           }),
         );
       });
-      announce();
+      announce({ item: withRenames(item, materials), savedAt });
     },
   };
 }

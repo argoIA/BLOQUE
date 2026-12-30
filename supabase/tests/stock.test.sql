@@ -92,5 +92,11 @@ select public.undo_purchase(tests.id('caracas'), tests.id('p6'), 1);
 select is((select status::text from public.find_materials(tests.id('caracas')) where name = 'Malla vacía'), 'archived', 'INV-21: undoing leaves it as it was');
 select is(public.restore_material(tests.id('caracas'), tests.id('malla'), 5), 6, 'INV-28: it can be brought back');
 
+select is((select count(*)::int from public.find_saved_changes(tests.id('caracas')) where id in (tests.id('s1'), tests.id('p6'), tests.id('s4b'))), 3,
+  'INV-32: what was saved is known, even if it was undone later');
+select is((select count(*)::int from public.find_saved_changes(tests.id('caracas')) where id = tests.id('s7')), 0, 'INV-32: what was refused is not');
+select tests.act_as('luis');
+select throws_ok($$select public.find_saved_changes(tests.id('caracas'))$$, null, null, 'INV-32: a seller cannot ask for it');
+
 select * from finish();
 rollback;

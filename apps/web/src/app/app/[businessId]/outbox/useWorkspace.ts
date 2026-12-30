@@ -1,5 +1,6 @@
-import { usePathname, useRouter, useSelectedLayoutSegments } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type MouseEvent } from "react";
+import { useLoadedPath } from "./useLoadedPath";
 import { useOutbox } from "./useOutbox";
 
 const forms = ["inventory/new", "inventory/out", "products/new"];
@@ -21,7 +22,7 @@ export function useWorkspace() {
   const router = useRouter();
   const pathname = usePathname();
   const home = `/app/${businessId}`;
-  const loaded = [home, ...useSelectedLayoutSegments()].join("/");
+  const loaded = useLoadedPath(businessId);
   const place = pathname === loaded || !pathname.startsWith(home) ? null : pathname.slice(home.length + 1);
   const mustLoad = place !== null && !isOffline && !forms.includes(place);
 

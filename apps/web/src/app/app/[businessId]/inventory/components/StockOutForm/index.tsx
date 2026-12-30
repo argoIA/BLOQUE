@@ -6,21 +6,23 @@ import { Button } from "@/components/Button";
 import { DecimalField } from "@/components/DecimalField";
 import { OptionGroup, type Option } from "@/components/OptionGroup";
 import { SelectField } from "@/components/SelectField";
-import { Summary } from "@/components/Summary";
 import { TextField } from "@/components/TextField";
-import { money, quantity } from "@/lib/amounts";
+import { quantity } from "@/lib/amounts";
 import { FormWithPanel } from "../../../components/FormWithPanel";
 import { InnerView } from "../../../components/InnerView";
+import type { Stocked } from "../../../outbox/projected";
 import { reasonNames } from "../../movementText";
 import { capital, measureWord, packagings } from "../../packaging";
-import { checkStockOut, type CountIn, type StockOutDraft, stockOutTotals } from "../../stockOut";
+import { checkStockOut, type CountIn, type StockOutDraft } from "../../stockOut";
 import { useErrors } from "../../useErrors";
 import { useSendStockOut } from "../../useSendStockOut";
+import { StockOutSummary } from "../StockOutSummary";
 
 type StockOutFormProps = {
   home: string;
   back: string;
-  materials: Material[];
+  materials: Stocked[];
+  at: number;
   start: StockOutDraft;
   today: string;
 };
@@ -48,14 +50,12 @@ function wordsFor(material: Material | undefined, countIn: CountIn) {
   };
 }
 
-export function StockOutForm({ home, back, materials, start, today }: StockOutFormProps) {
+export function StockOutForm({ home, back, materials, at, start, today }: StockOutFormProps) {
   const [draft, setDraft] = useState(start);
   const { errors, problem, show, clear } = useErrors();
   const { isSaving, send } = useSendStockOut({ home, today, onProblem: show });
   const material = materials.find(({ id }) => id === draft.materialId);
   const { choices, question } = wordsFor(material, draft.countIn);
-  const { leaving, left, cost } = stockOutTotals(draft, material);
-  const isPossible = material !== undefined && leaving > 0 && left >= 0;
 
   function change(next: Partial<StockOutDraft>, ...cleared: string[]) {
     clear(...cleared);
@@ -68,19 +68,7 @@ export function StockOutForm({ home, back, materials, start, today }: StockOutFo
     send(draft, material);
   }
 
-  const summary = (
-    <Summary
-      rows={[
-        { name: "Tienes", value: material ? quantity(Number(material.stock), material.measure) : "—" },
-        { name: "Salen", value: material && leaving > 0 ? quantity(leaving, material.measure) : "—" },
-        { name: "Te quedan", value: isPossible ? quantity(left, material.measure) : "—" },
-        {
-          name: draft.reason === "returned" || draft.reason === "other" ? "Costó lo que sale" : "Pierdes",
-          value: isPossible && cost >= 0 ? money(cost) : "—",
-        },
-      ]}
-    />
-  );
+  const summary = <StockOutSummary draft={draft} material={material} at={at} />;
   const button = (
     <Button type="submit" loading={isSaving}>
       {isSaving ? "Guardando…" : "Sacar"}

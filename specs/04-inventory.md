@@ -114,7 +114,13 @@ Ve el insumo, la cantidad, cuánto había tras la última compra y si queda poco
 ## Reglas: sin conexión
 
 ### INV-32 · Cargar y sacar aguantan un corte
-Lo guardado queda en el dispositivo como "por enviar", sigue ahí si se apaga y se envía una sola vez al volver la conexión con la app abierta. Se envía en el orden en que se guardó. La pantalla dice cuántos cambios faltan. Si el servidor rechaza uno, se dice por qué y se puede corregir o descartar. Si un insumo cargado sin conexión ya existía, lo que espera pasa a usar el que ya estaba. Cada usuario ve solo lo suyo, en su negocio. Sin conexión se puede ir entre Inventario, Productos, cargar, sacar y crear un producto con lo último que se vio; las listas no cuentan lo que falta por enviar, los formularios sí.
+Lo guardado queda en el dispositivo como "por enviar", sigue ahí si se apaga y se envía una sola vez al volver la conexión con la app abierta. Se envía en el orden en que se guardó. La pantalla dice cuántos cambios faltan. Si el servidor rechaza uno, se dice por qué y se puede corregir o descartar. Si un insumo cargado sin conexión ya existía, lo que espera pasa a usar el que ya estaba. Cada usuario ve solo lo suyo, en su negocio. Sin conexión se puede ir entre Inventario, Productos, cargar, sacar y crear un producto con lo último que se vio.
+
+- **De cuándo es el dato.** Sin conexión, Inventario, la ficha del insumo, sacar y Productos dicen una vez cuándo dio el servidor lo que se ve: "Según la última conexión, hoy a las 15:10". También sale si el equipo cree tener red pero no llega a Bloque. Se quita cuando llegan datos nuevos.
+- **Lo mío ya cuenta.** Lo que falta por enviar suma y resta en listas, fichas y formularios, y se dice aparte: "Sin enviar: −20 kg". Lo rechazado no cuenta. Ningún cambio cuenta dos veces, aunque se pierda la respuesta: el servidor dice cuáles tiene ya. Un insumo nuevo sin enviar sale en la lista, sin ficha.
+- **Lo que no se puede saber no se inventa.** Una carga sin enviar no cambia el costo de un insumo que ya lo tiene: se ve el confirmado y se avisa de que no la cuenta.
+- **Si dos salidas chocan, entra la primera que llega** y la otra se rechaza con su motivo, aunque se hiciera antes. Confirmado por Andrés el 2026-12-30.
+- Si vuelve la conexión con un formulario abierto, lo escrito se queda.
 
 ### INV-33 · Corregir, anular, deshacer y dejar de usar necesitan conexión
 Cambian algo que otra persona pudo tocar.
@@ -125,6 +131,7 @@ Cambian algo que otra persona pudo tocar.
 | Saca 80 kg y quedan 58 | No se guarda: "Solo tienes 58 kg" |
 | Corrige una compra a 10 kg y ya salieron 44 | No se guarda: "De ajo criollo ya salieron 44 kg. No pueden entrar menos" |
 | Se va la luz al cargar | Al volver a abrir, la carga sigue ahí, por enviar |
+| Quedan 50 kg y, sin conexión, una persona saca 20 y otra 40 | Entra la que llega primero. La otra no se guarda: "Solo tienes 30 kg" |
 | No hay tasa para la fecha | Se pide escribirla |
 
 ## Fuera de alcance
@@ -168,5 +175,5 @@ Cambian algo que otra persona pudo tocar.
 | INV-29 | `apps/web/src/app/app/[businessId]/components/SearchField/` |
 | INV-30 | `supabase/migrations/20261229201500_add_purchases.sql`, `supabase/migrations/20261229202000_correct_purchases.sql`, `supabase/migrations/20261229202500_cancel_purchases.sql`, `supabase/migrations/20261229203000_take_out_stock.sql`, `supabase/migrations/20261229203500_change_materials.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/readOwner.ts` |
 | INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/components/SellerInventory/` |
-| INV-32 | `apps/web/src/app/app/[businessId]/outbox/`, `apps/web/src/app/app/[businessId]/components/OutboxProvider/`, `apps/web/src/app/app/[businessId]/components/Outbox/`, `apps/web/src/app/app/[businessId]/components/Workspace/`, `apps/web/src/app/app/[businessId]/components/OfflinePage/`, `apps/web/src/app/app/[businessId]/components/Remember/`, `apps/web/src/app/api/outbox/`, `apps/web/src/app/api/ping/`, `apps/web/src/app/app/[businessId]/inventory/components/LoadBoard/`, `apps/web/src/app/app/[businessId]/inventory/components/NewStockOut/` |
+| INV-32 | `supabase/migrations/20261230110000_tell_which_changes_are_saved.sql`, `apps/api/src/modules/inventory/materials.repository.ts`, `apps/web/src/app/app/[businessId]/components/LastSeen/`, `apps/web/src/app/app/[businessId]/inventory/unsentText.ts`, `apps/web/src/app/app/[businessId]/inventory/readInventory.ts`, `apps/web/src/app/app/[businessId]/outbox/`, `apps/web/src/app/app/[businessId]/components/OutboxProvider/`, `apps/web/src/app/app/[businessId]/components/Outbox/`, `apps/web/src/app/app/[businessId]/components/Workspace/`, `apps/web/src/app/app/[businessId]/components/OfflinePage/`, `apps/web/src/app/app/[businessId]/components/Remember/`, `apps/web/src/app/api/outbox/`, `apps/web/src/app/api/ping/`, `apps/web/src/app/app/[businessId]/inventory/components/LoadBoard/`, `apps/web/src/app/app/[businessId]/inventory/components/NewStockOut/` |
 | INV-33 | `apps/web/src/app/app/[businessId]/inventory/correctionActions.ts`, `apps/web/src/app/app/[businessId]/inventory/materialActions.ts`, `apps/web/src/app/app/[businessId]/undoChange.ts` |

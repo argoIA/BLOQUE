@@ -1,20 +1,27 @@
-import type { Material, Movement, PriceRecord, Supplier } from "@bloque/api/types";
+"use client";
+
+import type { Movement, PriceRecord, Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Summary } from "@/components/Summary";
 import { BottomBar } from "../../../components/BottomBar";
 import { InnerView } from "../../../components/InnerView";
+import { LastSeen } from "../../../components/LastSeen";
 import { LowStock } from "../../../components/LowStock";
 import { Notices } from "../../../components/Notices";
 import { WithPanel } from "../../../components/WithPanel";
+import type { StockData } from "../../../outbox/projected";
+import { useOutbox } from "../../../outbox/useOutbox";
+import { useStock } from "../../../outbox/useStock";
 import { lowText } from "../../lowText";
 import { materialFacts } from "../../materialFacts";
+import { costNote } from "../../unsentText";
 import { MovementList } from "../MovementList";
 import { SupplierPrices } from "../SupplierPrices";
 
 type MaterialBoardProps = {
   businessId: string;
   home: string;
-  material: Material;
+  stock: StockData;
   movements: Movement[];
   prices: PriceRecord[];
   suppliers: Supplier[];
@@ -22,7 +29,10 @@ type MaterialBoardProps = {
 };
 
 export function MaterialBoard(props: MaterialBoardProps) {
-  const { businessId, home, material, movements, prices, suppliers, today } = props;
+  const { businessId, home, stock, movements, prices, suppliers, today } = props;
+  const { isCounting } = useOutbox();
+  const material = useStock(stock)[0]!;
+  const note = costNote(material);
   const takeOut = <ButtonLink href={`${home}/out?material=${material.id}`}>Sacar del inventario</ButtonLink>;
   const edit = `${home}/${material.id}/edit`;
 
@@ -31,13 +41,21 @@ export function MaterialBoard(props: MaterialBoardProps) {
       title={material.name}
       subtitle={material.isLow && <LowStock>{lowText(material.stock)}</LowStock>}
       back={home}
-      notices={<Notices businessId={businessId} />}
+      notices={
+        <>
+          <LastSeen at={stock.at} />
+          <Notices businessId={businessId} />
+        </>
+      }
     >
       <WithPanel
         panel={
           <>
             <div className="rounded-sm bg-surface-subtle px-4 py-6 lg:p-0">
-              <Summary rows={materialFacts(material, suppliers)} />
+              <div className={isCounting ? "invisible" : ""}>
+                <Summary rows={materialFacts(material, suppliers)} />
+                {note && <p className="mt-5 text-sm/5 text-content-muted">{note}</p>}
+              </div>
             </div>
             <ButtonLink variant="secondary" size="md" href={edit} className="mt-4 w-full lg:hidden">
               Editar insumo

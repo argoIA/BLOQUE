@@ -11,6 +11,7 @@ import { money, positiveNumber, typedMoney } from "@/lib/amounts";
 import { ConfirmDialog } from "../../../components/ConfirmDialog";
 import { FormWithPanel } from "../../../components/FormWithPanel";
 import { InnerView } from "../../../components/InnerView";
+import type { Stocked } from "../../../outbox/projected";
 import { useErrors } from "../../../inventory/useErrors";
 import { checkProduct, draftCost, draftOf, emptyProduct, priceToKeepGain, type ProductDraft } from "../../product";
 import { useProductSave } from "../../useProductSave";
@@ -21,7 +22,7 @@ import { UseFields } from "../UseFields";
 type ProductFormProps = {
   businessId: string;
   home: string;
-  materials: Material[];
+  materials: (Material & Partial<Pick<Stocked, "isCostLate">>)[];
   product: Product | null;
   previousCost: number | null;
   fix?: { id: string; draft: ProductDraft };
@@ -36,6 +37,7 @@ export function ProductForm({ businessId, home, materials, product, previousCost
   const { errors, problem, show, clear } = useErrors();
   const saving = useProductSave({ businessId, home, product, fixing: fix?.id, onProblem: show });
   const cost = draftCost(draft.uses, materials);
+  const isCostLate = materials.some((one) => one.isCostLate && draft.uses.some((use) => use.materialId === one.id));
   const price = positiveNumber(draft.price);
   const gain = cost === null || Number.isNaN(price) ? null : price - cost;
   const isLoss = gain !== null && gain <= -0.005;
@@ -63,6 +65,9 @@ export function ProductForm({ businessId, home, materials, product, previousCost
           { name: isLoss ? "Pierdes en cada uno" : "Ganas, antes de gastos", value: <Gain gain={gain} /> },
         ]}
       />
+      {isCostLate && (
+        <p className="mt-5 text-sm/5 text-content-muted">El costo no cuenta las cargas por enviar.</p>
+      )}
       {isLoss && (
         <div className="mt-4">
           <InlineMessage tone="warning" title="Lo vendes por menos de lo que te cuesta.">

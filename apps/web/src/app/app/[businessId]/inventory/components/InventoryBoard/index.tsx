@@ -1,20 +1,26 @@
 "use client";
 
-import type { Material, Supplier } from "@bloque/api/types";
+import type { Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { money } from "@/lib/amounts";
 import { EmptyState } from "../../../components/EmptyState";
+import { LastSeen } from "../../../components/LastSeen";
 import { Notices } from "../../../components/Notices";
 import { Outbox } from "../../../components/Outbox";
 import { PageTitle } from "../../../components/PageTitle";
 import { RetiredLink } from "../../../components/RetiredLink";
 import { SearchField } from "../../../components/SearchField";
 import { useSearch } from "../../../components/SearchField/useSearch";
+import type { StockData } from "../../../outbox/projected";
+import { useOutbox } from "../../../outbox/useOutbox";
+import { useStock } from "../../../outbox/useStock";
 import { InventoryTable } from "../InventoryTable";
 
-type InventoryBoardProps = { businessId: string; materials: Material[]; suppliers: Supplier[] };
+type InventoryBoardProps = { businessId: string; stock: StockData; suppliers: Supplier[] };
 
-export function InventoryBoard({ businessId, materials, suppliers }: InventoryBoardProps) {
+export function InventoryBoard({ businessId, stock, suppliers }: InventoryBoardProps) {
+  const { isCounting } = useOutbox();
+  const materials = useStock(stock);
   const active = materials.filter(({ status }) => status === "active");
   const { found, ...search } = useSearch(active);
   const href = `/app/${businessId}/inventory`;
@@ -47,9 +53,10 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
       </p>
       {!isEmpty && (
         <p className="mt-2 text-base/6 text-content-muted lg:hidden">
-          Tienes <strong className="font-semibold text-content tabular-nums">{money(total)}</strong> en mercancía.
+          Tienes <strong className={`font-semibold text-content tabular-nums ${isCounting ? "invisible" : ""}`}>{money(total)}</strong> en mercancía.
         </p>
       )}
+      <LastSeen at={stock.at} />
       <Notices businessId={businessId} />
       <Outbox />
       {isEmpty ? (
@@ -71,7 +78,7 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
               Sacar del inventario
             </ButtonLink>
           </div>
-          <div className="mt-8 lg:mt-10">
+          <div className={`mt-8 lg:mt-10 ${isCounting ? "invisible" : ""}`}>
             <SearchField {...search} label="Buscar insumo" none="No hay ningún insumo con ese nombre." />
             {found.length > 0 && (
               <InventoryTable href={href} materials={found} suppliers={suppliers} total={total} />

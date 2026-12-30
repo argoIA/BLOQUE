@@ -3,18 +3,18 @@
 import { useEffect } from "react";
 import { type Seen, useOutbox } from "../../outbox/useOutbox";
 
-export function Remember(seen: Seen) {
+export function Remember(seen: Omit<Seen, "productsAt">) {
   const { remember } = useOutbox();
-  const { materials, suppliers, products, view } = seen;
+  const { stock, suppliers, products, view } = seen;
 
   useEffect(() => {
     remember({
-      ...(materials && { materials }),
+      ...(stock && { stock }),
       ...(suppliers && { suppliers }),
-      ...(products && { products }),
+      ...(products && { products, productsAt: stock?.at }),
       ...(view && { view }),
     });
-  }, [remember, materials, suppliers, products, view]);
+  }, [remember, stock, suppliers, products, view]);
 
   return null;
 }

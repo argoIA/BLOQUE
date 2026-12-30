@@ -1,3 +1,4 @@
+import type { Material, Supplier } from "@bloque/api/types";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { readDraft, removeDraft, saveDraft } from "@/lib/drafts";
@@ -12,12 +13,12 @@ import { useSendLoad } from "../../useSendLoad";
 import { useStep } from "../../useStep";
 import { EntryStep } from "../EntryStep";
 import { LinesStep } from "../LinesStep";
-import type { LoadBoardProps } from "../LoadBoard";
 import { type Asking, LoadDialogs } from "../LoadDialogs";
 import { PaymentFields } from "../PaymentFields";
 import { SupplierStep } from "../SupplierStep";
 
-type LoadFlowProps = LoadBoardProps & { businessId: string; draftKey: string; start?: Load };
+type Shelf = { materials: Material[]; suppliers: Supplier[]; today: string };
+type LoadFlowProps = Shelf & { businessId: string; draftKey: string; start?: Load };
 
 export function LoadFlow({ businessId, draftKey, start, materials, suppliers, today }: LoadFlowProps) {
   const goTo = useLeave();

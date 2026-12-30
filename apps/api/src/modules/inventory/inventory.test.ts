@@ -168,6 +168,14 @@ test("INV-31: a seller receives what is left and nothing about costs", async () 
   });
 });
 
+test("INV-32: it tells which changes are already saved", async () => {
+  answer([{ id }]);
+
+  expect((await send("GET", "/saved-changes", undefined, "forged")).status).toBe(401);
+  expect(await (await send("GET", "/saved-changes")).json()).toEqual({ ids: [id] });
+  expect(rpc).toHaveBeenCalledWith("find_saved_changes", { target_business_id: businessId });
+});
+
 test("ids that are not ids are not found", async () => {
   expect((await send("GET", "/purchases/1")).status).toBe(404);
 });

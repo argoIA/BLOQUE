@@ -1,14 +1,14 @@
-import type { Product } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Lines } from "@/components/Lines";
 import { LowStock } from "../../../components/LowStock";
 import { productFacts } from "../../productFacts";
+import type { StockedProduct } from "../../stockedProducts";
 import { Gain } from "../Gain";
 
 const term = "mb-2 text-sm/5 text-content-muted";
 const amount = "text-lg/[26px] font-semibold";
 
-export function ProductCards({ href, products }: { href: string; products: Product[] }) {
+export function ProductCards({ href, products }: { href: string; products: StockedProduct[] }) {
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-6">
       {products.map((product) => {
@@ -27,6 +27,11 @@ export function ProductCards({ href, products }: { href: string; products: Produ
                 Editar
               </ButtonLink>
             </div>
+            {product.isCostLate && (
+              <span className="mt-3 block text-sm/5 font-normal text-content-muted">
+                El costo no cuenta las cargas por enviar.
+              </span>
+            )}
             {!product.enoughForOne && <LowStock>No alcanza para uno</LowStock>}
             <dl className="my-7 grid grid-cols-2 gap-3 gap-y-6 text-base/6 wrap-anywhere">
               <div>

@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { Logo } from "@/components/Logo";
 import { AccountMenu } from "./components/AccountMenu";
 import { AppNavigation } from "./components/AppNavigation";
@@ -5,10 +6,12 @@ import { NoticeProvider } from "./components/NoticeProvider";
 import { OutboxProvider } from "./components/OutboxProvider";
 import { Workspace } from "./components/Workspace";
 import { readMembership } from "./membership";
+import { unsentCookie } from "./outbox/unsentCookie";
 
 export default async function BusinessLayout({ children, params }: LayoutProps<"/app/[businessId]">) {
   const { businessId } = await params;
   const { userId, email, profile, business } = await readMembership(businessId);
+  const mayHaveUnsent = (await cookies()).has(unsentCookie);
 
   const header = (
     <>
@@ -26,7 +29,12 @@ export default async function BusinessLayout({ children, params }: LayoutProps<"
   );
 
   return (
-    <OutboxProvider key={`${userId}:${business.id}`} businessId={business.id} userId={userId}>
+    <OutboxProvider
+      key={`${userId}:${business.id}`}
+      businessId={business.id}
+      userId={userId}
+      mayHaveUnsent={mayHaveUnsent}
+    >
       <NoticeProvider>
         <Workspace header={header}>{children}</Workspace>
       </NoticeProvider>

@@ -1,20 +1,31 @@
-import type { Material, Product, Supplier } from "@bloque/api/types";
+import type { Product, Supplier } from "@bloque/api/types";
 import { createContext, useContext } from "react";
 import type { ActionResult } from "@/lib/attempt";
 import type { Message } from "../notice";
 import type { ProductsView } from "../products/productsView";
-import type { Creation, OutboxItem, Receipt } from "./item";
+import type { Creation, OutboxItem, Receipt, Sent } from "./item";
+import type { StockData } from "./projected";
 
-export type Seen = { materials?: Material[]; suppliers?: Supplier[]; products?: Product[]; view?: ProductsView };
+export type Seen = {
+  stock?: StockData;
+  suppliers?: Supplier[];
+  products?: Product[];
+  productsAt?: number;
+  view?: ProductsView;
+};
 
 type Outbox = {
   businessId: string;
   userId: string;
   items: OutboxItem[] | null;
+  sent: Sent[];
+  held: string | null;
+  isCounting: boolean;
   news: Message[];
   hasJustKept: boolean;
   settle: () => void;
   isOffline: boolean;
+  freshFrom: number;
   isDown: () => boolean;
   seen: Seen;
   remember: (seen: Seen) => void;

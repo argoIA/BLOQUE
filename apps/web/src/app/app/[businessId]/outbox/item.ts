@@ -22,7 +22,8 @@ export type OutboxItem = Creation & {
 };
 
 export type Rename = { sentId: string; id: string };
-export type Receipt = { version: number; materials: Rename[]; costRises: CostChange[] };
+export type Receipt = { version: number; materials: Rename[]; costRises: CostChange[]; savedAt: number };
+export type Sent = { item: OutboxItem; savedAt: number };
 export type SendResult = ActionResult<Receipt> | { status: "unsent" };
 
 export const ownerOf = (userId: string, businessId: string) => `${userId}:${businessId}`;

@@ -28,6 +28,11 @@ export async function findMaterials(session: Session, businessId: string): Promi
   return rows.map((row) => (row.version === null ? forSeller(row) : row));
 }
 
+export async function findSavedChanges(session: Session, businessId: string): Promise<string[]> {
+  const rows = await readRows<{ id: string }>(session, "find_saved_changes", { target_business_id: businessId }, { id: "plain" });
+  return rows.map(({ id }) => id);
+}
+
 export function updateMaterial(session: Session, businessId: string, id: string, material: MaterialChange) {
   return change(session, "update_material", {
     target_business_id: businessId,

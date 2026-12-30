@@ -1,10 +1,10 @@
-import type { Product } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Lines } from "@/components/Lines";
 import { Table } from "@/components/Table";
 import { cell, cellDetail } from "@/components/Table/cell";
 import { LowStock } from "../../../components/LowStock";
 import { productFacts } from "../../productFacts";
+import type { StockedProduct } from "../../stockedProducts";
 import { Gain } from "../Gain";
 
 const wideOnly = "hidden min-[87.5rem]:table-cell";
@@ -20,7 +20,7 @@ const columns = [
 const detail = `${cellDetail} text-content-muted min-[87.5rem]:hidden`;
 const amountCell = `${cell} text-right tabular-nums`;
 
-export function ProductTable({ href, products }: { href: string; products: Product[] }) {
+export function ProductTable({ href, products }: { href: string; products: StockedProduct[] }) {
   return (
     <Table label="Productos" columns={columns}>
       {products.map((product) => {
@@ -35,6 +35,11 @@ export function ProductTable({ href, products }: { href: string; products: Produ
                   <Lines text={materials} />
                 </span>
                 <span className={detail}>{suppliers}</span>
+                {product.isCostLate && (
+                  <span className="mt-3 block text-sm/5 font-normal text-content-muted">
+                    El costo no cuenta las cargas por enviar.
+                  </span>
+                )}
                 {!product.enoughForOne && <LowStock>No alcanza para uno</LowStock>}
               </th>
               <td className={`${cell} ${wideOnly}`}>

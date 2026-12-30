@@ -24,7 +24,7 @@ Se dice que es antes de gastos. Si se vende por menos de lo que cuesta, se avisa
 En el teléfono, siempre en tarjetas. En la computadora se elige y el dispositivo lo recuerda. Se ven los insumos, sus proveedores, el costo, el precio y la ganancia.
 
 ### PROD-06 · Se avisa si no alcanza para hacer uno
-Cuando lo que queda de alguno de sus insumos no llega para una unidad.
+Cuando lo que queda de alguno de sus insumos no llega para una unidad. Cuenta también lo que falta por enviar (INV-32).
 
 ### PROD-07 · Tras una subida de costo se propone un precio
 El que mantiene la ganancia anterior en dólares, redondeado hacia arriba al céntimo. El precio nunca cambia solo.
@@ -39,7 +39,7 @@ A un vendedor, el servidor se lo rechaza.
 Y si no alcanza para hacer uno. El servidor no le envía costos, ganancias, insumos ni proveedores.
 
 ### PROD-11 · Crear un producto aguanta un corte
-Queda "por enviar" en el dispositivo, como en INV-32. Editarlo o dejar de venderlo necesita conexión.
+Queda "por enviar" en el dispositivo, como en INV-32. Si usa un insumo con una carga sin enviar, se avisa de que el costo no la cuenta. Editarlo o dejar de venderlo necesita conexión.
 
 ### PROD-12 · Repetir el envío no crea dos productos
 El identificador se crea en el dispositivo. Si llega el mismo con otro contenido, se rechaza.
@@ -63,7 +63,7 @@ Crear, editar, dejar de vender y recuperar. Todavía no se ve en ninguna pantall
 | PROD-03 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/products/productFacts.ts` |
 | PROD-04 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/Gain/`, `apps/web/src/app/app/[businessId]/products/components/ProductForm/` |
 | PROD-05 | `apps/web/src/app/app/[businessId]/products/page.tsx`, `apps/web/src/app/app/[businessId]/products/productsView.ts`, `apps/web/src/app/app/[businessId]/products/components/ProductsBoard/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/` |
-| PROD-06 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/`, `apps/web/src/app/app/[businessId]/products/components/SellerProducts/` |
+| PROD-06 | `apps/web/src/app/app/[businessId]/products/stockedProducts.ts`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/`, `apps/web/src/app/app/[businessId]/products/components/SellerProducts/` |
 | PROD-07 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/[productId]/`, `apps/web/src/app/app/[businessId]/products/components/PriceAdvice/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/inventory/savedMessages.ts` |
 | PROD-08 | `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/archived/`, `apps/web/src/app/app/[businessId]/products/useProductSave.ts`, `apps/web/src/app/app/[businessId]/components/RetiredList/`, `apps/web/src/app/app/[businessId]/undoChange.ts` |
 | PROD-09 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/readOwner.ts` |

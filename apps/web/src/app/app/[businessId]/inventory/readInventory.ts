@@ -2,15 +2,28 @@ import { cache } from "react";
 import type { Material, Movement, PriceRecord, Purchase, SellerMaterial, Supplier } from "@bloque/api/types";
 import { pathTo } from "@/lib/pathTo";
 import { businessApi, readBody } from "../businessApi";
+import type { StockData } from "../outbox/projected";
 
 const readAll = cache(async (businessId: string) => {
   const { api, param } = await businessApi(businessId);
+  const at = Date.now();
   const response = await api.materials.$get({ param });
-  return (await readBody<{ materials: (Material | SellerMaterial)[] }>(response, "materials")).materials;
+  return { at, ...(await readBody<{ materials: (Material | SellerMaterial)[] }>(response, "materials")) };
 });
 
-export const readMaterials = async (businessId: string) => (await readAll(businessId)) as Material[];
-export const readSellerMaterials = async (businessId: string): Promise<SellerMaterial[]> => readAll(businessId);
+export const readMaterials = async (businessId: string) => (await readAll(businessId)).materials as Material[];
+export const readSellerStock = async (businessId: string): Promise<{ materials: SellerMaterial[]; at: number }> =>
+  readAll(businessId);
+
+export async function readStockData(businessId: string): Promise<StockData> {
+  const { api, param } = await businessApi(businessId);
+  const [{ at }, materials, saved] = await Promise.all([
+    readAll(businessId),
+    readMaterials(businessId),
+    api["saved-changes"].$get({ param }).then((response) => readBody<{ ids: string[] }>(response, "saved changes")),
+  ]);
+  return { at, materials, saved: saved.ids };
+}
 
 export const readSuppliers = cache(async (businessId: string): Promise<Supplier[]> => {
   const { api, param } = await businessApi(businessId);

@@ -1,3 +1,6 @@
 export function HEAD() {
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  return new Response(null, {
+    status: 204,
+    headers: { "Cache-Control": "no-store", "X-Server-Time": String(Date.now()) },
+  });
 }

@@ -15,7 +15,7 @@ export async function drain(store: OutboxStore, send: (item: OutboxItem) => Prom
 
     const result = await send(item);
     if (result.status === "done") {
-      await store.finish(item.id, result.value.materials);
+      await store.finish(item, result.value);
       sent.push({ item, receipt: result.value });
     } else if (result.status === "refused") {
       await store.put({ ...item, refusal: { code: result.code, details: result.details } });

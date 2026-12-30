@@ -29,6 +29,7 @@ insert into owner_calls values
   ('find_material_movements', $$select * from public.find_material_movements(tests.id('caracas'), tests.id('ajo'))$$),
   ('find_purchase', $$select * from public.find_purchase(tests.id('caracas'), tests.id('p1'))$$),
   ('find_price_history', $$select * from public.find_price_history(tests.id('caracas'))$$),
+  ('find_saved_changes', $$select * from public.find_saved_changes(tests.id('caracas'))$$),
   ('find_suppliers', $$select * from public.find_suppliers(tests.id('caracas'))$$),
   ('find_cost_rises', $$select * from public.find_cost_rises(tests.id('caracas'), tests.id('p1'))$$);
 create temporary table member_calls (name text, query text);
@@ -76,7 +77,7 @@ select ok(has_function_privilege('service_role', 'public.save_exchange_rate(publ
 select is(array_agg(proname::text order by proname::text), array['add_purchase', 'archive_material', 'archive_product',
   'cancel_purchase', 'cancel_stock_out', 'correct_purchase', 'correct_stock_out', 'create_product', 'find_cost_rises',
   'find_exchange_rates', 'find_material_movements', 'find_materials', 'find_price_history', 'find_products', 'find_purchase',
-  'find_suppliers', 'restore_material', 'restore_product', 'take_out_stock', 'undo_purchase', 'undo_stock_out',
+  'find_saved_changes', 'find_suppliers', 'restore_material', 'restore_product', 'take_out_stock', 'undo_purchase', 'undo_stock_out',
   'update_material', 'update_product'], 'only the public operations of inventory and products are callable')
 from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('authenticated', oid, 'execute')
   and proname not in ('create_business', 'cancel_invitation', 'find_received_invitations', 'accept_invitation',
