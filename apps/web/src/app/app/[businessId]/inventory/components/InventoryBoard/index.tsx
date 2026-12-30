@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { money } from "@/lib/amounts";
 import { Notices } from "../../../components/Notices";
 import { PageTitle } from "../../../components/PageTitle";
+import { RetiredLink } from "../../../components/RetiredLink";
 import { SearchField } from "../../../components/SearchField";
 import { useSearch } from "../../../components/SearchField/useSearch";
 import { InventoryTable } from "../InventoryTable";
@@ -17,6 +18,7 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
   const href = `/app/${businessId}/inventory`;
   const total = active.reduce((sum, { stockValue }) => sum + Number(stockValue), 0);
   const isEmpty = active.length === 0;
+  const hasRetired = active.length < materials.length;
 
   return (
     <>
@@ -72,6 +74,7 @@ export function InventoryBoard({ businessId, materials, suppliers }: InventoryBo
           </div>
         </>
       )}
+      {hasRetired && <RetiredLink href={`${href}/archived`}>Ver los que ya no usas</RetiredLink>}
     </>
   );
 }
