@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InlineMessage } from "@/components/InlineMessage";
+import { useBones } from "@/components/Loading/useBones";
 import { listRow } from "@/components/Table/cell";
 import type { ActionResult } from "@/lib/attempt";
 import { outdatedMessage } from "../../notice";
@@ -31,6 +32,7 @@ type RetiredListProps = {
 };
 
 export function RetiredList({ businessId, home, title, kind, words, items, restore }: RetiredListProps) {
+  const bones = useBones();
   const goTo = useLeave();
   const { found, ...search } = useSearch(items);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -54,7 +56,7 @@ export function RetiredList({ businessId, home, title, kind, words, items, resto
       <div className="pb-10 lg:max-w-160 lg:pb-0">
         <SearchField {...search} label={words.search} none={words.none} />
         {found.length > 0 && (
-          <ul className="rounded-sm bg-surface-subtle p-2 forced-colors:border">
+          <ul {...bones} className="rounded-sm bg-surface-subtle p-2 forced-colors:border">
             {found.map((item) => (
               <li
                 key={item.id}

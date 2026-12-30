@@ -4,6 +4,7 @@ import { venezuelaDay } from "@/lib/days";
 import { readOwner } from "../../../readOwner";
 import { SupplierBoard } from "../../components/SupplierBoard";
 import { readPrices, readSuppliers } from "../../readInventory";
+import { Remember } from "../../../components/Remember";
 
 export const metadata: Metadata = { title: "Proveedor · Bloque" };
 
@@ -15,13 +16,18 @@ export default async function SupplierPage({
   const supplier = (await readSuppliers(businessId)).find(({ id }) => id === supplierId);
   if (!supplier) notFound();
 
+  const page = {
+    businessId,
+    home,
+    supplier,
+    prices: await readPrices(businessId, { supplierId }),
+    today: venezuelaDay(new Date()),
+  };
+
   return (
-    <SupplierBoard
-      businessId={businessId}
-      home={home}
-      supplier={supplier}
-      prices={await readPrices(businessId, { supplierId })}
-      today={venezuelaDay(new Date())}
-    />
+    <>
+      <Remember page={page} />
+      <SupplierBoard {...page} />
+    </>
   );
 }

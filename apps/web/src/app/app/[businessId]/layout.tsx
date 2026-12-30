@@ -1,17 +1,20 @@
 import { cookies } from "next/headers";
 import { Logo } from "@/components/Logo";
+import { firstNameOf } from "@/lib/shortName";
 import { AccountMenu } from "./components/AccountMenu";
 import { AppNavigation } from "./components/AppNavigation";
 import { NoticeProvider } from "./components/NoticeProvider";
 import { OutboxProvider } from "./components/OutboxProvider";
+import { ViewerProvider } from "./components/ViewerProvider";
 import { Workspace } from "./components/Workspace";
 import { readMembership } from "./membership";
+import { toView, viewCookie } from "./products/productsView";
 import { unsentCookie } from "./outbox/unsentCookie";
 
 export default async function BusinessLayout({ children, params }: LayoutProps<"/app/[businessId]">) {
   const { businessId } = await params;
   const { userId, email, profile, business } = await readMembership(businessId);
-  const mayHaveUnsent = (await cookies()).has(unsentCookie);
+  const saved = await cookies();
 
   const header = (
     <>
@@ -33,10 +36,17 @@ export default async function BusinessLayout({ children, params }: LayoutProps<"
       key={`${userId}:${business.id}`}
       businessId={business.id}
       userId={userId}
-      mayHaveUnsent={mayHaveUnsent}
+      mayHaveUnsent={saved.has(unsentCookie)}
     >
       <NoticeProvider>
-        <Workspace header={header}>{children}</Workspace>
+        <ViewerProvider
+          firstName={firstNameOf(profile.firstName)}
+          businessName={business.name}
+          role={business.role}
+          view={toView(saved.get(viewCookie)?.value)}
+        >
+          <Workspace header={header}>{children}</Workspace>
+        </ViewerProvider>
       </NoticeProvider>
     </OutboxProvider>
   );

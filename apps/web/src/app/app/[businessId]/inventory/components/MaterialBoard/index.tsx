@@ -2,6 +2,7 @@
 
 import type { Movement, PriceRecord, Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
+import { useBones } from "@/components/Loading/useBones";
 import { Summary } from "@/components/Summary";
 import { BottomBar } from "../../../components/BottomBar";
 import { InnerView } from "../../../components/InnerView";
@@ -30,6 +31,7 @@ type MaterialBoardProps = {
 
 export function MaterialBoard(props: MaterialBoardProps) {
   const { businessId, home, stock, movements, prices, suppliers, today } = props;
+  const bones = useBones();
   const { isCounting } = useOutbox();
   const material = useStock(stock)[0]!;
   const note = costNote(material);
@@ -54,7 +56,7 @@ export function MaterialBoard(props: MaterialBoardProps) {
             <div className="rounded-sm bg-surface-subtle px-4 py-6 lg:p-0">
               <div className={isCounting ? "invisible" : ""}>
                 <Summary rows={materialFacts(material, suppliers)} />
-                {note && <p className="mt-5 text-sm/5 text-content-muted">{note}</p>}
+                {note && <p {...bones} className="mt-5 text-sm/5 text-content-muted">{note}</p>}
               </div>
             </div>
             <ButtonLink variant="secondary" size="md" href={edit} className="mt-4 w-full lg:hidden">

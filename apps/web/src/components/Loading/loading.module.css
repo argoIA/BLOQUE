@@ -1,0 +1,56 @@
+.loading [data-bones]:not(dl, ul, div, section),
+.loading [data-bones] :not(thead *, tfoot th, tfoot th *, dt, dt *) {
+  color: transparent;
+}
+
+.loading [data-bones]:not(dl, ul, div, section),
+.loading [data-bones] :is(span, strong, p, dd, h2, h3, td, th, a, button, label):not(thead *, tfoot th, tfoot th *, dt *) {
+  text-decoration: line-through 0.75rem var(--color-line);
+}
+
+.loading h1[data-bones] {
+  text-decoration-thickness: 1.25rem;
+}
+
+.loading [data-bones] :is(a, button) {
+  background-color: var(--color-surface);
+}
+
+.loading :is(input, select, textarea):not([type="radio"], [type="checkbox"]) {
+  background-color: var(--color-surface-muted);
+  color: transparent;
+}
+
+.loading :is(input, textarea)::placeholder {
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading [data-bones]:not(dl, ul, div, section),
+  .loading [data-bones] :is(span, strong, p, dd, h2, h3, td, th, a, button, label):not(thead *, tfoot th, tfoot th *, dt *) {
+    animation: breathe 1.8s ease-in-out infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .loading [data-bones],
+  .loading [data-bones] :not(thead *, tfoot th, tfoot th *, dt, dt *) {
+    forced-color-adjust: none;
+    border-color: GrayText;
+    background-color: Canvas;
+    text-decoration-color: GrayText;
+    animation: none;
+  }
+
+  .loading :is(input, select, textarea) {
+    forced-color-adjust: none;
+    border-color: GrayText;
+    background-color: Canvas;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    text-decoration-color: var(--color-surface-muted);
+  }
+}

@@ -5,6 +5,7 @@ import { readOwner } from "../../../readOwner";
 import { PurchaseFix } from "../../components/PurchaseFix";
 import { offersWithout } from "../../priceNote";
 import { readMaterials, readPrices, readPurchase } from "../../readInventory";
+import { Remember } from "../../../components/Remember";
 
 export const metadata: Metadata = { title: "Corregir compra · Bloque" };
 
@@ -29,15 +30,20 @@ export default async function PurchasePage({
   const back = origin ? `${home}/${origin.id}` : isFromSupplier ? supplierPage : home;
   if (purchase.status === "cancelled") redirect(back);
 
+  const page = {
+    businessId,
+    back,
+    leaveTo: isFromSupplier && isOnlyPurchase ? home : back,
+    purchase,
+    origin: origin && { id: origin.id, measure: origin.measure },
+    offers: offersWithout(purchaseId, prices),
+    today: venezuelaDay(new Date()),
+  };
+
   return (
-    <PurchaseFix
-      businessId={businessId}
-      back={back}
-      leaveTo={isFromSupplier && isOnlyPurchase ? home : back}
-      purchase={purchase}
-      origin={origin && { id: origin.id, measure: origin.measure }}
-      offers={offersWithout(purchaseId, prices)}
-      today={venezuelaDay(new Date())}
-    />
+    <>
+      <Remember page={page} />
+      <PurchaseFix {...page} />
+    </>
   );
 }

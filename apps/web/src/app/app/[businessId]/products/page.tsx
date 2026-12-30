@@ -12,7 +12,15 @@ export const metadata: Metadata = { title: "Productos · Bloque" };
 
 export default async function ProductsPage({ params }: PageProps<"/app/[businessId]/products">) {
   const { business } = await readMembership((await params).businessId);
-  if (business.role === "seller") return <SellerProducts {...await readSellerProducts(business.id)} />;
+  if (business.role === "seller") {
+    const page = await readSellerProducts(business.id);
+    return (
+      <>
+        <Remember page={page} />
+        <SellerProducts {...page} />
+      </>
+    );
+  }
 
   const [products, stock, saved] = await Promise.all([
     readProducts(business.id),

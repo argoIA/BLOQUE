@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useBones } from "@/components/Loading/useBones";
 import { endAligned } from "./cell";
 import styles from "./table.module.css";
 
@@ -9,7 +12,7 @@ const aligned = { start: "text-left", end: endAligned, right: "text-right" };
 
 export function Table({ label, columns, footer, children }: TableProps) {
   return (
-    <div className={`rounded-sm bg-surface-subtle px-2 pb-2 ${styles.surface}`}>
+    <div {...useBones()} className={`rounded-sm bg-surface-subtle px-2 pb-2 ${styles.surface}`}>
       <table aria-label={label} className={`w-full table-fixed ${styles.table}`}>
         <thead>
           <tr>

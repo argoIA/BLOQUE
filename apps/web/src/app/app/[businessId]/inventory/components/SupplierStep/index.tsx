@@ -1,6 +1,7 @@
 import type { Supplier } from "@bloque/api/types";
 import { useState, type SubmitEvent } from "react";
 import { Button } from "@/components/Button";
+import { useBones } from "@/components/Loading/useBones";
 import { listCard } from "@/components/Table/cell";
 import { TextField } from "@/components/TextField";
 import { listed, lowerFirst } from "@/lib/text";
@@ -12,6 +13,7 @@ type SupplierStepProps = { back: string; suppliers: Supplier[]; typed: string; o
 const card = `flex w-full cursor-pointer items-center justify-between gap-4 bg-surface text-left text-base/6 hover:bg-surface-muted active:bg-line ${listCard}`;
 
 export function SupplierStep({ back, suppliers, typed, onPick }: SupplierStepProps) {
+  const bones = useBones();
   const [name, setName] = useState(typed);
   const [error, setError] = useState<string>();
 
@@ -30,7 +32,7 @@ export function SupplierStep({ back, suppliers, typed, onPick }: SupplierStepPro
     >
       <form noValidate onSubmit={handleSubmit} className="flex grow flex-col">
         <div className="flex flex-col gap-7 pb-10 lg:max-w-100 lg:pb-0">
-          <ul className="flex flex-col gap-4">
+          <ul {...bones} className="flex flex-col gap-4">
             {suppliers.map((supplier) => (
               <li key={supplier.id}>
                 <button type="button" onClick={() => onPick(supplier.name)} className={card}>

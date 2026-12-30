@@ -1,7 +1,8 @@
 "use client";
 
 import type { Supplier } from "@bloque/api/types";
-import { InnerLoading } from "../../../components/InnerLoading";
+import { Loading } from "@/components/Loading";
+import { useInBrowser } from "@/lib/useInBrowser";
 import type { StockData } from "../../../outbox/projected";
 import { useFix } from "../../../outbox/useFix";
 import { useOutbox } from "../../../outbox/useOutbox";
@@ -14,17 +15,21 @@ export function LoadBoard({ stock, suppliers, today }: LoadBoardProps) {
   const { businessId, userId, items } = useOutbox();
   const materials = useStock(stock);
   const { fix } = useFix("purchase");
-  if (!items) return <InnerLoading />;
+
+  const isInBrowser = useInBrowser();
 
   const key = `load:${userId}:${businessId}`;
-  return (
+  const flow = (
     <LoadFlow
+      key={String(isInBrowser)}
       businessId={businessId}
-      draftKey={fix ? `${key}:${fix.id}` : key}
+      draftKey={!isInBrowser ? "" : fix ? `${key}:${fix.id}` : key}
       start={fix?.draft}
       materials={materials}
       suppliers={suppliers}
       today={today}
     />
   );
+
+  return items ? flow : <Loading>{flow}</Loading>;
 }

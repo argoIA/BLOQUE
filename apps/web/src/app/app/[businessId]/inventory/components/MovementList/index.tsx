@@ -1,5 +1,6 @@
 import type { Material, Movement, PriceRecord } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
+import { useBones } from "@/components/Loading/useBones";
 import { PriceChange } from "@/components/PriceChange";
 import { listRow } from "@/components/Table/cell";
 import { SectionTitle } from "../../../components/SectionTitle";
@@ -15,10 +16,11 @@ type MovementListProps = {
 };
 
 export function MovementList({ home, material: { id, measure }, movements, prices, today }: MovementListProps) {
+  const bones = useBones();
   return (
     <section>
       <SectionTitle>Movimientos</SectionTitle>
-      <ul className="mt-4 rounded-sm bg-surface-subtle p-2 forced-colors:border">
+      <ul {...bones} className="mt-4 rounded-sm bg-surface-subtle p-2 forced-colors:border">
         {movements.map((movement) => {
           const isCancelled = movement.status === "cancelled";
           const crossed = isCancelled ? "text-content-muted line-through" : "";

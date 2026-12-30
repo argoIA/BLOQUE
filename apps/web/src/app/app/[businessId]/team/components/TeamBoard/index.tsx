@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/Button";
+import { bonesIf, useIsLoading } from "@/components/Loading/useBones";
 import { PageTitle } from "../../../components/PageTitle";
 import type { MemberAction } from "../../memberActions";
 import { cancelledNotice, outdatedNotice, sentNotice } from "../../notices";
@@ -33,6 +34,7 @@ type View =
   | { name: "left" };
 
 export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
+  const isLoading = useIsLoading();
   const router = useRouter();
   const [view, setView] = useState<View | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -63,13 +65,18 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-6">
         <PageTitle>Equipo</PageTitle>
         {owner && (
-          <Button icon="plus" onClick={() => open({ name: "invite", returning: false })} className="lg:w-auto lg:px-7">
+          <Button
+            icon="plus"
+            inert={isLoading}
+            onClick={() => open({ name: "invite", returning: false })}
+            className="lg:w-auto lg:px-7"
+          >
             Invitar miembros
           </Button>
         )}
       </div>
       {notice && <TeamNotice notice={notice} />}
-      <Section title={`Miembros (${members.length})`} className="mt-8 lg:mt-10">
+      <Section title="Miembros" count={members.length} className="mt-8 lg:mt-10">
         <MemberTable members={members} onManage={owner ? (member) => open({ name: "manage", member }) : undefined} />
         {owner && members.length === 1 && invitations.length === 0 && (
           <div className="mt-6 rounded-sm bg-surface-muted p-6">
@@ -83,7 +90,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
         )}
       </Section>
       {owner && invitations.length > 0 && (
-        <Section title={`Invitaciones pendientes (${invitations.length})`} className="mt-10 lg:mt-12">
+        <Section title="Invitaciones pendientes" count={invitations.length} className="mt-10 lg:mt-12">
           <PendingTable
             invitations={invitations}
             onResend={({ email, role }) =>
@@ -154,12 +161,14 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
   );
 }
 
-type SectionProps = { title: string; className: string; children: ReactNode };
+type SectionProps = { title: string; count: number; className: string; children: ReactNode };
 
-function Section({ title, className, children }: SectionProps) {
+function Section({ title, count, className, children }: SectionProps) {
   return (
     <section className={className}>
-      <h2 className="font-display text-[1.375rem]/7 font-semibold tracking-[-0.012em] [font-stretch:106%]">{title}</h2>
+      <h2 className="font-display text-[1.375rem]/7 font-semibold tracking-[-0.012em] [font-stretch:106%]">
+        {title} <span {...bonesIf(useIsLoading())}>({count})</span>
+      </h2>
       <div className="mt-4">{children}</div>
     </section>
   );

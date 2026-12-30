@@ -10,6 +10,7 @@ import { EmailTextPreview } from "./components/EmailTextPreview";
 import { IconPreview } from "./components/IconPreview";
 import { IconButtonPreview } from "./components/IconButtonPreview";
 import { InlineMessagePreview } from "./components/InlineMessagePreview";
+import { LoadingPreview } from "./components/LoadingPreview";
 import { NavigationPreview } from "./components/NavigationPreview";
 import { OptionGroupPreview } from "./components/OptionGroupPreview";
 import { OtpInputPreview } from "./components/OtpInputPreview";
@@ -17,7 +18,6 @@ import { PriceChangePreview } from "./components/PriceChangePreview";
 import { SelectPreview } from "./components/SelectPreview";
 import { SelectFieldPreview } from "./components/SelectFieldPreview";
 import { SeparatorPreview } from "./components/SeparatorPreview";
-import { SkeletonPreview } from "./components/SkeletonPreview";
 import { SummaryPreview } from "./components/SummaryPreview";
 import { TablePreview } from "./components/TablePreview";
 import { TextFieldPreview } from "./components/TextFieldPreview";
@@ -36,6 +36,7 @@ export const previews = {
   Icon: IconPreview,
   IconButton: IconButtonPreview,
   InlineMessage: InlineMessagePreview,
+  Loading: LoadingPreview,
   Navigation: NavigationPreview,
   OptionGroup: OptionGroupPreview,
   OtpInput: OtpInputPreview,
@@ -43,7 +44,6 @@ export const previews = {
   Select: SelectPreview,
   SelectField: SelectFieldPreview,
   Separator: SeparatorPreview,
-  Skeleton: SkeletonPreview,
   Summary: SummaryPreview,
   Table: TablePreview,
   TextField: TextFieldPreview,

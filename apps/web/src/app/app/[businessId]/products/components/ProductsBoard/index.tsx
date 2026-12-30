@@ -3,6 +3,7 @@
 import type { Product } from "@bloque/api/types";
 import { useState } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
+import { useIsLoading } from "@/components/Loading/useBones";
 import { type View, ViewSwitch } from "@/components/ViewSwitch";
 import { EmptyState } from "../../../components/EmptyState";
 import { LastSeen } from "../../../components/LastSeen";
@@ -39,6 +40,7 @@ const views: View<ProductsView>[] = [
 ];
 
 export function ProductsBoard({ businessId, products, stock, at, initialView }: ProductsBoardProps) {
+  const isLoading = useIsLoading();
   const { isCounting } = useOutbox();
   const materials = useStock(stock);
   const hasMaterials = materials.some(({ status }) => status === "active");
@@ -91,7 +93,7 @@ export function ProductsBoard({ businessId, products, stock, at, initialView }: 
       {!isEmpty && (
         <>
           <div className="mt-6 lg:hidden">{create}</div>
-          <div className="mt-8 hidden lg:block">
+          <div inert={isLoading} className="mt-8 hidden lg:block">
             <p aria-hidden className="mb-2 text-[15px]/5 font-medium">
               Vista:
             </p>

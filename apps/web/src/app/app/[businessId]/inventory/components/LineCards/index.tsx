@@ -1,5 +1,6 @@
 import { CellField } from "@/components/CellField";
 import { IconButton } from "@/components/IconButton";
+import { useBones } from "@/components/Loading/useBones";
 import { PriceChange } from "@/components/PriceChange";
 import { listRow } from "@/components/Table/cell";
 import { signs } from "@/lib/amounts";
@@ -8,8 +9,11 @@ import { lineFields, type LineListProps } from "../../lineFields";
 import { describeLine } from "../../packaging";
 
 export function LineCards({ load, costOf, errors, editsContent = false, onChange, onRemove }: LineListProps) {
+  const bones = useBones();
+
   return (
     <ul
+      {...bones}
       aria-label="Insumos de esta compra"
       className="rounded-sm bg-surface-subtle px-2 py-2 tabular-nums min-[87.5rem]:hidden forced-colors:border"
     >

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { InnerLoading } from "../../../components/InnerLoading";
+import { Loading } from "@/components/Loading";
 import { NothingToUse } from "../../../components/NothingToUse";
 import type { StockData } from "../../../outbox/projected";
 import { useFix } from "../../../outbox/useFix";
@@ -17,7 +17,6 @@ export function NewStockOut({ stock, today }: NewStockOutProps) {
   const materials = useStock(stock);
   const { fix } = useFix("stock-out");
   const asked = useSearchParams().get("material");
-  if (!items) return <InnerLoading />;
 
   const home = `/app/${businessId}/inventory`;
   const active = materials.filter(({ status }) => status === "active");
@@ -28,7 +27,7 @@ export function NewStockOut({ stock, today }: NewStockOutProps) {
 
   const from = active.find(({ id }) => id === asked);
   const only = active.length === 1 ? active[0] : undefined;
-  return (
+  const form = (
     <StockOutForm
       home={home}
       back={from ? `${home}/${from.id}` : home}
@@ -38,4 +37,6 @@ export function NewStockOut({ stock, today }: NewStockOutProps) {
       today={fix?.content.takenOn ?? today}
     />
   );
+
+  return items ? form : <Loading>{form}</Loading>;
 }

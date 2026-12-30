@@ -1,6 +1,7 @@
 import type { Material, Supplier } from "@bloque/api/types";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { useIsLoading } from "@/components/Loading/useBones";
 import { readDraft, removeDraft, saveDraft } from "@/lib/drafts";
 import { sameName } from "@/lib/text";
 import { useLeave } from "../../../useLeave";
@@ -21,6 +22,7 @@ type Shelf = { materials: Material[]; suppliers: Supplier[]; today: string };
 type LoadFlowProps = Shelf & { businessId: string; draftKey: string; start?: Load };
 
 export function LoadFlow({ businessId, draftKey, start, materials, suppliers, today }: LoadFlowProps) {
+  const isLoading = useIsLoading();
   const goTo = useLeave();
   const home = `/app/${businessId}/inventory`;
   const { load, rate, known, hasConverted, setLoad, pay, forgetConversion } = useLoad(() =>
@@ -30,13 +32,7 @@ export function LoadFlow({ businessId, draftKey, start, materials, suppliers, to
   const [removed, setRemoved] = useState<{ line: Line; index: number } | null>(null);
   const [asking, setAsking] = useState<Asking | null>(null);
   const isDone = useRef(false);
-  const { isSaving, send } = useSendLoad({
-    businessId,
-    rate,
-    suppliers,
-    onSaved: finish,
-    onProblem: show,
-  });
+  const { isSaving, send } = useSendLoad({ businessId, rate, suppliers, onSaved: finish, onProblem: show });
   const { step, go } = useStep(
     () => (load.lines.length > 0 ? "lines" : suppliers.length > 0 && isEntryBlank(load.entry) ? "supplier" : "entry"),
     load.lines.length > 0 || removed !== null,
@@ -50,10 +46,10 @@ export function LoadFlow({ businessId, draftKey, start, materials, suppliers, to
   };
 
   useEffect(() => {
-    if (isDone.current) return;
+    if (isDone.current || isLoading) return;
     if (isStarted(load)) saveDraft(draftKey, load);
     else removeDraft(draftKey);
-  }, [draftKey, load]);
+  }, [draftKey, load, isLoading]);
 
   function finish() {
     isDone.current = true;

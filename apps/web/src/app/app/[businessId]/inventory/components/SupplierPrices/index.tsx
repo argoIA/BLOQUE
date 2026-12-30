@@ -1,5 +1,6 @@
 import type { PriceRecord } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
+import { useBones } from "@/components/Loading/useBones";
 import { PriceChange } from "@/components/PriceChange";
 import { listCard } from "@/components/Table/cell";
 import { perMeasure } from "@/lib/amounts";
@@ -8,6 +9,7 @@ import { SectionTitle } from "../../../components/SectionTitle";
 import { changeOf } from "../../priceNote";
 
 export function SupplierPrices({ home, prices, today }: { home: string; prices: PriceRecord[]; today: string }) {
+  const bones = useBones();
   const latest = prices.filter(({ isLatest }) => isLatest).sort((a, b) => Number(a.unitCost) - Number(b.unitCost));
   if (latest.length === 0) return null;
 
@@ -15,7 +17,7 @@ export function SupplierPrices({ home, prices, today }: { home: string; prices: 
     <section>
       <SectionTitle>Último precio de cada proveedor</SectionTitle>
       {latest.length > 1 && <p className="mt-1 text-sm/5 text-content-muted">Del más barato al más caro.</p>}
-      <ul className="mt-4 flex flex-col gap-4">
+      <ul {...bones} className="mt-4 flex flex-col gap-4">
         {latest.map((price) => {
           const change = changeOf(price);
 

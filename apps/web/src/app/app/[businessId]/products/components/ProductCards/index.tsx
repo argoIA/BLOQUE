@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { Lines } from "@/components/Lines";
+import { useBones } from "@/components/Loading/useBones";
 import { LowStock } from "../../../components/LowStock";
 import { productFacts } from "../../productFacts";
 import type { StockedProduct } from "../../stockedProducts";
@@ -9,8 +10,9 @@ const term = "mb-2 text-sm/5 text-content-muted";
 const amount = "text-lg/[26px] font-semibold";
 
 export function ProductCards({ href, products }: { href: string; products: StockedProduct[] }) {
+  const bones = useBones();
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-6">
+    <ul {...bones} className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18.75rem),1fr))] gap-6">
       {products.map((product) => {
         const { materials, suppliers, cost, price, gain } = productFacts(product);
 

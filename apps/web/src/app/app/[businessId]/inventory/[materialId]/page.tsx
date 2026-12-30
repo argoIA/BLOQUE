@@ -4,6 +4,7 @@ import { venezuelaDay } from "@/lib/days";
 import { readOwner } from "../../readOwner";
 import { MaterialBoard } from "../components/MaterialBoard";
 import { readMovements, readPrices, readStockData, readSuppliers } from "../readInventory";
+import { Remember } from "../../components/Remember";
 
 export const metadata: Metadata = { title: "Insumo · Bloque" };
 
@@ -21,15 +22,20 @@ export default async function MaterialPage({ params }: PageProps<"/app/[business
     readSuppliers(businessId),
   ]);
 
+  const page = {
+    businessId,
+    home,
+    stock: { ...stock, materials: [material] },
+    movements,
+    prices,
+    suppliers,
+    today: venezuelaDay(new Date()),
+  };
+
   return (
-    <MaterialBoard
-      businessId={businessId}
-      home={home}
-      stock={{ ...stock, materials: [material] }}
-      movements={movements}
-      prices={prices}
-      suppliers={suppliers}
-      today={venezuelaDay(new Date())}
-    />
+    <>
+      <Remember page={page} />
+      <MaterialBoard {...page} />
+    </>
   );
 }

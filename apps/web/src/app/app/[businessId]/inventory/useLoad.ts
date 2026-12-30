@@ -1,5 +1,6 @@
 import type { ExchangeRate } from "@bloque/api/types";
 import { useEffect, useEffectEvent, useState } from "react";
+import { useIsLoading } from "@/components/Loading/useBones";
 import { isDay } from "@/lib/days";
 import { readRates } from "./actions";
 import { applyRates, changePayment } from "./changeLoad";
@@ -12,9 +13,10 @@ type LoadState = { load: Load; known: RatesByDay; hasConverted: boolean };
 const hasPrice = ({ lines, entry }: Load) => [...lines, entry].some(({ price }) => price.trim() !== "");
 
 export function useLoad(initial: () => Load, paid: RatesByDay = {}) {
+  const isLoading = useIsLoading();
   const [state, setState] = useState<LoadState>(() => ({
     load: initial(),
-    known: { ...recallRates(), ...paid },
+    known: isLoading ? paid : { ...recallRates(), ...paid },
     hasConverted: false,
   }));
   const { load, known, hasConverted } = state;
@@ -29,7 +31,7 @@ export function useLoad(initial: () => Load, paid: RatesByDay = {}) {
   });
 
   useEffect(() => {
-    if (!isDay(day)) return;
+    if (isLoading || !isDay(day)) return;
     let isCurrent = true;
     readRates(day)
       .then((result) => (result.status === "done" ? result.value : null))
@@ -38,7 +40,7 @@ export function useLoad(initial: () => Load, paid: RatesByDay = {}) {
     return () => {
       isCurrent = false;
     };
-  }, [day]);
+  }, [day, isLoading]);
 
   return {
     load,

@@ -6,6 +6,7 @@ import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InlineMessage } from "@/components/InlineMessage";
 import { Lines } from "@/components/Lines";
+import { useIsLoading } from "@/components/Loading/useBones";
 import { venezuelaDay } from "@/lib/days";
 import type { OutboxItem } from "../../outbox/item";
 import { useOutbox } from "../../outbox/useOutbox";
@@ -14,12 +15,13 @@ import { ConfirmDialog } from "../ConfirmDialog";
 
 export function Outbox() {
   const { businessId, items, news, hasJustKept, settle, isOffline, discard } = useOutbox();
+  const isLoading = useIsLoading();
   const [leaving, setLeaving] = useState<OutboxItem | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const today = venezuelaDay(new Date());
   const refused = (items ?? []).filter(({ refusal }) => refusal !== null);
   const waiting = (items ?? []).length - refused.length;
-  const isReady = hasJustKept && waiting > 0;
+  const isReady = hasJustKept && waiting > 0 && !isLoading;
 
   useEffect(() => {
     if (!isReady) return;

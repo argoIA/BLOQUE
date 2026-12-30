@@ -1,5 +1,8 @@
+"use client";
+
 import type { PriceRecord, Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
+import { useBones } from "@/components/Loading/useBones";
 import { PriceChange } from "@/components/PriceChange";
 import { listCard } from "@/components/Table/cell";
 import { dayName } from "@/lib/days";
@@ -10,10 +13,11 @@ import { risesOf, risesText } from "../../supplierPrices";
 type SupplierListProps = { home: string; suppliers: Supplier[]; prices: PriceRecord[]; today: string };
 
 export function SupplierList({ home, suppliers, prices, today }: SupplierListProps) {
+  const bones = useBones();
   return (
     <InnerView title="Proveedores" subtitle="Toca uno para ver cómo cambian sus precios." back={home}>
       <div className="pb-10 lg:max-w-160 lg:pb-0">
-        <ul className="flex flex-col gap-4">
+        <ul {...bones} className="flex flex-col gap-4">
           {suppliers.map(({ id, name, lastPurchasedOn }) => {
             const rises = risesOf(prices.filter(({ supplierId }) => supplierId === id));
 

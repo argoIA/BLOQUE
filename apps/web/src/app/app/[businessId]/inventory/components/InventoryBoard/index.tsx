@@ -2,6 +2,7 @@
 
 import type { Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
+import { useBones } from "@/components/Loading/useBones";
 import { money } from "@/lib/amounts";
 import { EmptyState } from "../../../components/EmptyState";
 import { LastSeen } from "../../../components/LastSeen";
@@ -19,6 +20,7 @@ import { InventoryTable } from "../InventoryTable";
 type InventoryBoardProps = { businessId: string; stock: StockData; suppliers: Supplier[] };
 
 export function InventoryBoard({ businessId, stock, suppliers }: InventoryBoardProps) {
+  const bones = useBones();
   const { isCounting } = useOutbox();
   const materials = useStock(stock);
   const active = materials.filter(({ status }) => status === "active");
@@ -53,7 +55,14 @@ export function InventoryBoard({ businessId, stock, suppliers }: InventoryBoardP
       </p>
       {!isEmpty && (
         <p className="mt-2 text-base/6 text-content-muted lg:hidden">
-          Tienes <strong className={`font-semibold text-content tabular-nums ${isCounting ? "invisible" : ""}`}>{money(total)}</strong> en mercancía.
+          Tienes{" "}
+          <strong
+            {...bones}
+            className={`font-semibold text-content tabular-nums ${isCounting ? "invisible" : ""}`}
+          >
+            {money(total)}
+          </strong>{" "}
+          en mercancía.
         </p>
       )}
       <LastSeen at={stock.at} />

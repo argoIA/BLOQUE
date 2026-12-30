@@ -4,6 +4,7 @@ import { readMaterials } from "../../inventory/readInventory";
 import { readOwner } from "../../readOwner";
 import { ProductForm } from "../components/ProductForm";
 import { readProducts } from "../readProducts";
+import { Remember } from "../../components/Remember";
 
 export const metadata: Metadata = { title: "Editar producto · Bloque" };
 
@@ -19,13 +20,18 @@ export default async function ProductPage({
   if (product.status === "archived") redirect(`${home}/archived`);
   const previousCost = Number(was);
 
+  const page = {
+    businessId,
+    home,
+    materials: materials.filter(({ status }) => status === "active"),
+    product,
+    previousCost: previousCost > 0 ? previousCost : null,
+  };
+
   return (
-    <ProductForm
-      businessId={businessId}
-      home={home}
-      materials={materials.filter(({ status }) => status === "active")}
-      product={product}
-      previousCost={previousCost > 0 ? previousCost : null}
-    />
+    <>
+      <Remember page={page} />
+      <ProductForm {...page} />
+    </>
   );
 }

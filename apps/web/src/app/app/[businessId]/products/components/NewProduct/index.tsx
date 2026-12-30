@@ -1,6 +1,6 @@
 "use client";
 
-import { InnerLoading } from "../../../components/InnerLoading";
+import { Loading } from "@/components/Loading";
 import { NothingToUse } from "../../../components/NothingToUse";
 import type { StockData } from "../../../outbox/projected";
 import { useFix } from "../../../outbox/useFix";
@@ -12,7 +12,6 @@ export function NewProduct({ stock }: { stock: StockData }) {
   const { businessId, items } = useOutbox();
   const materials = useStock(stock);
   const { fix } = useFix("product");
-  if (!items) return <InnerLoading />;
 
   const home = `/app/${businessId}/products`;
   const active = materials.filter(({ status }) => status === "active");
@@ -21,7 +20,7 @@ export function NewProduct({ stock }: { stock: StockData }) {
     return <NothingToUse title="Nuevo producto" back={home} text={text} load={`/app/${businessId}/inventory/new`} />;
   }
 
-  return (
+  const form = (
     <ProductForm
       businessId={businessId}
       home={home}
@@ -31,4 +30,6 @@ export function NewProduct({ stock }: { stock: StockData }) {
       fix={fix ?? undefined}
     />
   );
+
+  return items ? form : <Loading>{form}</Loading>;
 }

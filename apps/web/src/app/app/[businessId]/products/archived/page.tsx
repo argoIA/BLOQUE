@@ -4,6 +4,7 @@ import { RetiredList } from "../../components/RetiredList";
 import { readOwner } from "../../readOwner";
 import { changeProductStatus } from "../productActions";
 import { readProducts } from "../readProducts";
+import { retiredWords } from "../retiredWords";
 
 export const metadata: Metadata = { title: "Productos que ya no vendes · Bloque" };
 
@@ -16,13 +17,7 @@ export default async function ArchivedPage({ params }: PageProps<"/app/[business
     <RetiredList
       businessId={businessId}
       home={home}
-      title="Productos que ya no vendes"
-      kind="product-status"
-      words={{
-        search: "Buscar producto",
-        none: "No hay ningún producto con ese nombre.",
-        blocked: "Ya no usas uno de sus insumos. Recupéralo primero en Inventario.",
-      }}
+      {...retiredWords}
       items={items.map(({ id, name, version }) => ({ id, name, version }))}
       restore={changeProductStatus}
     />

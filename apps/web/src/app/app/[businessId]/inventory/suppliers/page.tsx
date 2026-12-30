@@ -4,6 +4,7 @@ import { venezuelaDay } from "@/lib/days";
 import { readOwner } from "../../readOwner";
 import { SupplierList } from "../components/SupplierList";
 import { readPrices, readSuppliers } from "../readInventory";
+import { Remember } from "../../components/Remember";
 
 export const metadata: Metadata = { title: "Proveedores · Bloque" };
 
@@ -12,5 +13,17 @@ export default async function SuppliersPage({ params }: PageProps<"/app/[busines
   const [suppliers, prices] = await Promise.all([readSuppliers(businessId), readPrices(businessId)]);
   if (suppliers.length === 0) redirect(home);
 
-  return <SupplierList home={home} suppliers={suppliers} prices={prices} today={venezuelaDay(new Date())} />;
+  const page = {
+    home,
+    suppliers,
+    prices,
+    today: venezuelaDay(new Date()),
+  };
+
+  return (
+    <>
+      <Remember page={page} />
+      <SupplierList {...page} />
+    </>
+  );
 }

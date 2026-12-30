@@ -1,4 +1,7 @@
+"use client";
+
 import { ButtonLink } from "@/components/ButtonLink";
+import { useBones } from "@/components/Loading/useBones";
 import { PriceChange } from "@/components/PriceChange";
 import { listRow } from "@/components/Table/cell";
 import { perMeasure } from "@/lib/amounts";
@@ -15,10 +18,11 @@ type PriceHistoryProps = {
 };
 
 export function PriceHistory({ home, supplierId, history, today }: PriceHistoryProps) {
+  const bones = useBones();
   const { name, measure, unitCost, since, records } = history;
 
   return (
-    <section className="rounded-sm bg-surface-subtle p-2 forced-colors:border">
+    <section {...bones} className="rounded-sm bg-surface-subtle p-2 forced-colors:border">
       <div className="px-3 pt-6 pb-6 text-lg/[26px] font-semibold">
         <div className="flex justify-between gap-4">
           <h2 className="min-w-0 wrap-anywhere">{name}</h2>

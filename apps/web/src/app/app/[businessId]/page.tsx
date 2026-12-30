@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { firstNameOf } from "@/lib/shortName";
-import { HomeClear } from "./components/HomeClear";
-import { HomeList } from "./components/HomeList";
-import { Outbox } from "./components/Outbox";
-import { PageTitle } from "./components/PageTitle";
+import { HomeBoard } from "./components/HomeBoard";
+import { Remember } from "./components/Remember";
 import { homeForOwner, homeForSeller } from "./home";
 import { readMaterials } from "./inventory/readInventory";
 import { readMembership } from "./membership";
@@ -25,11 +23,12 @@ export default async function HomePage({ params }: PageProps<"/app/[businessId]"
   const { profile, business } = await readMembership((await params).businessId);
   const home = business.role === "owner" ? await readHome(business.id) : homeForSeller(business.name);
 
+  const page = { businessId: business.id, firstName: firstNameOf(profile.firstName), home };
+
   return (
     <>
-      <PageTitle>Hola, {firstNameOf(profile.firstName)}</PageTitle>
-      <Outbox />
-      {"items" in home ? <HomeList {...home} base={`/app/${business.id}`} /> : <HomeClear {...home} />}
+      <Remember page={page} />
+      <HomeBoard {...page} />
     </>
   );
 }

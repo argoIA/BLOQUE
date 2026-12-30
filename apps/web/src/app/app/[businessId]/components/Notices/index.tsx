@@ -5,18 +5,20 @@ import { Button } from "@/components/Button";
 import { ButtonLink } from "@/components/ButtonLink";
 import { InlineMessage } from "@/components/InlineMessage";
 import { Lines } from "@/components/Lines";
+import { useIsLoading } from "@/components/Loading/useBones";
 import { outdatedMessage, undoneMessage, type Message, type Undo } from "../../notice";
 import { useNotice } from "../../useNotice";
 import { UndoDialog } from "../UndoDialog";
 
 export function Notices({ businessId }: { businessId: string }) {
   const { notice, show } = useNotice();
+  const isLoading = useIsLoading();
   const box = useRef<HTMLDivElement>(null);
   const [undoing, setUndoing] = useState<Undo | null>(null);
 
   useEffect(() => {
-    if (notice) box.current?.focus();
-  }, [notice]);
+    if (notice && !isLoading) box.current?.focus();
+  }, [notice, isLoading]);
 
   if (!notice) return null;
 

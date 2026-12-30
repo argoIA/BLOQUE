@@ -1,9 +1,10 @@
 "use client";
 
+import { Loading } from "@/components/Loading";
 import { useInBrowser } from "@/lib/useInBrowser";
-import { InnerLoading } from "../../../components/InnerLoading";
 import { PurchaseForm, type PurchaseFormProps } from "../PurchaseForm";
 
 export function PurchaseFix(props: PurchaseFormProps) {
-  return useInBrowser() ? <PurchaseForm {...props} /> : <InnerLoading />;
+  const form = <PurchaseForm {...props} />;
+  return useInBrowser() ? form : <Loading>{form}</Loading>;
 }

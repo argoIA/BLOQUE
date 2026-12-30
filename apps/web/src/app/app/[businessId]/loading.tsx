@@ -1,14 +1,24 @@
-import { Skeleton } from "@/components/Skeleton";
+"use client";
+
+import type { ComponentProps } from "react";
+import { Loading } from "@/components/Loading";
+import { HomeBoard } from "./components/HomeBoard";
+import { homeForSeller } from "./home";
+import { useLastPage } from "./lastPages";
+import { useOutbox } from "./outbox/useOutbox";
+import { sampleHome } from "./samples";
+import { useViewer } from "./useViewer";
 
 export default function HomeLoading() {
+  const { businessId } = useOutbox();
+  const { firstName, businessName, role } = useViewer();
+  const last = useLastPage<ComponentProps<typeof HomeBoard>>();
+  const shared = { businessId, firstName };
+
+  if (role === "seller") return <HomeBoard {...shared} home={homeForSeller(businessName)} />;
   return (
-    <div role="status">
-      <span className="sr-only">Cargando…</span>
-      <div className="flex h-9 items-center lg:h-10.5">
-        <Skeleton className="h-7 w-44 lg:h-8 lg:w-52" />
-      </div>
-      <Skeleton className="mt-8 h-7 w-48 lg:mt-10" />
-      <Skeleton className="mt-4 h-26 w-full lg:max-w-170" />
-    </div>
+    <Loading>
+      <HomeBoard {...shared} home={last?.home ?? sampleHome} />
+    </Loading>
   );
 }

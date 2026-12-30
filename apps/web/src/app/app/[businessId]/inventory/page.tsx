@@ -9,7 +9,15 @@ export const metadata: Metadata = { title: "Inventario · Bloque" };
 
 export default async function InventoryPage({ params }: PageProps<"/app/[businessId]/inventory">) {
   const { business } = await readMembership((await params).businessId);
-  if (business.role === "seller") return <SellerInventory {...await readSellerStock(business.id)} />;
+  if (business.role === "seller") {
+    const page = await readSellerStock(business.id);
+    return (
+      <>
+        <Remember page={page} />
+        <SellerInventory {...page} />
+      </>
+    );
+  }
 
   const [stock, suppliers] = await Promise.all([readStockData(business.id), readSuppliers(business.id)]);
   return (

@@ -1,19 +1,27 @@
-import { Skeleton } from "@/components/Skeleton";
-import { PageTitle } from "../components/PageTitle";
+"use client";
+
+import type { ComponentProps } from "react";
+import { Loading } from "@/components/Loading";
+import { useLastPage } from "../lastPages";
+import { useOutbox } from "../outbox/useOutbox";
+import { sampleStock, sampleSuppliers } from "../samples";
+import { useViewer } from "../useViewer";
+import { InventoryBoard } from "./components/InventoryBoard";
+import { SellerInventory } from "./components/SellerInventory";
 
 export default function InventoryLoading() {
+  const { businessId, seen } = useOutbox();
+  const { role } = useViewer();
+  const last = useLastPage<ComponentProps<typeof SellerInventory>>();
+  const { stock = sampleStock, suppliers = sampleSuppliers } = seen;
+
   return (
-    <>
-      <div className="lg:flex lg:h-15 lg:items-center">
-        <PageTitle>Inventario</PageTitle>
-      </div>
-      <div role="status" className="mt-2">
-        <span className="sr-only">Cargando…</span>
-        <Skeleton className="h-6 w-60" />
-        <Skeleton className="mt-6 h-15 w-full lg:hidden" />
-        <Skeleton className="mt-4 h-15 w-full lg:hidden" />
-        <Skeleton className="mt-8 h-79 w-full lg:mt-10" />
-      </div>
-    </>
+    <Loading>
+      {role === "seller" ? (
+        <SellerInventory {...(last ?? sampleStock)} />
+      ) : (
+        <InventoryBoard businessId={businessId} stock={stock} suppliers={suppliers} />
+      )}
+    </Loading>
   );
 }
