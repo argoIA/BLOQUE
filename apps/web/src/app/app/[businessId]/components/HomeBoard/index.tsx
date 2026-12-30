@@ -1,17 +1,21 @@
-import type { Home } from "../../home";
-import { HomeClear } from "../HomeClear";
-import { HomeList } from "../HomeList";
-import { Outbox } from "../Outbox";
-import { PageTitle } from "../PageTitle";
+"use client";
 
-type HomeBoardProps = { businessId: string; firstName: string; home: Home };
+import type { Product } from "@bloque/api/types";
+import { homeForOwner } from "../../home";
+import type { StockData } from "../../outbox/projected";
+import { useStock } from "../../outbox/useStock";
+import type { SentInvitation, TeamMember } from "../../team/team";
+import { HomeView } from "../HomeView";
 
-export function HomeBoard({ businessId, firstName, home }: HomeBoardProps) {
-  return (
-    <>
-      <PageTitle>Hola, {firstName}</PageTitle>
-      <Outbox />
-      {"items" in home ? <HomeList {...home} base={`/app/${businessId}`} /> : <HomeClear {...home} />}
-    </>
-  );
+type HomeBoardProps = {
+  firstName: string;
+  team: { members: TeamMember[]; invitations: SentInvitation[] };
+  stock: StockData;
+  products: Product[];
+};
+
+export function HomeBoard({ firstName, team, stock, products }: HomeBoardProps) {
+  const materials = useStock(stock);
+
+  return <HomeView firstName={firstName} home={homeForOwner(team, { materials, products })} at={stock.at} />;
 }

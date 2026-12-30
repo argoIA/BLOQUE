@@ -1,4 +1,7 @@
 import { expect, test } from "vitest";
+import type { StockOutDraft } from "./inventory/stockOut";
+import { newItem } from "./outbox/item";
+import { projected } from "./outbox/projected";
 import { type Home, homeForOwner, homeForSeller } from "./home";
 
 type Team = Parameters<typeof homeForOwner>[0];
@@ -61,4 +64,24 @@ test.each([
 
 test("TEAM-36: a seller sees the products, the inventory and the team", () => {
   expect(idsOf(homeForSeller("Distribuidora Caracas"))).toEqual(["products > products", "inventory > inventory", "team > team"]);
+});
+
+test("INV-32: what is waiting to be sent counts for the materials running low", () => {
+  const garlic = {
+    ...material("Ajo", "50", false),
+    stockAfterPurchase: "50",
+    version: 1,
+    lowStockAt: "20",
+    averageCost: "1",
+    stockValue: "50",
+    packaging: "sack" as const,
+    content: "10",
+  };
+  const content = { id: "s", materialId: "Ajo", quantity: "40", reason: "damaged" as const, note: null, takenOn: "2026-12-30" };
+  const taken = newItem("o", "Ajo", { kind: "stock-out", content, draft: {} as StockOutDraft }, 1);
+  const materials = projected({ materials: [garlic], saved: [], at: 0 }, { items: [taken], sent: [], held: null });
+
+  expect(homeForOwner(together, { ...full, materials })).toMatchObject({
+    items: [{ title: "Ajo: queda poco", text: "Tienes 10\u00a0kg.", to: "inventory/Ajo" }],
+  });
 });

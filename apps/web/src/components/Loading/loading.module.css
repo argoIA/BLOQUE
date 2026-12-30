@@ -42,6 +42,10 @@
     animation: none;
   }
 
+  .loading [data-bones] :is(thead, tfoot th, dt) {
+    forced-color-adjust: auto;
+  }
+
   .loading :is(input, select, textarea) {
     forced-color-adjust: none;
     border-color: GrayText;

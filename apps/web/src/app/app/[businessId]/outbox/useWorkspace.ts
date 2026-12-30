@@ -5,6 +5,7 @@ import { useOutbox } from "./useOutbox";
 
 const forms = ["inventory/new", "inventory/out", "products/new"];
 const titles: Record<string, string> = {
+  "": "Inicio",
   inventory: "Inventario",
   "inventory/new": "Cargar inventario",
   "inventory/out": "Sacar del inventario",

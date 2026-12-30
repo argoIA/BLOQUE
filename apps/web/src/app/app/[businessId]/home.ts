@@ -11,7 +11,7 @@ type Team = {
   invitations: Pick<SentInvitation, "id" | "email" | "state">[];
 };
 type Stock = {
-  materials: Pick<Material, "id" | "name" | "measure" | "status" | "stock" | "isLow">[];
+  materials: (Pick<Material, "id" | "name" | "measure" | "status" | "stock" | "isLow"> & { isNew?: boolean })[];
   products: Pick<Product, "status">[];
 };
 
@@ -36,11 +36,11 @@ function lowItems(materials: Stock["materials"]): HomeItem[] {
     const text = "Mira cuáles y compra a tiempo.";
     return [{ id: "low", title: `Queda poco de ${low.length} insumos`, text, to: "inventory", tone: "warning" }];
   }
-  return low.map(({ id, name, stock, measure }) => ({
+  return low.map(({ id, name, stock, measure, isNew }) => ({
     id,
     title: `${name}: ${lowText(stock).toLowerCase()}`,
     text: `Tienes ${quantity(Number(stock), measure)}.`,
-    to: `inventory/${id}`,
+    to: isNew ? "inventory" : `inventory/${id}`,
     tone: "warning",
   }));
 }

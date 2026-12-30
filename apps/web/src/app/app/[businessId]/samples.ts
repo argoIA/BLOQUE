@@ -1,5 +1,4 @@
 import type { Material, Movement, PriceRecord, Product, Purchase, StockOutMovement, Supplier } from "@bloque/api/types";
-import type { Home } from "./home";
 import type { StockData } from "./outbox/projected";
 import type { SentInvitation, TeamMember } from "./team/team";
 
@@ -157,7 +156,8 @@ export const sampleTeam = (role: TeamMember["role"]): { members: TeamMember[]; i
 
 export const sampleRetired = [{ id: "sample", name: blank(14), version: 1 }];
 
-export const sampleHome: Home = {
-  title: blank(12),
-  items: [{ id: "sample", title: blank(18), text: blank(14), to: "inventory", tone: "warning" }],
+export const sampleHome = {
+  team: sampleTeam("owner"),
+  stock: { ...sampleStock, materials: sampleMaterials.map((one) => ({ ...one, isLow: one === sampleMaterial })) },
+  products: sampleProducts,
 };
