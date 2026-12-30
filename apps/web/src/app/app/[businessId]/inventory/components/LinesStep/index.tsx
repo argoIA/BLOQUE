@@ -14,6 +14,7 @@ import { rateSentence, toUsd, type UsedRate } from "../../rates";
 import { LineCards } from "../LineCards";
 import { LineTable } from "../LineTable";
 import { LineNote } from "../LineNote";
+import { TotalLine } from "../TotalLine";
 
 type LinesStepProps = {
   load: Load;
@@ -120,13 +121,7 @@ export function LinesStep(props: LinesStepProps) {
         </div>
         {lines.length > 0 && (
           <BottomBar>
-            <div className="tabular-nums">
-              <p className="flex justify-between gap-4 text-lg/[26px] font-semibold">
-                <span>Total</span>
-                <span>{money(total, currency)}</span>
-              </p>
-              {inUsd && <p className="text-right text-sm/5 text-content-muted">{inUsd}</p>}
-            </div>
+            <TotalLine total={money(total, currency)} inUsd={inUsd} />
             {save}
           </BottomBar>
         )}

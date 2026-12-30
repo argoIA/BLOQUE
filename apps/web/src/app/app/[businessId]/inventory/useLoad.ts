@@ -11,8 +11,12 @@ type LoadState = { load: Load; known: RatesByDay; hasConverted: boolean };
 
 const hasPrice = ({ lines, entry }: Load) => [...lines, entry].some(({ price }) => price.trim() !== "");
 
-export function useLoad(initial: () => Load) {
-  const [state, setState] = useState<LoadState>(() => ({ load: initial(), known: recallRates(), hasConverted: false }));
+export function useLoad(initial: () => Load, paid: RatesByDay = {}) {
+  const [state, setState] = useState<LoadState>(() => ({
+    load: initial(),
+    known: { ...recallRates(), ...paid },
+    hasConverted: false,
+  }));
   const { load, known, hasConverted } = state;
   const { day } = load;
 

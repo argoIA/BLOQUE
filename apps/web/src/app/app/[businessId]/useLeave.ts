@@ -7,7 +7,7 @@ export function useLeave() {
   const { show } = useNotice();
 
   return (path: string, messages: Message[]) => {
-    show({ path, messages });
+    if (messages.length > 0) show({ path, messages });
     router.push(path);
   };
 }

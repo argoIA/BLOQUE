@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { venezuelaDay } from "@/lib/days";
+import { readOwner } from "../../../readOwner";
+import { PurchaseFix } from "../../components/PurchaseFix";
+import { offersWithout } from "../../priceNote";
+import { readMaterials, readPrices, readPurchase } from "../../readInventory";
+
+export const metadata: Metadata = { title: "Corregir compra · Bloque" };
+
+export default async function PurchasePage({
+  params,
+  searchParams,
+}: PageProps<"/app/[businessId]/inventory/purchases/[purchaseId]">) {
+  const { businessId, home } = await readOwner(params, "inventory");
+  const { purchaseId } = await params;
+  const { material } = await searchParams;
+  const [purchase, materials, prices] = await Promise.all([
+    readPurchase(businessId, purchaseId),
+    readMaterials(businessId),
+    readPrices(businessId),
+  ]);
+  const origin = materials.find(({ id, status }) => id === material && status === "active") ?? null;
+  const back = origin ? `${home}/${origin.id}` : home;
+  if (purchase.status === "cancelled") redirect(back);
+
+  return (
+    <PurchaseFix
+      businessId={businessId}
+      back={back}
+      purchase={purchase}
+      origin={origin && { id: origin.id, measure: origin.measure }}
+      offers={offersWithout(purchaseId, prices)}
+      today={venezuelaDay(new Date())}
+    />
+  );
+}

@@ -36,7 +36,7 @@ export function stockProblem(details: unknown, { today, movesDay = false, ending
   const { name, measure, reason, gone, available, shortOn } = details as StockDetails;
   const material = lowerFirst(name);
   if (reason === "not_enough") return `Solo tienes ${quantity(Number(available), measure)}.`;
-  if (reason === "already_out") return `De ${material} ya salieron ${quantity(Number(gone), measure)}. ${ending}`;
+  if (reason === "already_out") return `De ${material} ya salieron ${quantity(Number(gone), measure)}. ${ending}`.trim();
   const day = shortOn === today ? "Hoy" : `El ${shortDay(shortOn, today)}`;
-  return `${day} ya habías sacado ${material} de aquí. ${movesDay ? "Elige una fecha anterior." : ending}`;
+  return `${day} ya habías sacado ${material} de aquí. ${movesDay ? "Elige una fecha anterior." : ending}`.trim();
 }
