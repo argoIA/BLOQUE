@@ -10,17 +10,14 @@ import { StockLeft } from "../StockLeft";
 
 type InventoryTableProps = { href: string; materials: Material[]; suppliers: Supplier[]; total: number };
 
+const wideOnly = "hidden min-[87.5rem]:table-cell";
 const columns = [
-  { name: "Insumo", className: "lg:w-[22%]" },
-  { name: "Proveedor", className: "hidden lg:table-cell lg:w-[22%]" },
-  { name: "Queda", className: "w-24 lg:w-[15%]", align: "right" as const },
-  { name: "Costo promedio", className: "hidden lg:table-cell lg:w-[17%]", align: "right" as const },
-  { name: "Valor", className: "hidden lg:table-cell lg:w-[14%]", align: "right" as const },
-  {
-    name: <span className="sr-only">Ficha</span>,
-    className: "w-15 lg:w-[10%]",
-    align: "right" as const,
-  },
+  { name: "Insumo", className: "" },
+  { name: "Proveedor", className: `${wideOnly} w-[22%]` },
+  { name: "Queda", className: "w-24 lg:w-32", align: "right" as const },
+  { name: "Costo promedio", className: "hidden lg:table-cell lg:w-36", align: "right" as const },
+  { name: "Valor", className: "hidden lg:table-cell lg:w-32", align: "right" as const },
+  { name: <span className="sr-only">Ficha</span>, className: "w-15 lg:w-26", align: "right" as const },
 ];
 const amountCell = `${cell} text-right tabular-nums`;
 const detail = `${cellDetail} text-content-muted`;
@@ -32,9 +29,11 @@ export function InventoryTable({ href, materials, suppliers, total }: InventoryT
       columns={columns}
       footer={
         <tr className="hidden lg:table-row">
-          <th scope="row" colSpan={4} className="px-4 pt-5 pb-3 text-left text-base/6 font-medium">
+          <th scope="row" className="px-4 pt-5 pb-3 text-left text-base/6 font-medium">
             Total en mercancía
           </th>
+          <td className={wideOnly} />
+          <td colSpan={2} />
           <td className="px-4 pt-5 pb-3 text-right text-base/6 font-semibold tabular-nums">{money(total)}</td>
           <td />
         </tr>
@@ -50,11 +49,11 @@ export function InventoryTable({ href, materials, suppliers, total }: InventoryT
             <tr>
               <th scope="row" className={`${cell} pr-0 text-left lg:pr-4`}>
                 <strong className="font-bold">{name}</strong>
-                <span className={`${detail} lg:hidden`}>{from}</span>
+                <span className={`${detail} min-[87.5rem]:hidden`}>{from}</span>
                 <span className={`${detail} lg:hidden`}>Costo promedio {cost}</span>
                 {isLow && <LowStock>{lowText(material.stock)}</LowStock>}
               </th>
-              <td className={`${cell} hidden lg:table-cell`}>{from}</td>
+              <td className={`${cell} ${wideOnly}`}>{from}</td>
               <td className={amountCell}>
                 <StockLeft material={material} />
               </td>

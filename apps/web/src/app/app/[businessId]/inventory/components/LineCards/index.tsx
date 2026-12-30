@@ -10,7 +10,7 @@ export function LineCards({ load, costOf, errors, editsContent = false, onChange
   return (
     <ul
       aria-label="Insumos de esta compra"
-      className="rounded-sm bg-surface-subtle px-2 py-2 tabular-nums lg:hidden forced-colors:border"
+      className="rounded-sm bg-surface-subtle px-2 py-2 tabular-nums min-[87.5rem]:hidden forced-colors:border"
     >
       {load.lines.map((line) => {
         const { unit, total, note } = costOf(line);
