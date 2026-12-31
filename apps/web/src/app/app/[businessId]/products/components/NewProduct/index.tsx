@@ -1,6 +1,7 @@
 "use client";
 
 import { Loading } from "@/components/Loading";
+import { useInBrowser } from "@/lib/useInBrowser";
 import { NothingToUse } from "../../../components/NothingToUse";
 import type { StockData } from "../../../outbox/projected";
 import { useFix } from "../../../outbox/useFix";
@@ -9,9 +10,10 @@ import { useStock } from "../../../outbox/useStock";
 import { ProductForm } from "../ProductForm";
 
 export function NewProduct({ stock }: { stock: StockData }) {
-  const { businessId, items } = useOutbox();
+  const { businessId, userId, items } = useOutbox();
   const materials = useStock(stock);
   const { fix } = useFix("product");
+  const isInBrowser = useInBrowser();
 
   const home = `/app/${businessId}/products`;
   const active = materials.filter(({ status }) => status === "active");
@@ -22,12 +24,14 @@ export function NewProduct({ stock }: { stock: StockData }) {
 
   const form = (
     <ProductForm
+      key={String(isInBrowser)}
       businessId={businessId}
       home={home}
       materials={active}
       product={null}
       previousCost={null}
       fix={fix ?? undefined}
+      draftKey={isInBrowser && !fix ? `product:${userId}:${businessId}` : undefined}
     />
   );
 

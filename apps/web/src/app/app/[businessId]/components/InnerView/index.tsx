@@ -4,19 +4,21 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { bonesIf, useIsLoading } from "@/components/Loading/useBones";
+import { LeaveGuard } from "../LeaveGuard";
 
 type InnerViewProps = {
   title: string;
   subtitle?: ReactNode;
   back: string | (() => void);
   notices?: ReactNode;
+  isDirty?: boolean;
   children: ReactNode;
 };
 
 const backLook =
   "-ml-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 text-base/[22px] font-medium hover:bg-surface-muted active:bg-line lg:-mt-2";
 
-export function InnerView({ title, subtitle, back, notices, children }: InnerViewProps) {
+export function InnerView({ title, subtitle, back, notices, isDirty = false, children }: InnerViewProps) {
   const isLoading = useIsLoading();
   const backContent = (
     <>
@@ -51,6 +53,7 @@ export function InnerView({ title, subtitle, back, notices, children }: InnerVie
         </p>
       )}
       {notices}
+      {isDirty && <LeaveGuard />}
       <div inert={isLoading} className="mt-8 flex grow flex-col lg:mt-10">{children}</div>
     </div>
   );

@@ -5,6 +5,8 @@ import {
   draftCost,
   draftOf,
   gramsToKilos,
+  hasChanged,
+  parseProduct,
   priceToKeepGain,
   productCost,
   toContent,
@@ -79,4 +81,19 @@ test("proposes the price that keeps the gain, rounded up", () => {
   expect(priceToKeepGain("0.7", 0.441, 0.637, "0,90")).toBeNull();
   expect(priceToKeepGain("0.4", 0.441, 0.637, "0,40")).toBeNull();
   expect(priceToKeepGain("0.7", 0.637, 0.441, "0,70")).toBeNull();
+});
+
+test("recovers an unfinished product and ignores empty or broken ones", () => {
+  const draft = { name: "Malla", price: "", uses: [use({ amount: "" })] };
+  expect(parseProduct(JSON.stringify(draft))).toEqual(draft);
+  expect(parseProduct(JSON.stringify({ ...draft, name: "" }))).toBeNull();
+  expect(parseProduct(JSON.stringify({ name: "Malla" }))).toBeNull();
+  expect(parseProduct("{")).toBeNull();
+  expect(parseProduct(null)).toBeNull();
+});
+
+test("knows whether an edited product differs from the saved one", () => {
+  const draft = draftOf(product);
+  expect(hasChanged(draft, product)).toBe(false);
+  expect(hasChanged({ ...draft, price: "0,80" }, product)).toBe(true);
 });

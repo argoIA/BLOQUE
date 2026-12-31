@@ -12,8 +12,10 @@ import { ConfirmDialog } from "../../../components/ConfirmDialog";
 import { FormWithPanel } from "../../../components/FormWithPanel";
 import { InnerView } from "../../../components/InnerView";
 import type { Stocked } from "../../../outbox/projected";
+import { LineNote } from "../../../inventory/components/LineNote";
 import { useErrors } from "../../../inventory/useErrors";
-import { checkProduct, draftCost, draftOf, emptyProduct, priceToKeepGain, type ProductDraft } from "../../product";
+import { checkProduct, draftCost, draftOf, emptyProduct, hasChanged, priceToKeepGain, type ProductDraft } from "../../product";
+import { useProductDraft } from "../../useProductDraft";
 import { useProductSave } from "../../useProductSave";
 import { Gain } from "../Gain";
 import { PriceAdvice } from "../PriceAdvice";
@@ -26,16 +28,20 @@ type ProductFormProps = {
   product: Product | null;
   previousCost: number | null;
   fix?: { id: string; draft: ProductDraft };
+  draftKey?: string;
 };
 
 const notSaved = "No pudimos guardarlo. Lo que escribiste sigue aquí. Inténtalo otra vez.";
 
-export function ProductForm({ businessId, home, materials, product, previousCost, fix }: ProductFormProps) {
-  const [draft, setDraft] = useState(() => (fix?.draft ?? (product ? draftOf(product) : emptyProduct(materials))));
+export function ProductForm({ businessId, home, materials, product, previousCost, fix, draftKey }: ProductFormProps) {
+  const { draft, setDraft, isRestored, restart, finish } = useProductDraft(
+    draftKey,
+    () => fix?.draft ?? (product ? draftOf(product) : emptyProduct(materials)),
+  );
   const [isAsking, setIsAsking] = useState(false);
   const priceBox = useRef<HTMLDivElement>(null);
-  const { errors, problem, show, clear } = useErrors();
-  const saving = useProductSave({ businessId, home, product, fixing: fix?.id, onProblem: show });
+  const { errors, problem, show, clear, clearAll } = useErrors();
+  const saving = useProductSave({ businessId, home, product, fixing: fix?.id, onCreated: finish, onProblem: show });
   const cost = draftCost(draft.uses, materials);
   const isCostLate = materials.some((one) => one.isCostLate && draft.uses.some((use) => use.materialId === one.id));
   const price = positiveNumber(draft.price);
@@ -79,7 +85,23 @@ export function ProductForm({ businessId, home, materials, product, previousCost
   );
 
   return (
-    <InnerView title={product ? "Editar producto" : "Nuevo producto"} back={home}>
+    <InnerView
+      title={product ? "Editar producto" : "Nuevo producto"}
+      back={home}
+      isDirty={product !== null && hasChanged(draft, product)}
+      notices={
+        isRestored && (
+          <LineNote
+            text="Aquí está lo que dejaste a medias."
+            button="Empezar de cero"
+            onClick={() => {
+              clearAll();
+              restart();
+            }}
+          />
+        )
+      }
+    >
       <FormWithPanel
         summary={summary}
         problem={problem ?? (saving.hasFailedSaving ? notSaved : null)}

@@ -93,6 +93,7 @@ export function Outbox() {
           confirm="Descartar"
           confirming="Descartando…"
           back="No descartar"
+          isDanger
           pending={false}
           problem={null}
           onConfirm={() => {

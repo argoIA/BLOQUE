@@ -38,7 +38,7 @@ export function TaxFields({ business, open, submitted, readOnly, onToggle, onCha
         <Icon name={open ? "minus" : "plus"} size={24} className="shrink-0" />
       </button>
       <p className="text-base/6 text-content-muted">
-        ¿Todavía no registras tu empresa? Sigue sin esto. Puedes añadirlo después.
+        ¿Todavía no registras tu empresa? Sigue sin esto: no hace falta para empezar.
       </p>
       <div
         id={fieldsId}

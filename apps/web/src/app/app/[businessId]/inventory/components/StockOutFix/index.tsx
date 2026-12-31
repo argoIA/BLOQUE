@@ -68,7 +68,12 @@ export function StockOutFix({ businessId, back, material, stockOut, today }: Sto
   );
 
   return (
-    <InnerView title="Corregir salida" subtitle={<Lines text={`${name}\n${dayName(movedOn, today)}`} />} back={back}>
+    <InnerView
+      title="Corregir salida"
+      subtitle={<Lines text={`${name}\n${dayName(movedOn, today)}`} />}
+      back={back}
+      isDirty={amount !== typedNumber(before)}
+    >
       <form
         noValidate
         onSubmit={(event) => {

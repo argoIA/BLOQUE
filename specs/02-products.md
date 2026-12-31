@@ -41,6 +41,9 @@ Y si no alcanza para hacer uno. El servidor no le envía costos, ganancias, insu
 ### PROD-11 · Crear un producto aguanta un corte
 Queda "por enviar" en el dispositivo, como en INV-32. Si usa un insumo con una carga sin enviar, se avisa de que el costo no la cuenta. Editarlo o dejar de venderlo necesita conexión.
 
+### PROD-15 · Un producto a medias no se pierde
+Lo escrito en "Nuevo producto" queda en el dispositivo aunque se salga o se vaya la luz. Al volver se avisa y se puede empezar de cero. Al editar, INV-34.
+
 ### PROD-12 · Repetir el envío no crea dos productos
 El identificador se crea en el dispositivo. Si llega el mismo con otro contenido, se rechaza.
 
@@ -69,6 +72,7 @@ Crear, editar, dejar de vender y recuperar. Todavía no se ve en ninguna pantall
 | PROD-09 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/readOwner.ts` |
 | PROD-10 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/(list)/page.tsx`, `apps/web/src/app/app/[businessId]/products/components/SellerProducts/` |
 | PROD-11 | `apps/web/src/app/app/[businessId]/outbox/`, `apps/web/src/app/app/[businessId]/components/Outbox/`, `apps/web/src/app/app/[businessId]/products/components/NewProduct/` |
+| PROD-15 | `apps/web/src/app/app/[businessId]/products/useProductDraft.ts`, `apps/web/src/app/app/[businessId]/products/components/NewProduct/`, `apps/web/src/app/app/[businessId]/components/LeaveGuard/` |
 | PROD-12 | `supabase/migrations/20261229232000_keep_product_changes.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/useProductSave.ts`, `apps/web/src/app/api/outbox/` |
 | PROD-13 | `supabase/migrations/20261229204000_save_products.sql`, `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/useProductSave.ts`, `apps/web/src/app/app/[businessId]/useAction.ts` |
 | PROD-14 | `supabase/migrations/20261229232000_keep_product_changes.sql`, `supabase/migrations/20261229232500_keep_product_archiving.sql` |

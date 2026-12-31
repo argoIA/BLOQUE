@@ -76,7 +76,11 @@ export function StockOutForm({ home, back, materials, at, start, today }: StockO
   );
 
   return (
-    <InnerView title="Sacar del inventario" back={back}>
+    <InnerView
+      title="Sacar del inventario"
+      back={back}
+      isDirty={draft.amount !== start.amount || draft.note !== start.note}
+    >
       <FormWithPanel summary={summary} buttons={button} problem={problem} onSubmit={save}>
         <SelectField
           label="Insumo"

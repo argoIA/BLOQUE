@@ -51,6 +51,9 @@ export function PurchaseForm({ businessId, back, leaveTo, purchase, origin, offe
     onProblem: show,
   });
 
+  const correction = toCorrection(load, purchase.version);
+  const untouched = toCorrection(loadFrom(purchase), purchase.version);
+  const isDirty = JSON.stringify(correction) !== JSON.stringify(untouched);
   const total = loadTotal(load);
   const { currency, rateKind, lines } = load;
   const inUsd =
@@ -79,9 +82,7 @@ export function PurchaseForm({ businessId, back, leaveTo, purchase, origin, offe
   function save() {
     const { errors: found, summary } = checkCorrection(load, noun, rate !== null, today);
     if (summary || Object.keys(found).length > 0) return show(found, summary);
-    const correction = toCorrection(load, purchase.version);
-    const untouched = toCorrection(loadFrom(purchase), purchase.version);
-    if (JSON.stringify(correction) === JSON.stringify(untouched)) return leave();
+    if (!isDirty) return leave();
     send(() => correctPurchase(businessId, purchase.id, correction, origin?.id ?? null), {
       isVoid: false,
       movesDay: load.day !== purchase.purchasedOn,
@@ -102,7 +103,12 @@ export function PurchaseForm({ businessId, back, leaveTo, purchase, origin, offe
   );
 
   return (
-    <InnerView title={`Corregir ${noun}`} subtitle="Queda anotado quién la cambió y qué decía antes." back={back}>
+    <InnerView
+      title={`Corregir ${noun}`}
+      subtitle="Queda anotado quién la cambió y qué decía antes."
+      back={back}
+      isDirty={isDirty}
+    >
       <form
         noValidate
         onSubmit={(event) => {

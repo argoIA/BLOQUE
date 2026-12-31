@@ -125,6 +125,9 @@ Lo guardado queda en el dispositivo como "por enviar", sigue ahí si se apaga y 
 ### INV-33 · Corregir, anular, deshacer y dejar de usar necesitan conexión
 Cambian algo que otra persona pudo tocar.
 
+### INV-34 · Salir con cambios sin guardar pregunta antes
+Al sacar, corregir una compra o una salida y editar un insumo o un producto, si se cambió algo y se toca un enlace para salir. Cerrar o recargar la página también avisa. El botón de atrás del navegador todavía no.
+
 ## Cuando sale mal
 | Situación | Qué pasa |
 |---|---|
@@ -177,3 +180,4 @@ Cambian algo que otra persona pudo tocar.
 | INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/components/SellerInventory/` |
 | INV-32 | `apps/web/src/app/app/[businessId]/components/HomeBoard/`, `supabase/migrations/20261230110000_tell_which_changes_are_saved.sql`, `apps/api/src/modules/inventory/materials.repository.ts`, `apps/web/src/app/app/[businessId]/components/LastSeen/`, `apps/web/src/app/app/[businessId]/inventory/unsentText.ts`, `apps/web/src/app/app/[businessId]/inventory/readInventory.ts`, `apps/web/src/app/app/[businessId]/outbox/`, `apps/web/src/app/app/[businessId]/components/OutboxProvider/`, `apps/web/src/app/app/[businessId]/components/Outbox/`, `apps/web/src/app/app/[businessId]/components/Workspace/`, `apps/web/src/app/app/[businessId]/components/OfflinePage/`, `apps/web/src/app/app/[businessId]/components/Remember/`, `apps/web/src/app/api/outbox/`, `apps/web/src/app/api/ping/`, `apps/web/src/lib/serverTime.ts`, `apps/web/src/app/app/[businessId]/inventory/components/LoadBoard/`, `apps/web/src/app/app/[businessId]/inventory/components/NewStockOut/` |
 | INV-33 | `apps/web/src/app/app/[businessId]/inventory/correctionActions.ts`, `apps/web/src/app/app/[businessId]/inventory/materialActions.ts`, `apps/web/src/app/app/[businessId]/undoChange.ts` |
+| INV-34 | `apps/web/src/app/app/[businessId]/components/LeaveGuard/`, `apps/web/src/app/app/[businessId]/components/InnerView/` (falta el botón de atrás del navegador) |

@@ -26,8 +26,9 @@ type MaterialFormProps = {
 export function MaterialForm({ businessId, home, productsHref, material, user }: MaterialFormProps) {
   const { id, measure, lowStockAt } = material;
   const back = `${home}/${id}`;
+  const savedLowAt = lowStockAt === null ? "" : typedNumber(lowStockAt);
   const [name, setName] = useState(material.name);
-  const [lowAt, setLowAt] = useState(() => (lowStockAt === null ? "" : typedNumber(lowStockAt)));
+  const [lowAt, setLowAt] = useState(savedLowAt);
   const [isAsking, setIsAsking] = useState(false);
   const [usedBy, setUsedBy] = useState(user);
   const { errors, problem, show, clear } = useErrors();
@@ -56,7 +57,7 @@ export function MaterialForm({ businessId, home, productsHref, material, user }:
   );
 
   return (
-    <InnerView title="Editar insumo" back={back}>
+    <InnerView title="Editar insumo" back={back} isDirty={name !== material.name || lowAt !== savedLowAt}>
       <form
         noValidate
         onSubmit={(event) => {

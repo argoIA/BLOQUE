@@ -44,6 +44,19 @@ export const emptyProduct = (materials: Material[]): ProductDraft => ({
   uses: [newUse(materials.length === 1 ? materials[0] : undefined)],
 });
 
+export const isProductStarted = ({ name, price, uses }: ProductDraft) =>
+  [name, price, ...uses.map(({ amount }) => amount)].some((text) => text.trim() !== "") || uses.length > 1;
+
+export function parseProduct(saved: string | null): ProductDraft | null {
+  try {
+    const draft = saved && (JSON.parse(saved) as ProductDraft);
+    const isWhole = draft && typeof draft.name === "string" && typeof draft.price === "string" && Array.isArray(draft.uses);
+    return isWhole && draft.uses.length > 0 && isProductStarted(draft) ? draft : null;
+  } catch {
+    return null;
+  }
+}
+
 export const draftOf = ({ name, price, materials }: Product): ProductDraft => ({
   name,
   price: typedMoney(Number(price)),
@@ -77,6 +90,9 @@ export const toContent = ({ name, price, uses }: ProductDraft) => ({
   price: positive(price, 2) ?? "",
   materials: uses.map((use) => ({ materialId: use.materialId, quantity: toQuantity(use) ?? "" })),
 });
+
+export const hasChanged = (draft: ProductDraft, product: Product) =>
+  JSON.stringify(toContent(draft)) !== JSON.stringify(toContent(draftOf(product)));
 
 export function draftCost(uses: Use[], materials: Priced[]): number | null {
   const costs = uses.flatMap((use) => {

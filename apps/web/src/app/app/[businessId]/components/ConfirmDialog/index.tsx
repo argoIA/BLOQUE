@@ -10,6 +10,7 @@ type ConfirmDialogProps = {
   confirm: string;
   confirming: string;
   back: string;
+  isDanger?: boolean;
   pending: boolean;
   problem: { title: string; text: string } | null;
   onConfirm: () => void;
@@ -17,7 +18,7 @@ type ConfirmDialogProps = {
 };
 
 export function ConfirmDialog(props: ConfirmDialogProps) {
-  const { title, effect, rest, confirm, confirming, back, pending, problem, onConfirm, onClose } = props;
+  const { title, effect, rest, confirm, confirming, back, isDanger, pending, problem, onConfirm, onClose } = props;
 
   return (
     <Dialog
@@ -33,7 +34,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
       }
       footer={
         <>
-          <Button loading={pending} onClick={onConfirm} className="sm:w-auto sm:px-6">
+          <Button variant={isDanger ? "danger" : "primary"} loading={pending} onClick={onConfirm} className="sm:w-auto sm:px-6">
             {pending ? confirming : confirm}
           </Button>
           <Button variant="secondary" size="lg" disabled={pending} onClick={onClose} className="sm:w-auto sm:px-6">

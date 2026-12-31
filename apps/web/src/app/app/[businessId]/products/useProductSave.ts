@@ -5,7 +5,7 @@ import { statusMessage } from "../statusMessage";
 import { useOutbox } from "../outbox/useOutbox";
 import { useAction } from "../useAction";
 import { useLeave } from "../useLeave";
-import { draftOf, type ProductDraft, toContent } from "./product";
+import { hasChanged, type ProductDraft, toContent } from "./product";
 import { changeProductStatus, saveProduct } from "./productActions";
 
 type ProductSaveProps = {
@@ -13,6 +13,7 @@ type ProductSaveProps = {
   home: string;
   product: Product | null;
   fixing: string | undefined;
+  onCreated: () => void;
   onProblem: (errors: Partial<Record<string, string>>, problem: string | null) => void;
 };
 
@@ -30,7 +31,7 @@ const takenName = (details: unknown) =>
 const createdMessage = (name: string): Message => ({
   tone: "success",
   title: "Producto creado.",
-  text: `Al vender ${name}, se resta solo del inventario.`,
+  text: `${name} ya está en tu lista.`,
 });
 
 const updatedMessage = (name: string): Message => ({
@@ -39,7 +40,7 @@ const updatedMessage = (name: string): Message => ({
   text: `Los cambios de ${name} ya están guardados.`,
 });
 
-export function useProductSave({ businessId, home, product, fixing, onProblem }: ProductSaveProps) {
+export function useProductSave({ businessId, home, product, fixing, onCreated, onProblem }: ProductSaveProps) {
   const { save } = useOutbox();
   const goTo = useLeave();
   const [newId] = useState(() => fixing ?? crypto.randomUUID());
@@ -47,7 +48,10 @@ export function useProductSave({ businessId, home, product, fixing, onProblem }:
   const { run, failed, pending } = useAction({
     onOutdated: () => goTo(home, [outdatedMessage]),
     onRefused: ({ code, details }) => {
-      if (code === "id_reused") return goTo(home, [alreadySaved]);
+      if (code === "id_reused") {
+        onCreated();
+        return goTo(home, [alreadySaved]);
+      }
       if (code === "name_taken") return onProblem({ name: takenName(details) }, null);
       if (code === "material_archived") return onProblem({}, "Dejaste de usar uno de estos insumos. Elige otro.");
       onProblem({}, "Revisa los datos e inténtalo otra vez.");
@@ -67,10 +71,13 @@ export function useProductSave({ businessId, home, product, fixing, onProblem }:
         const creation = { kind: "product" as const, content: { id: newId, ...content }, draft };
         return run(
           () => save(content.name, creation),
-          (receipt) => goTo(home, receipt ? [createdMessage(content.name)] : []),
+          (receipt) => {
+            onCreated();
+            goTo(home, receipt ? [createdMessage(content.name)] : []);
+          },
         );
       }
-      if (JSON.stringify(content) === JSON.stringify(toContent(draftOf(product)))) return goTo(home, []);
+      if (!hasChanged(draft, product)) return goTo(home, []);
       run(
         () => saveProduct(businessId, product.id, { version: product.version, ...content }),
         () => goTo(home, [updatedMessage(content.name)]),
