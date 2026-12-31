@@ -17,7 +17,7 @@ type Stock = {
 
 const problems = {
   failed: { title: "No se pudo enviar una invitación", tone: "error" },
-  expired: { title: "Caducó una invitación", tone: "warning" },
+  expired: { title: "Venció una invitación", tone: "warning" },
 } as const;
 const mostLow = 3;
 

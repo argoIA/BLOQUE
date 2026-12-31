@@ -2,8 +2,6 @@
 
 import type { Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
-import { useBones } from "@/components/Loading/useBones";
-import { money } from "@/lib/amounts";
 import { EmptyState } from "../../../components/EmptyState";
 import { LastSeen } from "../../../components/LastSeen";
 import { Notices } from "../../../components/Notices";
@@ -16,17 +14,16 @@ import type { StockData } from "../../../outbox/projected";
 import { useOutbox } from "../../../outbox/useOutbox";
 import { useStock } from "../../../outbox/useStock";
 import { InventoryTable } from "../InventoryTable";
+import { StockSummary } from "../StockSummary";
 
 type InventoryBoardProps = { businessId: string; stock: StockData; suppliers: Supplier[] };
 
 export function InventoryBoard({ businessId, stock, suppliers }: InventoryBoardProps) {
-  const bones = useBones();
   const { isCounting } = useOutbox();
   const materials = useStock(stock);
   const active = materials.filter(({ status }) => status === "active");
   const { found, ...search } = useSearch(active);
   const href = `/app/${businessId}/inventory`;
-  const total = active.reduce((sum, { stockValue }) => sum + Number(stockValue), 0);
   const isEmpty = active.length === 0;
   const hasRetired = active.length < materials.length;
 
@@ -50,21 +47,7 @@ export function InventoryBoard({ businessId, stock, suppliers }: InventoryBoardP
           </div>
         )}
       </div>
-      <p className={`mt-2 text-base/6 text-content-muted ${isEmpty ? "" : "hidden lg:block"}`}>
-        Lo que compras para hacer tus productos.
-      </p>
-      {!isEmpty && (
-        <p className="mt-2 text-base/6 text-content-muted lg:hidden">
-          Tienes{" "}
-          <strong
-            {...bones}
-            className={`font-semibold text-content tabular-nums ${isCounting ? "invisible" : ""}`}
-          >
-            {money(total)}
-          </strong>{" "}
-          en mercancía.
-        </p>
-      )}
+      <p className="mt-2 text-base/6 text-content-muted">Lo que compras para hacer tus productos.</p>
       <LastSeen at={stock.at} />
       <Notices businessId={businessId} />
       <Outbox />
@@ -86,19 +69,22 @@ export function InventoryBoard({ businessId, stock, suppliers }: InventoryBoardP
             <ButtonLink variant="secondary" href={`${href}/out`}>
               Sacar del inventario
             </ButtonLink>
+            {suppliers.length > 0 && (
+              <ButtonLink variant="secondary" href={`${href}/suppliers`}>
+                Proveedores
+              </ButtonLink>
+            )}
           </div>
           <div className={`mt-8 lg:mt-10 ${isCounting ? "invisible" : ""}`}>
+            <div className="mb-8 lg:mb-10">
+              <StockSummary materials={active} />
+            </div>
             <SearchField {...search} label="Buscar insumo" none="No hay ningún insumo con ese nombre." />
             {found.length > 0 && (
-              <InventoryTable href={href} materials={found} suppliers={suppliers} total={total} />
+              <InventoryTable href={href} materials={found} suppliers={suppliers} />
             )}
           </div>
         </>
-      )}
-      {!isEmpty && suppliers.length > 0 && (
-        <ButtonLink variant="secondary" size="md" href={`${href}/suppliers`} className="mt-8 w-full lg:hidden">
-          Proveedores
-        </ButtonLink>
       )}
       {hasRetired && <RetiredLink href={`${href}/archived`}>Ver los que ya no usas</RetiredLink>}
     </>

@@ -1,5 +1,5 @@
 import { Table } from "@/components/Table";
-import { cell } from "@/components/Table/cell";
+import { cell, cellDetail, headCell, rowTitle, wideCell } from "@/components/Table/cell";
 import { State } from "../State";
 
 const people = [
@@ -25,6 +25,28 @@ export function TablePreview() {
                   {name}
                 </th>
                 <td className={cell}>{role}</td>
+              </tr>
+            </tbody>
+          ))}
+        </Table>
+      </State>
+      <State name="una celda en el teléfono">
+        <Table
+          label="Ejemplo de una celda en el teléfono"
+          columns={[
+            { name: "Nombre", className: "w-[70%]" },
+            { name: "Rol", className: "w-[30%]" },
+          ]}
+          isStacked
+        >
+          {people.map(([name, role]) => (
+            <tbody key={name}>
+              <tr>
+                <th scope="row" className={headCell}>
+                  <span className={rowTitle}>{name}</span>
+                  <span className={`${cellDetail} lg:hidden`}>{role}</span>
+                </th>
+                <td className={wideCell}>{role}</td>
               </tr>
             </tbody>
           ))}

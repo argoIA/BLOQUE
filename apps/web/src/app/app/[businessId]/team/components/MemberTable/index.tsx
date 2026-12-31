@@ -3,7 +3,7 @@ import { initialsOf } from "@/components/Avatar/initials";
 import { Button } from "@/components/Button";
 import { EmailText } from "@/components/EmailText";
 import { Table } from "@/components/Table";
-import { cell, cellDetail, endAligned } from "@/components/Table/cell";
+import { actionCell, cellDetail, headCell, rowTitle, wideCell } from "@/components/Table/cell";
 import { firstNameOf } from "@/lib/shortName";
 import { fullName, roleNames, type TeamMember } from "../../team";
 
@@ -11,69 +11,59 @@ type MemberTableProps = { members: TeamMember[]; onManage?: (member: TeamMember)
 
 export function MemberTable({ members, onManage }: MemberTableProps) {
   const columns = [
-    {
-      name: (
-        <>
-          <span className="lg:hidden">Miembro</span>
-          <span className="hidden lg:inline">Nombre</span>
-        </>
-      ),
-      className: onManage ? "lg:w-[28%]" : "w-[64%] lg:w-[38%]",
-    },
-    { name: "Correo", className: `hidden lg:table-cell ${onManage ? "lg:w-[31%]" : "lg:w-[40%]"}` },
-    onManage
-      ? { name: "Rol", className: "hidden lg:table-cell lg:w-[17%]" }
-      : { name: "Rol", className: "w-[36%] lg:w-[22%]", align: "end" as const },
-    ...(onManage ? [{ name: <span className="sr-only lg:not-sr-only">Acciones</span>, className: "w-15 lg:w-[24%]", align: "end" as const }] : []),
+    { name: "Miembro", className: "" },
+    { name: "Rol", className: onManage ? "w-[34%]" : "w-[30%]" },
+    ...(onManage ? [{ name: <span className="sr-only">Acciones</span>, className: "w-36", align: "right" as const }] : []),
   ];
 
   return (
-    <Table label="Miembros" columns={columns}>
+    <Table label="Miembros" columns={columns} isStacked>
       {members.map((member) => {
-        const manageable = onManage && (member.you || member.role === "seller");
-        const ownsRole = onManage && !manageable && (
-          <>Solo {firstNameOf(member.firstName)} puede cambiar su rol</>
-        );
-        const manage = manageable ? (
-          <Button
-            variant="secondary"
-            mobileIcon="gear"
-            aria-label={member.you ? "Gestionar tu acceso" : `Gestionar a ${fullName(member)}`}
-            onClick={() => onManage(member)}
-          >
-            Gestionar
-          </Button>
-        ) : (
-          <span className="hidden text-sm/5 text-content-muted lg:block">{ownsRole}</span>
+        const isManageable = member.you || member.role === "seller";
+        const role = (
+          <>
+            {roleNames[member.role]}
+            {onManage && !isManageable && (
+              <span className={`${cellDetail} text-content-muted`}>
+                Solo {firstNameOf(member.firstName)} puede cambiar su rol
+              </span>
+            )}
+          </>
         );
 
         return (
           <tbody key={member.id}>
             <tr>
-              <th scope="row" className={`${cell} pr-2 text-left`}>
-                <span className="flex items-center gap-3">
+              <th scope="row" className={headCell}>
+                <span className="flex gap-3">
                   <Avatar initials={initialsOf(member.firstName, member.lastName)} color={member.profileColor} />
                   <span className="min-w-0">
-                    <span className="block font-semibold">
+                    <span className={rowTitle}>
                       {fullName(member)}
-                      {member.you && <span className="font-normal text-content-muted"> (tú)</span>}
+                      {member.you && <span className="font-normal"> (tú)</span>}
                     </span>
-                    <span className={`${cellDetail} text-content-muted lg:hidden`}>
-                      {onManage ? roleNames[member.role] : <EmailText email={member.email} />}
+                    <span className={`${cellDetail} text-content-muted ${onManage ? "max-lg:hidden" : ""}`}>
+                      <EmailText email={member.email} />
                     </span>
-                    {ownsRole && (
-                      <span className={`${cellDetail} text-content-muted lg:hidden`}>{ownsRole}</span>
-                    )}
+                    <span className={`${cellDetail} lg:hidden`}>{role}</span>
                   </span>
                 </span>
               </th>
-              <td className={`${cell} hidden text-content-muted lg:table-cell`}>
-                <EmailText email={member.email} />
-              </td>
-              <td className={`${cell} whitespace-nowrap ${onManage ? "hidden lg:table-cell" : `pl-0 ${endAligned}`}`}>
-                {roleNames[member.role]}
-              </td>
-              {onManage && <td className={`${cell} pl-0 ${endAligned}`}>{manage}</td>}
+              <td className={wideCell}>{role}</td>
+              {onManage && (
+                <td className={actionCell}>
+                  {isManageable && (
+                    <Button
+                      variant="secondary"
+                      mobileIcon="gear"
+                      aria-label={member.you ? "Gestionar tu acceso" : `Gestionar a ${fullName(member)}`}
+                      onClick={() => onManage(member)}
+                    >
+                      Gestionar
+                    </Button>
+                  )}
+                </td>
+              )}
             </tr>
           </tbody>
         );

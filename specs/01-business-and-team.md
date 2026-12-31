@@ -74,7 +74,7 @@ Gestionar es editar el negocio, invitar, cancelar invitaciones, cambiar roles y 
 Nadie edita el nombre de otra persona, tampoco el dueño.
 
 ### TEAM-31 · Los miembros de un negocio se ven entre ellos
-Ven el nombre, el correo, el rol y el color de perfil de los demás, sea cual sea su rol. Las invitaciones solo las ve un dueño. Lo que se limita por rol es el acceso a los módulos.
+Ven el nombre, el correo, el rol y el color de perfil de los demás, sea cual sea su rol. Las invitaciones solo las ve un dueño. Lo que se limita por rol es el acceso a los módulos. En la tabla, el correo va debajo del nombre. En el teléfono, un dueño ve el correo al tocar "Gestionar".
 
 ## Reglas: invitar
 
@@ -87,7 +87,7 @@ El rol es dueño o vendedor. La invitación llega por correo y dice qué negocio
 Hasta 100, cada una con su rol. Antes de enviar se confirman los correos y los roles. Si falla un correo, los demás se envían igual. Repetir el envío no duplica invitaciones. Si un dominio parece mal escrito, como `gmial.com`, se avisa y se deja enviar.
 
 ### TEAM-13 · A un correo con invitación vigente no se le envía otra
-Se avisa al dueño, y la invitación sigue igual. Solo se reenvían las caducadas y las que no se pudieron enviar: conservan su rol, y los 7 días vuelven a empezar. Para cambiar el rol, se cancela y se invita de nuevo. Las que tienen un problema salen primero.
+Se avisa al dueño, y la invitación sigue igual. Solo se reenvían las caducadas y las que no se pudieron enviar: conservan su rol, y los 7 días vuelven a empezar. Para cambiar el rol, se cancela y se invita de nuevo. Las que tienen un problema salen primero. Cada una dice su estado con icono y color y, debajo, su día: "No se pudo enviar" con el del envío, "Venció hace 2 días" o "Vence en 5 días" con el del vencimiento.
 
 ### TEAM-14 · No se invita a quien ya es miembro activo
 No se envía nada y se avisa al dueño.
@@ -117,7 +117,7 @@ Recibe el rol de la invitación, que no se puede cambiar al aceptar. El miembro 
 Con otro correo no se acepta, y la invitación sigue vigente. Pasa cuando el enlace se abre con otra cuenta abierta: la pantalla dice qué cuenta está abierta en ese dispositivo y para qué correo es la invitación, y ofrece cambiar de cuenta o seguir con la actual.
 
 ### TEAM-19 · Una invitación caducada o cancelada no se acepta
-Se lee: "Esta invitación ya no es válida. Caducó o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva". Se avisa al abrir el enlace, antes de crear una cuenta. La pantalla ofrece ir a Bloque.
+Se lee: "Esta invitación ya no es válida. Venció o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva". Se avisa al abrir el enlace, antes de crear una cuenta. La pantalla ofrece ir a Bloque.
 
 ### TEAM-20 · Aceptar dos veces no crea dos miembros
 La segunda vez, la persona entra al negocio sin ver un error. Si ya le dieron de baja, la invitación aceptada no le devuelve el acceso: necesita otra.

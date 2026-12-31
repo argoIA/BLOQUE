@@ -22,8 +22,8 @@ export function sentNotice(results: InvitationResult[]): Notice {
     tone: failed || skipped ? "warning" : "success",
     title: sent ? `Enviamos ${invitationCount(sent)}.` : "No enviamos ninguna invitación.",
     text: [
-      sent === 1 && "Caduca en 7 días.",
-      sent > 1 && "Caducan en 7 días.",
+      sent === 1 && "Vence en 7 días.",
+      sent > 1 && "Vencen en 7 días.",
       failed && `${plural(failed, "no se pudo enviar", "no se pudieron enviar")}. Puedes reenviar desde la tabla.`,
       skipped && `${plural(skipped, "persona ya tenía", "personas ya tenían")} invitación o acceso.`,
     ]

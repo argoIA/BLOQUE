@@ -32,7 +32,7 @@ En código los colores se usan por su papel, nunca por su nombre: `bg-action`, n
 | Archivo | Títulos | Peso 600, ancho 106 %, separación −0,012 em | Une la app con el logo |
 | IBM Plex Sans | Textos, botones y cifras | Pesos 400, 500 y 600 | Distingue I, l y 1, y sus cifras miden lo mismo |
 
-- Los montos van siempre con `font-variant-numeric: tabular-nums` y alineados a la derecha.
+- Los montos van siempre con `font-variant-numeric: tabular-nums` y alineados a la derecha. En las tablas de Inventario, Productos y precios de un proveedor van a la izquierda, con su dato secundario debajo.
 - Las dos tienen acentos y ñ, y licencia SIL OFL 1.1, que permite uso comercial en web: [Archivo](https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt) · [IBM Plex Sans](https://github.com/google/fonts/blob/main/ofl/ibmplexsans/OFL.txt).
 - Peso de descarga (caracteres latinos): unos 90 KB y 40 KB.
 
@@ -119,6 +119,8 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 | Página con menú, en el teléfono | 32 y 120, para que el menú no tape nada |
 
 **Un dato por línea.** Nada de unir cantidad, fecha y persona con puntos, comas o guiones: primero qué, después cuándo y al final quién ("Por Andrés Argote", con `lib/shortName.ts`). Pueden seguir juntos dos datos que se leen como uno, como "5 sacos a $34,00". En los textos corridos lo hace `Lines`; en una tabla con sitio, cada dato va en su columna.
+
+**Tablas** (aprobado por Andrés el 2026-12-31). Pocas columnas: solo lo que ayuda a decidir. Lo demás, al abrir la fila. El nombre lleva debajo su dato secundario, y un estado lleva icono y color. Las fechas van en corto: "31 dic". Por debajo de `lg` (`isStacked` en `Table`) no hay cabecera: cada fila es una celda con un dato por línea y su botón al lado.
 
 ## Botones
 | Botón | Para qué |

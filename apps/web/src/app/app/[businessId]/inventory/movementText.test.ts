@@ -1,6 +1,6 @@
 import type { PurchaseMovement, StockOutMovement } from "@bloque/api/types";
 import { expect, test } from "vitest";
-import { detailsOf, fixLabel, movedQuantity, titleOf, traceLines } from "./movementText";
+import { detailsOf, lookOf, movementLabel, movedQuantity, titleOf, traceLines } from "./movementText";
 
 const today = "2026-12-29";
 const person = { firstName: "María", lastName: "López" };
@@ -47,14 +47,23 @@ test("describes a purchase and a stock-out", () => {
   expect(detailsOf(purchase, today)).toEqual([
     { name: "Compra", lines: ["10 sacos a $42,00"] },
     { name: "Fecha", lines: ["22 dic"] },
-    { name: "Registró", prefix: "Por ", lines: ["María López"] },
+    { name: "Registró", lines: ["María López"] },
   ]);
   expect(movedQuantity(purchase, "kg")).toBe("+100\u00a0kg");
   expect(titleOf(out)).toBe("Se dañó");
   expect(detailsOf(out, today).map(({ lines }) => lines)).toEqual([["Hoy"], ["María López"]]);
   expect(movedQuantity(out, "kg")).toBe("−2\u00a0kg");
-  expect(fixLabel(out, today)).toBe("Corregir salida de hoy: se dañó");
-  expect(fixLabel(purchase, today)).toBe("Corregir compra de 22 dic: Agro Mérida");
+  expect(movementLabel("Corregir", out, today)).toBe("Corregir salida de hoy: se dañó");
+  expect(movementLabel("Corregir", purchase, today)).toBe("Corregir compra de 22 dic: Agro Mérida");
+});
+
+test("gives each movement its icon, name and detail", () => {
+  expect(lookOf(purchase)).toMatchObject({ icon: "box", name: "Compra", detail: "Agro Mérida" });
+  expect(lookOf({ ...purchase, supplierName: null })).toMatchObject({ name: "Carga", detail: "Sin proveedor" });
+  expect(lookOf({ ...purchase, status: "cancelled" })).toMatchObject({ name: "Compra anulada", detail: "Agro Mérida" });
+  expect(lookOf(out)).toMatchObject({ icon: "alert-warning", name: "Se dañó", detail: "Por María López" });
+  expect(lookOf({ ...out, status: "cancelled" }).name).toBe("Salida anulada");
+  expect(detailsOf({ ...out, note: "Llovió" }, today).at(-1)).toEqual({ name: "Nota", lines: ["Llovió"] });
 });
 
 test("shows the rate of a purchase in bolívares", () => {

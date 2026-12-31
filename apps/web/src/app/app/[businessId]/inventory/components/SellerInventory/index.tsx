@@ -41,7 +41,7 @@ export function SellerInventory({ materials, at }: { materials: SellerMaterial[]
                     {material.isLow && <LowStock>{lowText(material.stock)}</LowStock>}
                   </th>
                   <td className={`${cell} text-right tabular-nums`}>
-                    <StockLeft material={material} />
+                    <StockLeft material={material} showsLoaded />
                   </td>
                 </tr>
               </tbody>

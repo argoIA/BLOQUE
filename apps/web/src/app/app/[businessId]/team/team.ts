@@ -18,6 +18,7 @@ export type SentInvitation = {
   role: Role;
   state: "current" | "expired" | "failed";
   when: string;
+  day: string;
 };
 
 export type NewInvitation = { id: string; email: string; role: Role };

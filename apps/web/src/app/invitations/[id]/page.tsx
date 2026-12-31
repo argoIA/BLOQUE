@@ -107,7 +107,7 @@ function NotValid({ email }: { email?: string }) {
   return (
     <InvitationScreen question="Esta invitación ya no es válida" available={false}>
       <p className={text}>
-        Caducó o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva.
+        Venció o la cancelaron. Habla con la persona que te invitó para que te envíe una nueva.
       </p>
       <ButtonLink href="/login" className="mt-8">
         Ir a Bloque

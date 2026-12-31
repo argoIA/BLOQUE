@@ -1,6 +1,6 @@
 import type { PriceRecord } from "@bloque/api/types";
 import { expect, test } from "vitest";
-import { historyByMaterial, risesOf, risesText, supplierTotals } from "./supplierPrices";
+import { historyByMaterial, latestChanges, supplierTotals } from "./supplierPrices";
 
 const record = (purchaseId: string, purchasedOn: string, unitCost: string, previousUnitCost: string | null) =>
   ({
@@ -27,7 +27,6 @@ const prices = [
   record("b", "2026-12-08", "4.2", "3.8"),
   record("a", "2026-11-24", "3.8", null),
 ];
-const today = "2026-12-29";
 
 test("adds up what a supplier was paid", () => {
   const { purchases, paid } = supplierTotals(prices);
@@ -35,15 +34,20 @@ test("adds up what a supplier was paid", () => {
   expect(paid).toBeCloseTo(1260);
 });
 
-test("compares the latest price with the first one", () => {
-  const [garlic] = historyByMaterial(prices, today);
-  expect(garlic?.unitCost).toBe("4.6");
-  expect(garlic?.since).toEqual({ tone: "up", text: "Subió 21 % desde el 24 nov" });
-  expect(historyByMaterial(prices.slice(2), today)[0]?.since).toBeNull();
+test("puts the purchases of a material together, the latest first", () => {
+  const [garlic] = historyByMaterial([...prices].reverse());
+  expect(garlic).toMatchObject({ id: "garlic", name: "Ajo criollo", measure: "kg" });
+  expect(garlic?.records[0]?.purchaseId).toBe("c");
 });
 
-test("counts only the latest prices that rose", () => {
-  expect(risesText(risesOf(prices))).toBe("Subió 1 precio");
-  expect(risesText(2)).toBe("Subió 2 precios");
-  expect(risesOf([{ ...prices[0]!, previousUnitCost: "5" }])).toBe(0);
+test("sums up how the latest prices changed", () => {
+  const rose = prices[0]!;
+  const fell = { ...rose, previousUnitCost: "5" };
+  expect(latestChanges(prices)).toEqual([{ tone: "up", text: "Subió 1 precio" }]);
+  expect(latestChanges([rose, rose, fell])).toEqual([
+    { tone: "up", text: "Subió 2 precios" },
+    { tone: "down", text: "Bajó 1 precio" },
+  ]);
+  expect(latestChanges([{ ...rose, previousUnitCost: null }])).toEqual([{ tone: "same", text: "Sin cambios" }]);
+  expect(latestChanges([])).toEqual([{ tone: "same", text: "Sin cambios" }]);
 });

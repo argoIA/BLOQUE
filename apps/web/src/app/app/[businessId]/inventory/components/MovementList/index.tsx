@@ -1,11 +1,16 @@
+"use client";
+
 import type { Material, Movement, PriceRecord } from "@bloque/api/types";
-import { ButtonLink } from "@/components/ButtonLink";
-import { useBones } from "@/components/Loading/useBones";
-import { PriceChange } from "@/components/PriceChange";
-import { listRow } from "@/components/Table/cell";
+import { useState } from "react";
+import { Button } from "@/components/Button";
+import { Icon } from "@/components/Icon";
+import { Table } from "@/components/Table";
+import { actionCell, cellDetail, headCell, wideCell } from "@/components/Table/cell";
+import { shortDay } from "@/lib/days";
+import { lowerFirst } from "@/lib/text";
 import { SectionTitle } from "../../../components/SectionTitle";
-import { detailsOf, fixLabel, movedQuantity, titleOf, traceLines } from "../../movementText";
-import { changeOf } from "../../priceNote";
+import { lookOf, movedQuantity, movementLabel } from "../../movementText";
+import { MovementDialog } from "../MovementDialog";
 
 type MovementListProps = {
   home: string;
@@ -15,63 +20,60 @@ type MovementListProps = {
   today: string;
 };
 
-export function MovementList({ home, material: { id, measure }, movements, prices, today }: MovementListProps) {
-  const bones = useBones();
+const columns = [
+  { name: "Fecha", className: "w-26" },
+  { name: "Movimiento", className: "" },
+  { name: "Cantidad", className: "w-36", align: "right" as const },
+  { name: <span className="sr-only">Detalle</span>, className: "w-26", align: "right" as const },
+];
+
+export function MovementList({ home, material, movements, prices, today }: MovementListProps) {
+  const [open, setOpen] = useState<Movement | null>(null);
+
   return (
     <section>
       <SectionTitle>Movimientos</SectionTitle>
-      <ul {...bones} className="mt-4 rounded-sm bg-surface-subtle p-2 forced-colors:border">
-        {movements.map((movement) => {
-          const isCancelled = movement.status === "cancelled";
-          const crossed = isCancelled ? "text-content-muted line-through" : "";
-          const price = prices.find(({ purchaseId }) => purchaseId === movement.id);
-          const change = price && !isCancelled ? changeOf(price) : null;
-          const href =
-            movement.kind === "purchase"
-              ? `${home}/purchases/${movement.id}?material=${id}`
-              : `${home}/${id}/stock-outs/${movement.id}`;
+      <div className="mt-4">
+        <Table label={`Movimientos de ${lowerFirst(material.name)}`} columns={columns} isStacked>
+          {movements.map((movement) => {
+            const { icon, color, name, detail } = lookOf(movement);
+            const day = shortDay(movement.movedOn, today);
+            const moved = movedQuantity(movement, material.measure);
+            const amount =
+              movement.status === "cancelled" ? <s className="text-content-muted">{moved}</s> : moved;
 
-          return (
-            <li key={movement.id} className={`@container ${listRow}`}>
-              <div className="flex justify-between gap-4 text-base/6">
-                <h3 className={`min-w-0 font-semibold wrap-anywhere ${crossed}`}>{titleOf(movement)}</h3>
-                <p className={`shrink-0 text-right tabular-nums ${crossed}`}>{movedQuantity(movement, measure)}</p>
-              </div>
-              <div className="mt-3 flex flex-col gap-3 text-sm/5 wrap-anywhere text-content-muted">
-                <dl className={`flex flex-col gap-3 @lg:grid @lg:grid-cols-3 ${crossed}`}>
-                  {detailsOf(movement, today).map(({ name, prefix, lines }) => (
-                    <div key={name}>
-                      <dt className="mb-2 hidden font-medium @lg:block">{name}</dt>
-                      {lines.map((line) => (
-                        <dd key={line} className="not-first-of-type:mt-3 @lg:text-content">
-                          {prefix && <span className="@lg:hidden">{prefix}</span>}
-                          {line}
-                        </dd>
-                      ))}
-                    </div>
-                  ))}
-                </dl>
-                {movement.kind === "stock_out" && movement.note && <p>«{movement.note}»</p>}
-                {change && <PriceChange tone={change.tone}>{change.text}</PriceChange>}
-                {traceLines(movement, id, measure, today).map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-              {!isCancelled && (
-                <ButtonLink
-                  variant="secondary"
-                  size="md"
-                  href={href}
-                  aria-label={fixLabel(movement, today)}
-                  className="mt-6"
-                >
-                  Corregir
-                </ButtonLink>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+            return (
+              <tbody key={movement.id}>
+                <tr>
+                  <td className={wideCell}>{day}</td>
+                  <th scope="row" className={headCell}>
+                    <span className={`flex gap-1.5 font-semibold ${color}`}>
+                      <Icon name={icon} size={18} className="mt-[3px] shrink-0" />
+                      <span className="min-w-0">{name}</span>
+                    </span>
+                    <span className={`${cellDetail} text-content-muted`}>{detail}</span>
+                    <span className="mt-3 block font-semibold tabular-nums lg:hidden">{amount}</span>
+                    <span className={`${cellDetail} text-content-muted lg:hidden`}>{day}</span>
+                  </th>
+                  <td className={`${wideCell} text-right font-semibold! tabular-nums`}>{amount}</td>
+                  <td className={actionCell}>
+                    <Button
+                      mobileIcon="eye"
+                      aria-label={movementLabel("Ver", movement, today)}
+                      onClick={() => setOpen(movement)}
+                    >
+                      Ver
+                    </Button>
+                  </td>
+                </tr>
+              </tbody>
+            );
+          })}
+        </Table>
+      </div>
+      {open && (
+        <MovementDialog {...{ home, material, prices, today }} movement={open} onClose={() => setOpen(null)} />
+      )}
     </section>
   );
 }

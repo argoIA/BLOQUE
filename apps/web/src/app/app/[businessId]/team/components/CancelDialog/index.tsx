@@ -48,7 +48,7 @@ export function CancelDialog(props: CancelDialogProps) {
       <p className="mt-2 text-base/6 wrap-anywhere">
         {invitation.state === "expired" ? (
           <>
-            La invitación de <strong className="font-semibold">{invitation.email}</strong> ya caducó. Al cancelarla,
+            La invitación de <strong className="font-semibold">{invitation.email}</strong> ya venció. Al cancelarla,
             sale de la lista.
           </>
         ) : (

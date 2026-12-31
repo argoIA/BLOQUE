@@ -103,12 +103,12 @@ export function ProductsBoard({ businessId, products, stock, at, initialView }: 
             <SearchField {...search} label="Buscar producto" none="No hay ningún producto con ese nombre." />
             {found.length > 0 && (
               <>
-                <div className={view === "table" ? "lg:hidden" : ""}>
-                  <ProductCards href={href} products={found} />
+                <div className={view === "cards" ? "lg:hidden" : ""}>
+                  <ProductTable href={href} products={found} />
                 </div>
-                {view === "table" && (
+                {view === "cards" && (
                   <div className="hidden lg:block">
-                    <ProductTable href={href} products={found} />
+                    <ProductCards href={href} products={found} />
                   </div>
                 )}
               </>

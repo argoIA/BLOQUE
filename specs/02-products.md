@@ -21,7 +21,7 @@ Cambia solo cuando cambia el inventario. No se guarda.
 Se dice que es antes de gastos. Si se vende por menos de lo que cuesta, se avisa y se deja guardar.
 
 ### PROD-05 · Los productos se ven en tarjetas o en tabla
-En el teléfono, siempre en tarjetas. En la computadora se elige y el dispositivo lo recuerda. Se ven los insumos, sus proveedores, el costo, el precio y la ganancia.
+En la computadora se elige y el dispositivo lo recuerda. Se ven los insumos, sus proveedores, el costo, el precio y la ganancia, que dice "Ganas" o "Pierdes" en la tabla. En el teléfono, siempre la tabla, con un dato por línea: nombre, precio, costo y ganancia. Los insumos y proveedores se ven al editar.
 
 ### PROD-06 · Se avisa si no alcanza para hacer uno
 Cuando lo que queda de alguno de sus insumos no llega para una unidad. Cuenta también lo que falta por enviar (INV-32).
@@ -65,7 +65,7 @@ Crear, editar, dejar de vender y recuperar. Todavía no se ve en ninguna pantall
 | PROD-02 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/UseFields/`, `apps/web/src/app/app/[businessId]/products/product.ts` |
 | PROD-03 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/products/productFacts.ts` |
 | PROD-04 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/Gain/`, `apps/web/src/app/app/[businessId]/products/components/ProductForm/` |
-| PROD-05 | `apps/web/src/app/app/[businessId]/products/(list)/page.tsx`, `apps/web/src/app/app/[businessId]/products/productsView.ts`, `apps/web/src/app/app/[businessId]/products/components/ProductsBoard/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/` |
+| PROD-05 | `apps/web/src/app/app/[businessId]/products/(list)/page.tsx`, `apps/web/src/app/app/[businessId]/products/productsView.ts`, `apps/web/src/app/app/[businessId]/products/components/ProductsBoard/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/`, `apps/web/src/app/app/[businessId]/products/components/GainText/` |
 | PROD-06 | `apps/web/src/app/app/[businessId]/products/stockedProducts.ts`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/`, `apps/web/src/app/app/[businessId]/products/components/SellerProducts/` |
 | PROD-07 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/[productId]/`, `apps/web/src/app/app/[businessId]/products/components/PriceAdvice/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/inventory/savedMessages.ts` |
 | PROD-08 | `supabase/migrations/20261229204500_archive_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/archived/`, `apps/web/src/app/app/[businessId]/products/useProductSave.ts`, `apps/web/src/app/app/[businessId]/components/RetiredList/`, `apps/web/src/app/app/[businessId]/undoChange.ts` |

@@ -22,7 +22,7 @@ export function ProductCards({ href, products }: { href: string; products: Stock
               <h2 className="mt-[11px] min-w-0 text-lg/[26px] font-bold wrap-anywhere">{product.name}</h2>
               <ButtonLink
                 variant="secondary"
-                mobileIcon="pencil"
+                size="md"
                 href={`${href}/${product.id}`}
                 aria-label={`Editar ${product.name}`}
               >

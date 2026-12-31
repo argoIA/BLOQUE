@@ -26,8 +26,10 @@ export const quantity = (value: number, measure: Measure) => {
   return `${shown} ${value === 1 ? "unidad" : "unidades"}`;
 };
 
+export const unitPrice = (value: number) => (value < 0.1 ? `$${thousandths.format(value)}` : money(value));
+
 export const perMeasure = (value: number, measure: Measure) =>
-  `${value < 0.1 ? `$${thousandths.format(value)}` : money(value)}/${measure === "kg" ? "kg" : "unidad"}`;
+  `${unitPrice(value)}/${measure === "kg" ? "kg" : "unidad"}`;
 
 export const typedMoney = (value: number) => cents.format(value);
 export const typedPrice = (value: string) => format([2, 6]).format(Number(value));

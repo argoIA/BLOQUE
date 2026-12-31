@@ -1,11 +1,17 @@
 import type { PriceRecord } from "@bloque/api/types";
-import { onDay } from "@/lib/days";
-import { changeOf, compare } from "./priceNote";
+import { changeOf } from "./priceNote";
 
-export const risesOf = (prices: PriceRecord[]) =>
-  prices.filter((price) => price.isLatest && changeOf(price)?.tone === "up").length;
+type LatestChange = { tone: "up" | "down" | "same"; text: string };
 
-export const risesText = (rises: number) => (rises === 1 ? "Subió 1 precio" : `Subió ${rises} precios`);
+export function latestChanges(prices: PriceRecord[]): LatestChange[] {
+  const tones = prices.filter(({ isLatest }) => isLatest).map((price) => changeOf(price)?.tone);
+  const changes = (["up", "down"] as const).flatMap((tone) => {
+    const count = tones.filter((one) => one === tone).length;
+    if (count === 0) return [];
+    return [{ tone, text: `${tone === "up" ? "Subió" : "Bajó"} ${count} ${count === 1 ? "precio" : "precios"}` }];
+  });
+  return changes.length > 0 ? changes : [{ tone: "same", text: "Sin cambios" }];
+}
 
 export function supplierTotals(prices: PriceRecord[]) {
   const paid = prices.reduce(
@@ -15,7 +21,7 @@ export function supplierTotals(prices: PriceRecord[]) {
   return { purchases: new Set(prices.map(({ purchaseId }) => purchaseId)).size, paid };
 }
 
-export function historyByMaterial(prices: PriceRecord[], today: string) {
+export function historyByMaterial(prices: PriceRecord[]) {
   const ids = [...new Set(prices.map(({ materialId }) => materialId))];
 
   return ids.flatMap((id) => {
@@ -23,10 +29,6 @@ export function historyByMaterial(prices: PriceRecord[], today: string) {
       .filter(({ materialId }) => materialId === id)
       .sort((a, b) => Number(b.isLatest) - Number(a.isLatest));
     const latest = records[0];
-    const first = records.at(-1);
-    if (!latest || !first) return [];
-    const change = records.length > 1 ? compare(Number(latest.unitCost), Number(first.unitCost)) : null;
-    const since = change && { tone: change.tone, text: `${change.text} desde ${onDay(first.purchasedOn, today)}` };
-    return [{ id, name: latest.materialName, measure: latest.measure, unitCost: latest.unitCost, since, records }];
+    return latest ? [{ id, name: latest.materialName, measure: latest.measure, records }] : [];
   });
 }

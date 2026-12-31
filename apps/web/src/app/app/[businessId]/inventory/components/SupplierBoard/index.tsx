@@ -30,6 +30,7 @@ export function SupplierBoard({ businessId, home, supplier, prices, today }: Sup
   return (
     <InnerView title={name} back={`${home}/suppliers`} notices={<Notices businessId={businessId} />}>
       <WithPanel
+        isWide
         panel={
           <>
             <div className="rounded-sm bg-surface-subtle px-4 py-6 lg:p-0">
@@ -45,7 +46,7 @@ export function SupplierBoard({ businessId, home, supplier, prices, today }: Sup
           </>
         }
       >
-        {historyByMaterial(prices, today).map((history) => (
+        {historyByMaterial(prices).map((history) => (
           <PriceHistory key={history.id} home={home} supplierId={id} history={history} today={today} />
         ))}
       </WithPanel>

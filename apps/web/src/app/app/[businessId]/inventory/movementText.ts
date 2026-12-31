@@ -1,4 +1,5 @@
 import type { Currency, Measure, Movement, Packaging, PriceRecord, StockOutReason } from "@bloque/api/types";
+import type { IconName } from "@/components/Icon/paths";
 import { count, money, quantity } from "@/lib/amounts";
 import { dayName, onDay, venezuelaDay } from "@/lib/days";
 import { shortName } from "@/lib/shortName";
@@ -23,7 +24,7 @@ const rateOf = (currency: Currency, rate: string | null | undefined) =>
 
 const present = (lines: (string | null | false | undefined)[]) => lines.filter((line): line is string => Boolean(line));
 
-function packagesOf({ packaging, packages }: Bought) {
+export function packagesOf({ packaging, packages }: Pick<Bought, "packaging" | "packages">) {
   const { one, many } = packagings[packaging];
   return `${count(Number(packages))} ${Number(packages) === 1 ? one : many}`;
 }
@@ -33,17 +34,41 @@ export const titleOf = (movement: Movement) => {
   return movement.supplierName ? `Compra a ${movement.supplierName}` : "Carga sin proveedor";
 };
 
+type Look = { icon: IconName; color: string; name: string; detail: string };
+
+const reasonLooks: Record<StockOutReason, Pick<Look, "icon" | "color">> = {
+  damaged: { icon: "alert-warning", color: "text-warning" },
+  returned: { icon: "arrow-left", color: "text-content" },
+  other: { icon: "minus", color: "text-content" },
+};
+
+export function lookOf(movement: Movement): Look {
+  const isPurchase = movement.kind === "purchase";
+  const detail = isPurchase
+    ? (movement.supplierName ?? "Sin proveedor")
+    : `Por ${shortName(movement.firstName, movement.lastName)}`;
+  const noun = isPurchase ? capital(purchaseNoun(movement.supplierName)) : "Salida";
+
+  if (movement.status === "cancelled") {
+    return { icon: "alert-error", color: "text-content-muted", name: `${noun} anulada`, detail };
+  }
+  if (isPurchase) return { icon: "box", color: "text-content", name: noun, detail };
+  return { ...reasonLooks[movement.reason], name: reasonNames[movement.reason], detail };
+}
+
 type Priced = Pick<PriceRecord, "packaging" | "content" | "packages" | "price" | "currency" | "rate">;
 
 export const boughtLines = (line: Priced) => present([boughtOf(line, line.currency), rateOf(line.currency, line.rate)]);
 
-type Detail = { name: string; prefix?: string; lines: string[] };
+type Detail = { name: string; lines: string[] };
 
 export function detailsOf(movement: Movement, today: string): Detail[] {
   const { movedOn, firstName, lastName } = movement;
   const when = { name: "Fecha", lines: [dayName(movedOn, today)] };
-  const who = { name: "Registró", prefix: "Por ", lines: [shortName(firstName, lastName)] };
-  if (movement.kind === "stock_out") return [when, who];
+  const who = { name: "Registró", lines: [shortName(firstName, lastName)] };
+  if (movement.kind === "stock_out") {
+    return [when, who, ...(movement.note ? [{ name: "Nota", lines: [movement.note] }] : [])];
+  }
   return [{ name: capital(purchaseNoun(movement.supplierName)), lines: boughtLines(movement) }, when, who];
 }
 
@@ -85,9 +110,9 @@ export function traceLines(movement: Movement, materialId: string, measure: Meas
   return before.length > 0 ? [`Corregido ${who}`, ...before.map((line) => `Antes: ${line}`)] : [];
 }
 
-export function fixLabel(movement: Movement, today: string) {
+export function movementLabel(action: string, movement: Movement, today: string) {
   const day = dayName(movement.movedOn, today).toLowerCase();
-  if (movement.kind === "stock_out") return `Corregir salida de ${day}: ${lowerFirst(titleOf(movement))}`;
+  if (movement.kind === "stock_out") return `${action} salida de ${day}: ${lowerFirst(titleOf(movement))}`;
   const from = movement.supplierName ? `: ${movement.supplierName}` : "";
-  return `Corregir ${purchaseNoun(movement.supplierName)} de ${day}${from}`;
+  return `${action} ${purchaseNoun(movement.supplierName)} de ${day}${from}`;
 }

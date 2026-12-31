@@ -1,14 +1,21 @@
 "use client";
 
-import { ButtonLink } from "@/components/ButtonLink";
+import type { PriceRecord } from "@bloque/api/types";
+import { useState } from "react";
+import { Button } from "@/components/Button";
+import { Lines } from "@/components/Lines";
 import { useBones } from "@/components/Loading/useBones";
 import { PriceChange } from "@/components/PriceChange";
-import { listRow } from "@/components/Table/cell";
-import { perMeasure } from "@/lib/amounts";
-import { dayName } from "@/lib/days";
-import { boughtLines } from "../../movementText";
+import { Table } from "@/components/Table";
+import { actionCell, cellDetail, headCell, wideCell } from "@/components/Table/cell";
+import { perMeasure, unitPrice } from "@/lib/amounts";
+import { dayName, shortDay } from "@/lib/days";
+import { lowerFirst } from "@/lib/text";
+import { SectionTitle } from "../../../components/SectionTitle";
+import { boughtLines, packagesOf } from "../../movementText";
 import { changeOf } from "../../priceNote";
 import type { historyByMaterial } from "../../supplierPrices";
+import { DetailDialog } from "../DetailDialog";
 
 type PriceHistoryProps = {
   home: string;
@@ -18,56 +25,78 @@ type PriceHistoryProps = {
 };
 
 export function PriceHistory({ home, supplierId, history, today }: PriceHistoryProps) {
-  const bones = useBones();
-  const { name, measure, unitCost, since, records } = history;
+  const [open, setOpen] = useState<PriceRecord | null>(null);
+  const { name, measure, records } = history;
+  const material = lowerFirst(name);
+  const columns = [
+    { name: "Fecha", className: "w-26" },
+    { name: "Compraste", className: "" },
+    { name: `Precio por ${measure === "kg" ? "kilo" : "unidad"}`, className: "w-44" },
+    { name: <span className="sr-only">Detalle</span>, className: "w-26", align: "right" as const },
+  ];
+
+  function priceOf(record: PriceRecord) {
+    const change = changeOf(record);
+    return change && <PriceChange tone={change.tone}>{change.text}</PriceChange>;
+  }
 
   return (
-    <section {...bones} className="rounded-sm bg-surface-subtle p-2 forced-colors:border">
-      <div className="px-3 pt-6 pb-6 text-lg/[26px] font-semibold">
-        <div className="flex justify-between gap-4">
-          <h2 className="min-w-0 wrap-anywhere">{name}</h2>
-          <p className="shrink-0 tabular-nums">{perMeasure(Number(unitCost), measure)}</p>
-        </div>
-        {since && (
-          <p className="mt-3">
-            <PriceChange tone={since.tone}>{since.text}</PriceChange>
-          </p>
-        )}
+    <section>
+      <div {...useBones()}>
+        <SectionTitle>{name}</SectionTitle>
       </div>
-      <ul>
-        {records.map((record) => {
-          const change = changeOf(record);
-          const day = dayName(record.purchasedOn, today);
+      <div className="mt-4">
+        <Table label={`Precios de ${material}`} columns={columns} isStacked>
+          {records.map((record) => {
+            const day = shortDay(record.purchasedOn, today);
+            const change = priceOf(record);
+            const cost = Number(record.unitCost);
 
-          return (
-            <li key={record.purchaseId} className={listRow}>
-              <div className="flex justify-between gap-4">
-                <div className="min-w-0 wrap-anywhere">
-                  <h3 className="text-base/6 font-semibold">{day}</h3>
-                  {boughtLines(record).map((line) => (
-                    <p key={line} className="mt-3 text-sm/5 text-content-muted">
-                      {line}
-                    </p>
-                  ))}
-                </div>
-                <div className="flex shrink-0 flex-col items-end gap-3 tabular-nums">
-                  <p className="text-base/6">{perMeasure(Number(record.unitCost), measure)}</p>
-                  {change && <PriceChange tone={change.tone}>{change.text}</PriceChange>}
-                </div>
-              </div>
-              <ButtonLink
-                variant="secondary"
-                size="md"
-                href={`${home}/purchases/${record.purchaseId}?supplier=${supplierId}`}
-                aria-label={`Corregir compra de ${day.toLowerCase()}: ${name}`}
-                className="mt-6"
-              >
-                Corregir
-              </ButtonLink>
-            </li>
-          );
-        })}
-      </ul>
+            return (
+              <tbody key={record.purchaseId}>
+                <tr>
+                  <th scope="row" className={headCell}>
+                    <span className="block font-semibold">{day}</span>
+                    <span className={`${cellDetail} text-content-muted lg:hidden`}>{packagesOf(record)}</span>
+                    <span className="mt-3 block font-semibold tabular-nums lg:hidden">{perMeasure(cost, measure)}</span>
+                    {change && <span className="mt-3 block lg:hidden">{change}</span>}
+                  </th>
+                  <td className={wideCell}>{packagesOf(record)}</td>
+                  <td className={`${wideCell} tabular-nums`}>
+                    <span className="block font-semibold">{unitPrice(cost)}</span>
+                    {change && <span className="mt-3 block">{change}</span>}
+                  </td>
+                  <td className={actionCell}>
+                    <Button
+                      mobileIcon="eye"
+                      aria-label={`Ver compra de ${day}: ${material}`}
+                      onClick={() => setOpen(record)}
+                    >
+                      Ver
+                    </Button>
+                  </td>
+                </tr>
+              </tbody>
+            );
+          })}
+        </Table>
+      </div>
+      {open && (
+        <DetailDialog
+          title={`Compra de ${material}`}
+          rows={[
+            { name: "Compra", value: <Lines text={boughtLines(open).join("\n")} /> },
+            { name: "Te salió a", value: perMeasure(Number(open.unitCost), measure) },
+            ...(changeOf(open) ? [{ name: "Precio", value: priceOf(open) }] : []),
+            { name: "Fecha", value: dayName(open.purchasedOn, today) },
+          ]}
+          fix={{
+            href: `${home}/purchases/${open.purchaseId}?supplier=${supplierId}`,
+            label: `Corregir compra de ${shortDay(open.purchasedOn, today)}: ${material}`,
+          }}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </section>
   );
 }

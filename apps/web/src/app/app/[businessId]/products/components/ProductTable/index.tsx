@@ -1,60 +1,57 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { Lines } from "@/components/Lines";
 import { Table } from "@/components/Table";
-import { cell, cellDetail } from "@/components/Table/cell";
+import { actionCell, cellDetail, headCell, rowTitle, wideCell } from "@/components/Table/cell";
 import { LowStock } from "../../../components/LowStock";
 import { productFacts } from "../../productFacts";
 import type { StockedProduct } from "../../stockedProducts";
-import { Gain } from "../Gain";
+import { GainText } from "../GainText";
 
-const wideOnly = "hidden min-[87.5rem]:table-cell";
 const columns = [
   { name: "Producto", className: "" },
-  { name: "Insumos", className: `${wideOnly} w-[16%]` },
-  { name: "Proveedor", className: `${wideOnly} w-[16%]` },
-  { name: "Te cuesta", className: "w-28", align: "right" as const },
-  { name: "Lo vendes a", className: "w-30", align: "right" as const },
-  { name: "Ganas", className: "w-40", align: "right" as const },
-  { name: <span className="sr-only">Editar</span>, className: "w-26", align: "right" as const },
+  { name: "Precio", className: "w-[25%]" },
+  { name: "Ganancia", className: "w-[23%]" },
+  { name: <span className="sr-only">Editar</span>, className: "w-28", align: "right" as const },
 ];
-const detail = `${cellDetail} text-content-muted min-[87.5rem]:hidden`;
-const amountCell = `${cell} text-right tabular-nums`;
+const darkOnMobile =
+  "max-lg:border-transparent max-lg:bg-action max-lg:text-on-action max-lg:hover:bg-action-hover max-lg:hover:text-on-action max-lg:active:bg-action-active";
+const detail = `${cellDetail} text-content-muted`;
 
 export function ProductTable({ href, products }: { href: string; products: StockedProduct[] }) {
   return (
-    <Table label="Productos" columns={columns}>
+    <Table label="Productos" columns={columns} isStacked>
       {products.map((product) => {
         const { materials, suppliers, cost, price, gain } = productFacts(product);
 
         return (
           <tbody key={product.id}>
             <tr>
-              <th scope="row" className={`${cell} text-left`}>
-                <strong className="font-bold">{product.name}</strong>
-                <span className={detail}>
+              <th scope="row" className={headCell}>
+                <span className={rowTitle}>{product.name}</span>
+                <span className={`${detail} max-lg:hidden`}>
                   <Lines text={materials} />
                 </span>
-                <span className={detail}>{suppliers}</span>
-                {product.isCostLate && (
-                  <span className="mt-3 block text-sm/5 font-normal text-content-muted">
-                    El costo no cuenta las cargas por enviar.
-                  </span>
-                )}
+                <span className={`${detail} max-lg:hidden`}>{suppliers}</span>
+                <span className="mt-3 block font-semibold tabular-nums lg:hidden">Precio: {price}</span>
+                <span className={`${detail} tabular-nums lg:hidden`}>Te cuesta {cost}</span>
+                <span className={`${cellDetail} tabular-nums lg:hidden`}>
+                  <GainText gain={gain} />
+                </span>
+                {product.isCostLate && <span className={detail}>El costo no cuenta las cargas por enviar.</span>}
                 {!product.enoughForOne && <LowStock>No alcanza para uno</LowStock>}
               </th>
-              <td className={`${cell} ${wideOnly}`}>
-                <Lines text={materials} />
+              <td className={`${wideCell} tabular-nums`}>
+                <span className="block font-semibold">{price}</span>
+                <span className={detail}>Te cuesta {cost}</span>
               </td>
-              <td className={`${cell} ${wideOnly}`}>{suppliers}</td>
-              <td className={amountCell}>{cost}</td>
-              <td className={amountCell}>{price}</td>
-              <td className={`${amountCell} font-semibold!`}>
-                <Gain gain={gain} saysLoss />
+              <td className={`${wideCell} tabular-nums`}>
+                <GainText gain={gain} />
               </td>
-              <td className={`${cell} pl-0! text-right`}>
+              <td className={actionCell}>
                 <ButtonLink
                   variant="secondary"
-                  size="sm"
+                  mobileIcon="pencil"
+                  className={darkOnMobile}
                   href={`${href}/${product.id}`}
                   aria-label={`Editar ${product.name}`}
                 >
