@@ -8,17 +8,21 @@ import { listCard } from "@/components/Table/cell";
 import { dayName } from "@/lib/days";
 import { BottomBar } from "../../../components/BottomBar";
 import { InnerView } from "../../../components/InnerView";
+import { SearchField } from "../../../components/SearchField";
+import { useSearch } from "../../../components/SearchField/useSearch";
 import { risesOf, risesText } from "../../supplierPrices";
 
 type SupplierListProps = { home: string; suppliers: Supplier[]; prices: PriceRecord[]; today: string };
 
 export function SupplierList({ home, suppliers, prices, today }: SupplierListProps) {
   const bones = useBones();
+  const { found, ...search } = useSearch(suppliers);
   return (
-    <InnerView title="Proveedores" subtitle="Toca uno para ver cómo cambian sus precios." back={home}>
+    <InnerView title="Proveedores" subtitle="Mira cómo cambian sus precios." back={home}>
       <div className="pb-10 lg:max-w-160 lg:pb-0">
+        <SearchField {...search} label="Buscar proveedor" none="No hay ningún proveedor con ese nombre." />
         <ul {...bones} className="flex flex-col gap-4">
-          {suppliers.map(({ id, name, lastPurchasedOn }) => {
+          {found.map(({ id, name, lastPurchasedOn }) => {
             const rises = risesOf(prices.filter(({ supplierId }) => supplierId === id));
 
             return (

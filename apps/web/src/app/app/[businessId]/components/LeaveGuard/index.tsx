@@ -9,7 +9,10 @@ function leavesTo(event: MouseEvent) {
   return link.pathname + link.search;
 }
 
-export function LeaveGuard() {
+const isGuarded = () => Boolean((window.history.state as { isGuarded?: boolean } | null)?.isGuarded);
+const stayHere = () => window.history.pushState({ ...window.history.state, isGuarded: true }, "", window.location.href);
+
+export function LeaveGuard({ back }: { back: string }) {
   const goTo = useLeave();
   const [next, setNext] = useState<string | null>(null);
 
@@ -21,15 +24,23 @@ export function LeaveGuard() {
       event.stopPropagation();
       setNext(path);
     }
+    function askOnBack() {
+      if (isGuarded()) return;
+      stayHere();
+      setNext(back);
+    }
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
 
+    if (!isGuarded()) stayHere();
+    window.addEventListener("popstate", askOnBack);
     window.addEventListener("click", ask, true);
     window.addEventListener("beforeunload", warn);
     return () => {
+      window.removeEventListener("popstate", askOnBack);
       window.removeEventListener("click", ask, true);
       window.removeEventListener("beforeunload", warn);
     };
-  }, []);
+  }, [back]);
 
   if (next === null) return null;
 

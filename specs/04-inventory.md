@@ -46,6 +46,9 @@ Con el último precio en dólares. Si se paga en bolívares, el precio se deja v
 ### INV-12 · Una carga a medias no pasa sola a otro proveedor
 Si hay cantidades escritas y se elige otro proveedor, se pregunta: seguir con la carga, pasarla al otro o descartarla. Salir de la pantalla la conserva. Descartarla pide confirmación. Quitar un insumo de la lista se puede recuperar.
 
+### INV-35 · Cargar desde la ficha de un proveedor lo trae puesto
+Con sus insumos, como en INV-11. Si hay otra carga con cantidades, se pregunta como en INV-12.
+
 ### INV-13 · Una carga sin proveedor propone el costo promedio
 Si el insumo ya existe. Se puede aceptar o escribir otro precio.
 
@@ -100,7 +103,7 @@ Al escribirlo y al guardar. Si con el costo nuevo un producto deja menos gananci
 ### INV-28 · Un insumo se puede dejar de usar
 Sale de las listas y del total, conserva su historial y se puede recuperar. No se puede mientras lo use un producto activo. Volver a comprarlo lo recupera.
 
-### INV-29 · Con más de 10 insumos aparece un buscador
+### INV-29 · Con más de 10 insumos o proveedores aparece un buscador
 No distingue mayúsculas ni acentos.
 
 ## Reglas: permisos
@@ -126,7 +129,7 @@ Lo guardado queda en el dispositivo como "por enviar", sigue ahí si se apaga y 
 Cambian algo que otra persona pudo tocar.
 
 ### INV-34 · Salir con cambios sin guardar pregunta antes
-Al sacar, corregir una compra o una salida y editar un insumo o un producto, si se cambió algo y se toca un enlace para salir. Cerrar o recargar la página también avisa. El botón de atrás del navegador todavía no.
+Al sacar, corregir una compra o una salida y editar un insumo o un producto, si se cambió algo y se toca un enlace para salir. Cerrar o recargar la página también avisa. El botón de atrás del navegador pregunta igual y, si se confirma, lleva a donde lleva "Volver".
 
 ## Cuando sale mal
 | Situación | Qué pasa |
@@ -180,4 +183,5 @@ Al sacar, corregir una compra o una salida y editar un insumo o un producto, si 
 | INV-31 | `supabase/migrations/20261229200000_create_inventory.sql`, `supabase/migrations/20261229205000_read_inventory.sql`, `supabase/migrations/20261229233000_show_stock_after_purchase.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/components/SellerInventory/` |
 | INV-32 | `apps/web/src/app/app/[businessId]/components/HomeBoard/`, `supabase/migrations/20261230110000_tell_which_changes_are_saved.sql`, `apps/api/src/modules/inventory/materials.repository.ts`, `apps/web/src/app/app/[businessId]/components/LastSeen/`, `apps/web/src/app/app/[businessId]/inventory/unsentText.ts`, `apps/web/src/app/app/[businessId]/inventory/readInventory.ts`, `apps/web/src/app/app/[businessId]/outbox/`, `apps/web/src/app/app/[businessId]/components/OutboxProvider/`, `apps/web/src/app/app/[businessId]/components/Outbox/`, `apps/web/src/app/app/[businessId]/components/Workspace/`, `apps/web/src/app/app/[businessId]/components/OfflinePage/`, `apps/web/src/app/app/[businessId]/components/Remember/`, `apps/web/src/app/api/outbox/`, `apps/web/src/app/api/ping/`, `apps/web/src/lib/serverTime.ts`, `apps/web/src/app/app/[businessId]/inventory/components/LoadBoard/`, `apps/web/src/app/app/[businessId]/inventory/components/NewStockOut/` |
 | INV-33 | `apps/web/src/app/app/[businessId]/inventory/correctionActions.ts`, `apps/web/src/app/app/[businessId]/inventory/materialActions.ts`, `apps/web/src/app/app/[businessId]/undoChange.ts` |
-| INV-34 | `apps/web/src/app/app/[businessId]/components/LeaveGuard/`, `apps/web/src/app/app/[businessId]/components/InnerView/` (falta el botón de atrás del navegador) |
+| INV-34 | `apps/web/src/app/app/[businessId]/components/LeaveGuard/`, `apps/web/src/app/app/[businessId]/components/InnerView/` |
+| INV-35 | `apps/web/src/app/app/[businessId]/inventory/openLoad.ts`, `apps/web/src/app/app/[businessId]/inventory/components/LoadBoard/`, `apps/web/src/app/app/[businessId]/inventory/components/LoadFlow/` |

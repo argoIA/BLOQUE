@@ -22,7 +22,7 @@ export function SupplierBoard({ businessId, home, supplier, prices, today }: Sup
   const { id, name, lastPurchasedOn } = supplier;
   const { purchases, paid } = supplierTotals(prices);
   const load = (
-    <ButtonLink href={`${home}/new`} icon="plus">
+    <ButtonLink href={`${home}/new?supplier=${id}`} icon="plus">
       Cargar inventario
     </ButtonLink>
   );

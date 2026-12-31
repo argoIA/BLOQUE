@@ -7,6 +7,7 @@ import { sameName } from "@/lib/text";
 import { useLeave } from "../../../useLeave";
 import { pickSupplier } from "../../changeLoad";
 import { checkEntry, checkLines } from "../../checkLoad";
+import { openLoad } from "../../openLoad";
 import { emptyLoad, isEntryBlank, isStarted, type Line, type Load, parseLoad, withEntry } from "../../load";
 import { useErrors } from "../../useErrors";
 import { useLoad } from "../../useLoad";
@@ -19,31 +20,30 @@ import { PaymentFields } from "../PaymentFields";
 import { SupplierStep } from "../SupplierStep";
 
 type Shelf = { materials: Material[]; suppliers: Supplier[]; today: string };
-type LoadFlowProps = Shelf & { businessId: string; draftKey: string; start?: Load };
+type LoadFlowProps = Shelf & { businessId: string; draftKey: string; start?: Load; from?: Supplier };
 
-export function LoadFlow({ businessId, draftKey, start, materials, suppliers, today }: LoadFlowProps) {
+export function LoadFlow({ businessId, draftKey, start, from, materials, suppliers, today }: LoadFlowProps) {
   const isLoading = useIsLoading();
   const goTo = useLeave();
   const home = `/app/${businessId}/inventory`;
-  const { load, rate, known, hasConverted, setLoad, pay, forgetConversion } = useLoad(() =>
-    parseLoad(readDraft(draftKey), today, start),
-  );
-  const { errors, problem, show, clear, clearAll } = useErrors();
-  const [removed, setRemoved] = useState<{ line: Line; index: number } | null>(null);
-  const [asking, setAsking] = useState<Asking | null>(null);
-  const isDone = useRef(false);
-  const { isSaving, send } = useSendLoad({ businessId, rate, suppliers, onSaved: finish, onProblem: show });
-  const { step, go } = useStep(
-    () => (load.lines.length > 0 ? "lines" : suppliers.length > 0 && isEntryBlank(load.entry) ? "supplier" : "entry"),
-    load.lines.length > 0 || removed !== null,
-  );
-
-  const context = { materials, hasRate: rate !== null, today };
   const shelf = {
     suppliers,
     archived: new Set(materials.filter(({ status }) => status === "archived").map(({ id }) => id)),
     today,
   };
+  const [opened] = useState(() => openLoad(parseLoad(readDraft(draftKey), today, start), from, shelf));
+  const { load, rate, known, hasConverted, setLoad, pay, forgetConversion } = useLoad(() => opened.load);
+  const { errors, problem, show, clear, clearAll } = useErrors();
+  const [removed, setRemoved] = useState<{ line: Line; index: number } | null>(null);
+  const [asking, setAsking] = useState<Asking | null>(opened.swapTo ? { name: "swap", next: opened.swapTo } : null);
+  const isDone = useRef(false);
+  const { isSaving, send } = useSendLoad({ businessId, rate, suppliers, onSaved: finish, onProblem: show });
+  const { step, go } = useStep(
+    () => (load.lines.length > 0 ? "lines" : !from && suppliers.length > 0 && isEntryBlank(load.entry) ? "supplier" : "entry"),
+    load.lines.length > 0 || removed !== null,
+  );
+
+  const context = { materials, hasRate: rate !== null, today };
 
   useEffect(() => {
     if (isDone.current || isLoading) return;
@@ -91,7 +91,8 @@ export function LoadFlow({ businessId, draftKey, start, materials, suppliers, to
     send(load);
   }
 
-  const back = load.lines.length > 0 ? () => go("lines") : suppliers.length > 0 ? () => go("supplier") : home;
+  const before = from ? `${home}/suppliers/${from.id}` : suppliers.length > 0 ? () => go("supplier") : home;
+  const back = load.lines.length > 0 ? () => go("lines") : before;
   const payment = (
     <PaymentFields
       payment={load}
@@ -153,7 +154,7 @@ export function LoadFlow({ businessId, draftKey, start, materials, suppliers, to
           problem={problem}
           isSaving={isSaving}
           removed={removed?.line ?? null}
-          back={suppliers.length > 0 ? () => go("supplier") : home}
+          back={before}
           payment={payment}
           onLine={(line, change) => {
             clear(...Object.keys(change).map((key) => `${key}:${line.id}`));

@@ -127,7 +127,7 @@ function SupplierField({ load: { supplier, withoutSupplier }, error, onChange }:
         className="mt-4 w-full"
         onClick={() => onChange({ withoutSupplier: true, supplier: "" })}
       >
-        Registrar sin proveedor
+        Cargar sin proveedor
       </Button>
     </div>
   );

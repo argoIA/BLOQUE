@@ -58,31 +58,30 @@ export function RetiredList({ businessId, home, title, kind, words, items, resto
         {found.length > 0 && (
           <ul {...bones} className="rounded-sm bg-surface-subtle p-2 forced-colors:border">
             {found.map((item) => (
-              <li
-                key={item.id}
-                className={`flex items-center justify-between gap-4 ${listRow}`}
-              >
-                <span className="min-w-0 text-base/6 font-semibold wrap-anywhere">{item.name}</span>
-                <Button
-                  variant="secondary"
-                  aria-label={`Recuperar ${item.name}`}
-                  loading={pending && chosen === item.id}
-                  disabled={pending && chosen !== item.id}
-                  onClick={() => bringBack(item)}
-                  className="shrink-0"
-                >
-                  Recuperar
-                </Button>
+              <li key={item.id} className={listRow}>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="min-w-0 text-base/6 font-semibold wrap-anywhere">{item.name}</span>
+                  <Button
+                    variant="secondary"
+                    aria-label={`Recuperar ${item.name}`}
+                    loading={pending && chosen === item.id}
+                    disabled={pending && chosen !== item.id}
+                    onClick={() => bringBack(item)}
+                    className="shrink-0"
+                  >
+                    Recuperar
+                  </Button>
+                </div>
+                {chosen === item.id && (failed || isRefused) && (
+                  <div className="mt-6">
+                    <InlineMessage tone="error" title="No pudimos recuperarlo.">
+                      {isRefused ? words.blocked : "Revisa tu conexión e inténtalo otra vez."}
+                    </InlineMessage>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
-        )}
-        {(failed || isRefused) && (
-          <div className="mt-6">
-            <InlineMessage tone="error" title="No pudimos recuperarlo.">
-              {isRefused ? words.blocked : "Revisa tu conexión e inténtalo otra vez."}
-            </InlineMessage>
-          </div>
         )}
       </div>
       <BottomBar>

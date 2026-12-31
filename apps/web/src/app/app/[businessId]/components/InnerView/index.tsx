@@ -53,7 +53,7 @@ export function InnerView({ title, subtitle, back, notices, isDirty = false, chi
         </p>
       )}
       {notices}
-      {isDirty && <LeaveGuard />}
+      {isDirty && typeof back === "string" && <LeaveGuard back={back} />}
       <div inert={isLoading} className="mt-8 flex grow flex-col lg:mt-10">{children}</div>
     </div>
   );

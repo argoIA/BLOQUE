@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { applyRates, changePayment, pickSupplier } from "./changeLoad";
 import { checkEntry, checkLines } from "./checkLoad";
 import { emptyLoad, type Line, type Load, newEntry, parseLoad, toPurchase, withEntry } from "./load";
+import { openLoad } from "./openLoad";
 import { offersOf, priceNote } from "./priceNote";
 import { rateFor, type RatesByDay } from "./rates";
 import { priceMessages, riseText } from "./savedMessages";
@@ -87,7 +88,7 @@ test("INV-07 and INV-02: what is missing or does not match is said", () => {
   const context = { materials: [material()], hasRate: true, today };
   const entry = { ...newEntry(), name: "ajo CRIOLLO", packaging: "pack" as const };
   expect(checkEntry(load({ lines: [], entry, supplier: "" }), true, context)).toEqual({
-    supplier: "Escribe el proveedor o registra sin proveedor.",
+    supplier: "Escribe el proveedor o carga sin proveedor.",
     name: "Ajo criollo se mide en kilos.",
     content: "Escribe cuántas trae.",
     price: "Escribe un precio mayor que cero.",
@@ -141,4 +142,14 @@ test("INV-01: a similar name is suggested, an equal one is not", () => {
   expect(similarTo("ajo", [material()])).toHaveLength(1);
   expect(similarTo("AJO criollo", [material()])).toHaveLength(0);
   expect(similarTo("aj", [material()])).toHaveLength(0);
+});
+
+test("INV-35: loading from a supplier brings its materials and never drops another load", () => {
+  const shelf = { suppliers: [agro(), agro({ id: "sur", name: "Sur" })], archived: new Set<string>(), today };
+  const [first, second] = shelf.suppliers;
+  expect(openLoad(emptyLoad(today), undefined, shelf).load.supplier).toBe("");
+  expect(openLoad(emptyLoad(today), first, shelf).load.lines.map(({ name }) => name)).toEqual(["Ajo criollo"]);
+  const kept = load();
+  expect(openLoad(kept, second, shelf)).toEqual({ load: kept, swapTo: "Sur" });
+  expect(openLoad(kept, first, shelf)).toEqual({ load: kept, swapTo: null });
 });

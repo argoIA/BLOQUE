@@ -25,7 +25,7 @@ export const applyRates = (load: Load, known: RatesByDay): Load =>
 
 export type Pick = { step: "entry" | "lines"; load: Load } | { step: "swap"; next: string };
 
-type Shelf = { suppliers: Supplier[]; archived: Set<string>; today: string };
+export type Shelf = { suppliers: Supplier[]; archived: Set<string>; today: string };
 
 export function pickSupplier(load: Load, name: string, { suppliers, archived, today }: Shelf, isFresh = false): Pick {
   const known = suppliers.find((supplier) => sameName(supplier.name, name));

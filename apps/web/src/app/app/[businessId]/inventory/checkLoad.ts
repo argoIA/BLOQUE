@@ -43,7 +43,7 @@ export function checkEntry(load: Load, asksSupplier: boolean, { materials, hasRa
     ...checkPayment(load, hasRate, today),
     ...(asksSupplier &&
       !withoutSupplier &&
-      !supplier.trim() && { supplier: "Escribe el proveedor o registra sin proveedor." }),
+      !supplier.trim() && { supplier: "Escribe el proveedor o carga sin proveedor." }),
     ...(name && { name }),
     ...(!contentOf(entry) && {
       content: entry.packaging === "pack" ? "Escribe cuántas trae." : "Escribe cuántos kilos trae.",
