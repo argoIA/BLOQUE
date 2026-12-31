@@ -171,7 +171,7 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 | TEAM-08 | `supabase/migrations/20261223220000_register_businesses.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/onboarding/business/` |
 | TEAM-09 | `supabase/migrations/20261224120000_invite_members.sql`, `supabase/migrations/20261228191000_invite_several_members.sql`, `supabase/migrations/20261228192000_change_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` (falta editar el negocio) |
 | TEAM-10 | `supabase/migrations/20261223210000_add_profile_to_users.sql`, `apps/api/src/lib/session.ts`, `apps/api/src/modules/users/` |
-| TEAM-11 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/api/src/lib/mail.ts`, `apps/web/src/app/app/[businessId]/team/` (falta el envío en producción) |
+| TEAM-11 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/api/src/lib/mail.ts`, `apps/web/src/app/app/[businessId]/team/` (falta marcar los correos que rebotan) |
 | TEAM-12 | `supabase/migrations/20261228191000_invite_several_members.sql`, `supabase/migrations/20261224180000_accept_invitations.sql` |
 | TEAM-13 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |
 | TEAM-14 | `supabase/migrations/20261228191000_invite_several_members.sql`, `apps/api/src/modules/businesses/`, `apps/web/src/app/app/[businessId]/team/` |

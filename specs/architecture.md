@@ -97,6 +97,6 @@ Todo es **P**:
 | `orders` | Pedidos, ajustes e historial | `clients`, `products`, `inventory` |
 
 ## Antes de publicar
-- **Correo:** configurar Resend con un dominio propio y pasar al Supabase remoto los ajustes de `supabase/config.jsonc`: caducidad del código, espera entre envíos, confirmación del correo y plantilla. Las invitaciones solo se envían al buzón local (`apps/api/src/lib/mail.ts`). Falta enviarlas con Resend en un solo lote de hasta 100, con clave de idempotencia, y recibir su webhook de rebotes para marcar como "No se pudo enviar" la invitación cuyo correo rebota.
+- **Correo:** en producción, la API envía las invitaciones con Resend (`RESEND_API_KEY`) en un solo lote de hasta 100 y con clave de idempotencia. Si existe `MAILPIT_URL`, van al buzón local: solo se define en local. El Supabase remoto lleva los ajustes de `supabase/config.jsonc` y envía el código por Resend; si cambian aquí, se cambian allí. Falta recibir el webhook de rebotes de Resend para marcar como "No se pudo enviar" la invitación cuyo correo rebota.
 - **Tasa del BCV:** la API guarda la tasa con la clave secreta de Supabase (`SUPABASE_SECRET_KEY`), que solo usa el módulo de tasas y nunca llega al navegador. Producción necesita la suya. Sin ella todo funciona, pero la tasa no se actualiza sola.
 - **Límite de intentos por IP:** Supabase cuenta por IP los códigos que se piden y se comprueban, y todas las peticiones salen desde la IP de nuestro servidor. Sin resolverlo, unos usuarios pueden bloquear a otros.

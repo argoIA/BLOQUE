@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import app from "../../app.ts";
-import { sendMail } from "../../lib/mail.ts";
+import { sendMails } from "../../lib/mail.ts";
 import { cancelInvitation, findInvitations, markEmailed, saveInvitations } from "./invitations.repository.ts";
 
 const session = { userId: "maria-id", token: "maria-token" };
@@ -51,6 +51,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   vi.spyOn(console, "error").mockImplementation(() => {});
   vi.mocked(saveInvitations).mockResolvedValue([toSend(luis)]);
+  vi.mocked(sendMails).mockImplementation(async (mails) => mails.map(() => true));
   vi.mocked(markEmailed).mockResolvedValue();
   vi.mocked(cancelInvitation).mockResolvedValue("cancelled");
 });
@@ -68,13 +69,13 @@ test("TEAM-11: the invitation is saved, emailed with the business and the role, 
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual({ invitations: [{ ...luis, outcome: "sent" }] });
   expect(saveInvitations).toHaveBeenCalledWith(session, businessId, [luis]);
-  expect(sendMail).toHaveBeenCalledWith(
+  expect(sendMails).toHaveBeenCalledWith([
     expect.objectContaining({
       to: "luis@example.com",
       subject: "Distribuidora Caracas te invita como vendedor",
       text: expect.stringContaining(`http://localhost:4000/invitations/${luis.id}`),
     }),
-  );
+  ]);
   expect(markEmailed).toHaveBeenCalledWith(session, businessId, [luis.id]);
 });
 
@@ -82,16 +83,14 @@ test("TEAM-11: the business name cannot inject HTML into the email", async () =>
   vi.mocked(saveInvitations).mockResolvedValue([{ ...toSend(luis), businessName: '<a href="x">Ajo & Sal</a>' }]);
   await invite([luis]);
 
-  const html = vi.mocked(sendMail).mock.calls[0]?.[0].html;
+  const html = vi.mocked(sendMails).mock.calls[0]?.[0][0]?.html;
   expect(html).toContain("&lt;a href=&quot;x&quot;&gt;Ajo &amp; Sal&lt;/a&gt;");
   expect(html).not.toContain('<a href="x">');
 });
 
 test("TEAM-37: when one email fails, the others are sent and only they are marked", async () => {
   vi.mocked(saveInvitations).mockResolvedValue([toSend(luis), toSend(ana)]);
-  vi.mocked(sendMail).mockImplementation(async ({ to }) => {
-    if (to === luis.email) throw new Error("mail down");
-  });
+  vi.mocked(sendMails).mockResolvedValue([false, true]);
   const response = await invite([luis, ana]);
 
   expect(await response.json()).toEqual({
@@ -103,6 +102,13 @@ test("TEAM-37: when one email fails, the others are sent and only they are marke
   expect(markEmailed).toHaveBeenCalledWith(session, businessId, [ana.id]);
 });
 
+test("TEAM-37: when the mail server is down, every invitation is saved as failed", async () => {
+  vi.mocked(sendMails).mockRejectedValue(new Error("mail down"));
+
+  expect(await (await invite([luis])).json()).toEqual({ invitations: [{ ...luis, outcome: "failed" }] });
+  expect(markEmailed).not.toHaveBeenCalled();
+});
+
 test.each([
   ["TEAM-13: a current invitation", "already_invited"],
   ["TEAM-14: an active member", "already_member"],
@@ -112,7 +118,7 @@ test.each([
   const response = await invite([luis]);
 
   expect(await response.json()).toEqual({ invitations: [{ ...luis, outcome }] });
-  expect(sendMail).not.toHaveBeenCalled();
+  expect(sendMails).not.toHaveBeenCalled();
   expect(markEmailed).not.toHaveBeenCalled();
 });
 
@@ -133,7 +139,7 @@ test.each([
     expect(response.status).toBe(status);
     expect((await response.json()).error.code).toBe(code);
   }
-  expect(sendMail).not.toHaveBeenCalled();
+  expect(sendMails).not.toHaveBeenCalled();
 });
 
 test.each([

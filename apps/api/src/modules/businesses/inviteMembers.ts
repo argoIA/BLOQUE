@@ -1,5 +1,5 @@
 import { required } from "../../lib/env.ts";
-import { sendMail } from "../../lib/mail.ts";
+import { sendMails } from "../../lib/mail.ts";
 import type { Session } from "../../lib/session.ts";
 import type { InvitationResult, NewInvitation } from "./invitation.ts";
 import { invitationEmail } from "./invitationEmail.ts";
@@ -13,21 +13,26 @@ export async function inviteMembers(
   const saved = await saveInvitations(session, businessId, invitations);
   if (typeof saved === "string") return saved;
 
-  const webUrl = required("WEB_URL");
-  const results = await Promise.all(
-    saved.map(async ({ businessName, outcome, ...invitation }): Promise<InvitationResult & { emailed?: true }> => {
-      if (outcome !== "to_send") return { ...invitation, outcome };
-      try {
-        await sendMail(invitationEmail(invitation, businessName, webUrl));
-        return { ...invitation, outcome: "sent", emailed: true };
-      } catch (error) {
-        console.error(error);
-        return { ...invitation, outcome: "failed" };
-      }
-    }),
-  );
-
-  const emailed = results.filter((result) => result.emailed).map(({ id }) => id);
+  const toSend = saved.filter(({ outcome }) => outcome === "to_send");
+  const emailed = await emailInvitations(toSend);
   if (emailed.length > 0) await markEmailed(session, businessId, emailed).catch(console.error);
-  return results.map(({ id, email, role, outcome }) => ({ id, email, role, outcome }));
+
+  return saved.map(({ id, email, role, outcome }) => {
+    if (outcome !== "to_send") return { id, email, role, outcome };
+    return { id, email, role, outcome: emailed.includes(id) ? "sent" : "failed" };
+  });
+}
+
+async function emailInvitations(invitations: (NewInvitation & { businessName: string })[]) {
+  if (invitations.length === 0) return [];
+  const webUrl = required("WEB_URL");
+  try {
+    const sent = await sendMails(
+      invitations.map(({ businessName, ...invitation }) => invitationEmail(invitation, businessName, webUrl)),
+    );
+    return invitations.filter((_, index) => sent[index]).map(({ id }) => id);
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
 }
