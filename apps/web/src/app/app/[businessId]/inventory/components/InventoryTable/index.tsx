@@ -6,13 +6,14 @@ import { actionCell, cellDetail, headCell, rowTitle, wideCell } from "@/componen
 import type { Stocked } from "../../../outbox/projected";
 import { supplierNames, suppliersOf } from "../../suppliersOf";
 import { reservedTip } from "../../stockParts";
+import { StockCost } from "../StockCost";
 import { Available, StockLeft } from "../StockLeft";
 
 type InventoryTableProps = { href: string; materials: Stocked[]; suppliers: Supplier[] };
 
 const columns = [
   { name: "Insumo", className: "" },
-  { name: "Disponible para vender", className: "w-[27%]" },
+  { name: "Disponible para vender", className: "w-[22%]" },
   {
     name: (
       <span className="inline-flex items-center gap-1">
@@ -22,8 +23,9 @@ const columns = [
         </InfoTip>
       </span>
     ),
-    className: "w-[27%]",
+    className: "w-[22%]",
   },
+  { name: "Costo", className: "w-[20%]" },
   {
     name: <span className="sr-only">Ficha</span>,
     className: "w-26",
@@ -50,6 +52,9 @@ export function InventoryTable({ href, materials, suppliers }: InventoryTablePro
                   <span className="mt-3 block">
                     <StockLeft material={material} prefix="En el almacén: " />
                   </span>
+                  <span className="mt-3 block">
+                    <StockCost material={material} prefix="Costo: " />
+                  </span>
                 </span>
               </th>
               <td className={`${wideCell} tabular-nums`}>
@@ -57,6 +62,9 @@ export function InventoryTable({ href, materials, suppliers }: InventoryTablePro
               </td>
               <td className={`${wideCell} tabular-nums`}>
                 <StockLeft material={material} />
+              </td>
+              <td className={`${wideCell} tabular-nums`}>
+                <StockCost material={material} />
               </td>
               <td className={actionCell}>
                 {!isNew && (
