@@ -12,10 +12,11 @@
 | Web | Next.js 16 (App Router), React 19 | Se puede instalar en el móvil como PWA, sin pasar por tiendas | El modo sin conexión no viene completo: hay que construirlo | App nativa: más coste antes de validar |
 | Estilos | Tailwind 4 | Estilos junto al componente | | CSS a mano |
 | API | Hono 5 | Separa las reglas del negocio de la web y comparte tipos con ella | Versión mayor reciente. Web y API deben usar la misma | API dentro de Next.js: menos piezas, pero ata las reglas a la web |
-| Datos | Supabase (Postgres) | Negocios, miembros y pedidos son datos relacionados | El plan Free se pausa tras 1 semana sin uso y no tiene copias de seguridad | Base de datos y login por separado |
+| Datos | Supabase (Postgres) | Negocios, miembros y pedidos son datos relacionados | El plan Free se pausa tras 1 semana sin uso y no tiene copias de seguridad: las hacemos nosotros | Base de datos y login por separado |
 | Login | Supabase Auth, código por correo | Trae el código de 6 dígitos, sin contraseñas | El código caduca en 1 hora por defecto y se puede pedir uno cada 60 s | Login propio |
 | Tasa del BCV | [DolarAPI](https://ve.dolarapi.com) | Da el dólar y el euro oficiales sin registro. El 2026-12-29 coincidió con la web del BCV. También da las de días pasados, desde 2023 | Servicio de terceros, sin garantía. Si falla, se usa la última tasa guardada | Leer la web del BCV: se rompe si cambia su diseño |
 | Correo | Resend | El correo de Supabase solo llega al equipo, 2 por hora, y no sirve para producción | Gratis: 3.000 al mes y 100 al día. Necesita un dominio propio | Correo integrado de Supabase |
+| Copias de seguridad | GitHub Actions en un repositorio privado, `age` y Cloudflare R2 | El plan Free de Supabase no las tiene. No depende de Vercel y el mismo script sirve en un VPS | Gratis hasta 10 GB en R2 y 12 $ al mes de uso en GitHub. Reglas en [07-backups.md](07-backups.md) | Supabase Pro: desde 25 $ al mes |
 
 ## Librerías
 | Librería | Para qué | Por qué no hacerlo a mano | Alternativa descartada |

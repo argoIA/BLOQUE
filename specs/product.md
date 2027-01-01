@@ -118,4 +118,5 @@ Provisional hasta elegir stack y arquitectura.
 | [`04-inventory.md`](04-inventory.md) | INV | 01 |
 | [`05-orders.md`](05-orders.md) | ORD | 02, 03, 04 |
 | [`06-payments.md`](06-payments.md) | PAY | 03, 05 |
+| [`07-backups.md`](07-backups.md) | BAK | |
 | `06-payments.md` | PAY | 05 |
