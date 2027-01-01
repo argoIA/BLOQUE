@@ -15,6 +15,7 @@ const avila: Client = {
   sellerId: "luis",
   sellerName: "Luis Pérez",
   version: 1,
+  lastOrder: null,
 };
 const draft = { ...emptyClient(sellers), name: " La Colina " };
 

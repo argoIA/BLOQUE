@@ -28,5 +28,6 @@ export type SellerProduct = {
   price: string;
   status: "active" | "archived";
   enoughForOne: boolean;
+  available: number | null;
 };
 export type Product = SellerProduct & { version: number; cost: string | null; materials: ProductMaterial[] };

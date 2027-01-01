@@ -11,6 +11,7 @@ import { materialsRoutes } from "./modules/inventory/materials.routes.ts";
 import { purchasesRoutes } from "./modules/inventory/purchases.routes.ts";
 import { stockOutsRoutes } from "./modules/inventory/stock-outs.routes.ts";
 import { suppliersRoutes } from "./modules/inventory/suppliers.routes.ts";
+import { ordersRoutes } from "./modules/orders/orders.routes.ts";
 import { productsRoutes } from "./modules/products/products.routes.ts";
 import { usersRoutes } from "./modules/users/users.routes.ts";
 
@@ -27,7 +28,8 @@ const app = new Hono()
   .route("/", stockOutsRoutes)
   .route("/", suppliersRoutes)
   .route("/", productsRoutes)
-  .route("/", clientsRoutes);
+  .route("/", clientsRoutes)
+  .route("/", ordersRoutes);
 
 app.notFound((c) =>
   c.json({ error: { code: "not_found", message: "Not found" } }, 404),

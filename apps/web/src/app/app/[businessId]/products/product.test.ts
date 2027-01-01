@@ -23,6 +23,7 @@ const product: Product = {
   price: "0.7",
   status: "active",
   enoughForOne: true,
+  available: 10,
   version: 1,
   cost: "0.441",
   materials: [{ ...material, quantity: "0.105", cost: "0.441" }],

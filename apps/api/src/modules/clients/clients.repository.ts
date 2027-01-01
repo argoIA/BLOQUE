@@ -11,10 +11,18 @@ const columns: Columns = {
   seller_id: "plain",
   seller_name: "plain",
   version: "plain",
+  last_order: "json",
 };
 
-export function findClients(session: Session, businessId: string) {
-  return readRows<Client>(session, "find_clients", { target_business_id: businessId }, columns);
+export async function findClients(session: Session, businessId: string): Promise<Client[]> {
+  const rows = await readRows<Client>(session, "find_clients", { target_business_id: businessId }, columns);
+  return rows.map(({ lastOrder, ...client }) => ({
+    ...client,
+    lastOrder: lastOrder && {
+      ...lastOrder,
+      lines: lastOrder.lines.map(({ productId, quantity }) => ({ productId, quantity: Number(quantity) })),
+    },
+  }));
 }
 
 const contentOf = ({ name, creditDays, contactName, phone, sellerId }: ClientContent) => ({

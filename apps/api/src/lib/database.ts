@@ -4,6 +4,7 @@ import type { Session } from "./session.ts";
 import { supabaseFor } from "./supabase.ts";
 
 export type Columns = Record<string, "plain" | "decimal" | "json">;
+const most = 1000;
 type Row = Record<string, unknown>;
 
 const readers = {
@@ -19,12 +20,18 @@ export async function readRows<Result>(
   columns: Columns,
 ): Promise<Result[]> {
   const wanted = Object.entries(columns);
-  const { data, error } = await supabaseFor(token)
-    .rpc(name, args)
-    .select(wanted.map(([column, kind]) => (kind === "plain" ? column : `${column}::text`)).join(", "));
+  const select = wanted.map(([column, kind]) => (kind === "plain" ? column : `${column}::text`)).join(", ");
+  const rows: Row[] = [];
 
-  if (error) throw explainError(error);
-  return (data as unknown as Row[]).map(
+  for (let page: Row[] | null = null; page === null || page.length === most; ) {
+    const query = supabaseFor(token).rpc(name, args).select(select);
+    const { data, error } = await (page === null ? query : query.range(rows.length, rows.length + most - 1));
+    if (error) throw explainError(error);
+    page = data as unknown as Row[];
+    rows.push(...page);
+  }
+
+  return rows.map(
     (row) => camelKeys(Object.fromEntries(wanted.map(([key, kind]) => [key, readers[kind](row[key])]))) as Result,
   );
 }

@@ -116,5 +116,6 @@ Provisional hasta elegir stack y arquitectura.
 | [`02-products.md`](02-products.md) | PROD | 01, 04 |
 | [`03-clients.md`](03-clients.md) | CLI | 01 |
 | [`04-inventory.md`](04-inventory.md) | INV | 01 |
+| [`05-orders.md`](05-orders.md) | ORD | 02, 03, 04 |
 | `05-orders.md` | ORD | 02, 03, 04 |
 | `06-payments.md` | PAY | 05 |

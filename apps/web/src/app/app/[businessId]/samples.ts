@@ -130,6 +130,7 @@ export const sampleProducts: Product[] = several((id) => ({
   price: "10",
   status: "active",
   enoughForOne: true,
+  available: 10,
   version: 1,
   cost: "5",
   materials: sampleMaterials.slice(0, 2).map(({ id: materialId, name, measure }) => ({
@@ -152,6 +153,7 @@ export const sampleClients: ClientsData = {
     sellerId: last,
     sellerName: blank(11),
     version: 1,
+    lastOrder: null,
   })),
   sellers: [{ id: last, name: blank(11), you: false }],
   at: 0,

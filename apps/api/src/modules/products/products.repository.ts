@@ -8,13 +8,14 @@ const columns: Columns = {
   price: "decimal",
   status: "plain",
   enough_for_one: "plain",
+  available: "plain",
   version: "plain",
   cost: "decimal",
   materials: "json",
 };
 
-function forSeller({ id, name, price, status, enoughForOne }: SellerProduct): SellerProduct {
-  return { id, name, price, status, enoughForOne };
+function forSeller({ id, name, price, status, enoughForOne, available }: SellerProduct): SellerProduct {
+  return { id, name, price, status, enoughForOne, available };
 }
 
 export async function findProducts(session: Session, businessId: string): Promise<(Product | SellerProduct)[]> {

@@ -33,6 +33,10 @@
 | Tasa | `ExchangeRate` | `exchange_rates` | Bolívares por dólar o por euro que publica el BCV un día | La tasa de una compra, que se copia y no cambia |
 | Pedido | `Order` | `orders` | Lo que un cliente compra, con su autor. Nunca se borra | Factura: Bloque no la emite en la primera versión |
 | Línea del pedido | `OrderLine` | `order_lines` | Un producto del pedido, con cantidad y precio copiado | `Product` |
+| Número del pedido | `code` | | Iniciales del cliente y un contador de todo el negocio: `MLC-122` | `number`: solo el contador |
+| Apartado | `reserved` | | Lo que llevan los pedidos sin entregar. Se calcula y no tiene tabla | Lo que ya salió |
+| Disponible para vender | `available` | | Lo que queda menos lo apartado | `Stock`: lo que hay en el almacén |
+| Insumo de una línea | `OrderLineMaterial` | `order_line_materials` | Lo que llevaba el producto al venderse. Copia que no cambia | `ProductMaterial`: lo que lleva hoy |
 | Ajuste | `OrderAdjustment` | `order_adjustments` | Corrige un pedido ya entregado, con nota | Editar el pedido |
 | Devolución | ajuste `return` | | Volvió mercancía | `correction`: se anotó mal y no volvió nada |
 | Por enviar | | | Producto, compra, salida, cliente o pedido guardado solo en el dispositivo, sin sincronizar | Pedido `pending`: confirmado por el servidor y sin entregar |

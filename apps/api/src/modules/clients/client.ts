@@ -28,4 +28,5 @@ export type Client = Omit<ClientContent, "sellerId"> & {
   sellerId: string;
   sellerName: string;
   version: number;
+  lastOrder: { createdOn: string; lines: { productId: string; quantity: number }[] } | null;
 };

@@ -70,4 +70,16 @@ together "select public.change_member(tests.id('caracas'), tests.luis(), null, '
   "select 'saved ' || public.create_client(tests.id('caracas'), tests.id('c3'), 'Otro', null, null, null, tests.luis())"
 expect second 'seller_unavailable' "CLI-07: nobody receives a client while leaving"
 
+as_maria "select public.create_product(tests.id('caracas'), tests.id('malla'), 'Malla', 5, jsonb_build_array(jsonb_build_object('material_id', tests.id('ajo'), 'quantity', 1)))" 0 >/dev/null
+sell() { echo "select 'saved ' || (public.create_order(tests.id('caracas'), tests.id('$1'), tests.id('c1'), jsonb_build_array(jsonb_build_object('product_id', tests.id('malla'), 'quantity', 50, 'price', 5))) ->> 'code')"; }
+together "$(sell v1)" "$(sell v2)"
+expect first '^saved EA-1' "ORD-06: the first of two orders is saved"
+expect second 'not_enough_for_order' "ORD-06: the second one waits and is refused"
+together "$(sell v1)" "$(sell v1)"
+expect second '^saved EA-1' "ORD-09: the same order twice at once is accepted"
+together "select 'saved ' || public.deliver_order(tests.id('caracas'), tests.id('v1'), 1, jsonb_build_array(jsonb_build_object('product_id', tests.id('malla'), 'quantity', 50)))" \
+  "select 'saved ' || public.cancel_order(tests.id('caracas'), tests.id('v1'), 1, 'No lo quiso')"
+expect first '^saved 2' "ORD-14: the first of two changes is saved"
+expect second 'stale_version' "ORD-14: the second one is refused"
+
 exit "$failed"
