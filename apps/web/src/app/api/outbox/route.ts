@@ -1,15 +1,17 @@
-import type { NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
-import { createProduct, savePurchase, takeOut } from "./create";
+import type { NewClient, NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
+import { createClient, createProduct, savePurchase, takeOut } from "./create";
 
 type Sent =
   | { kind: "purchase"; content: NewPurchase }
   | { kind: "stock-out"; content: NewStockOut }
-  | { kind: "product"; content: NewProduct };
+  | { kind: "product"; content: NewProduct }
+  | { kind: "client"; content: NewClient };
 
 function create(businessId: string, sent: Sent) {
   if (sent.kind === "purchase") return savePurchase(businessId, sent.content);
   if (sent.kind === "stock-out") return takeOut(businessId, sent.content);
   if (sent.kind === "product") return createProduct(businessId, sent.content);
+  if (sent.kind === "client") return createClient(businessId, sent.content);
   return null;
 }
 

@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import { useIsLoading } from "@/components/Loading/useBones";
 import { readDraft, removeDraft, saveDraft } from "@/lib/drafts";
-import { isProductStarted, parseProduct, type ProductDraft } from "./product";
 
-export function useProductDraft(draftKey: string | undefined, start: () => ProductDraft) {
+type KeptDraftProps<Draft> = {
+  draftKey: string | undefined;
+  start: () => Draft;
+  parse: (saved: string | null) => Draft | null;
+  isStarted: (draft: Draft) => boolean;
+};
+
+export function useKeptDraft<Draft>({ draftKey, start, parse, isStarted }: KeptDraftProps<Draft>) {
   const isLoading = useIsLoading();
-  const [kept] = useState(() => (draftKey ? parseProduct(readDraft(draftKey)) : null));
+  const [kept] = useState(() => (draftKey ? parse(readDraft(draftKey)) : null));
   const [draft, setDraft] = useState(() => kept ?? start());
   const [isRestored, setIsRestored] = useState(kept !== null);
   const isDone = useRef(false);
+  const mustKeep = isStarted(draft);
 
   useEffect(() => {
     if (!draftKey || isDone.current || isLoading) return;
-    if (isProductStarted(draft)) saveDraft(draftKey, draft);
+    if (mustKeep) saveDraft(draftKey, draft);
     else removeDraft(draftKey);
-  }, [draftKey, draft, isLoading]);
+  }, [draftKey, draft, mustKeep, isLoading]);
 
   return {
     draft,

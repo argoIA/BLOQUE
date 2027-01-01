@@ -1,5 +1,8 @@
 import { venezuelaDay } from "@/lib/days";
 import { ButtonLink } from "@/components/ButtonLink";
+import { ClientBoard } from "../../clients/components/ClientBoard";
+import { ClientsBoard } from "../../clients/components/ClientsBoard";
+import { NewClient } from "../../clients/components/NewClient";
 import { InventoryBoard } from "../../inventory/components/InventoryBoard";
 import { LoadBoard } from "../../inventory/components/LoadBoard";
 import { NewStockOut } from "../../inventory/components/NewStockOut";
@@ -10,13 +13,14 @@ import { ProductsBoard } from "../../products/components/ProductsBoard";
 import { useViewer } from "../../useViewer";
 import { EmptyState } from "../EmptyState";
 import { HomeBoard } from "../HomeBoard";
+import { MoreMenu } from "../MoreMenu";
 import { Outbox } from "../Outbox";
 import { PageTitle } from "../PageTitle";
 import { SellerHome } from "../SellerHome";
 
 export function OfflinePage({ place }: { place: string }) {
   const { businessId, seen, isOffline } = useOutbox();
-  const { stock, suppliers, products, productsAt = 0, view = "cards" } = seen;
+  const { stock, suppliers, products, clients, productsAt = 0, view = "cards" } = seen;
   const home = useLastPage("home");
   const { role } = useViewer();
   const today = venezuelaDay(new Date());
@@ -32,6 +36,12 @@ export function OfflinePage({ place }: { place: string }) {
   if (stock && products && place === "products") {
     return <ProductsBoard {...{ businessId, products, stock }} at={productsAt} initialView={view} />;
   }
+
+  if (place === "more") return <MoreMenu businessId={businessId} />;
+  if (clients && place === "clients") return <ClientsBoard businessId={businessId} data={clients} />;
+  if (clients && place === "clients/new") return <NewClient data={clients} />;
+  const client = clients?.clients.find(({ id }) => place === `clients/${id}`);
+  if (client) return <ClientBoard businessId={businessId} client={client} />;
 
   if (!isOffline) {
     return (

@@ -3,7 +3,7 @@ import { useEffect, type MouseEvent } from "react";
 import { useLoadedPath } from "./useLoadedPath";
 import { useOutbox } from "./useOutbox";
 
-const forms = ["inventory/new", "inventory/out", "products/new"];
+const forms = ["inventory/new", "inventory/out", "products/new", "clients/new"];
 const titles: Record<string, string> = {
   "": "Inicio",
   inventory: "Inventario",
@@ -11,6 +11,9 @@ const titles: Record<string, string> = {
   "inventory/out": "Sacar del inventario",
   products: "Productos",
   "products/new": "Nuevo producto",
+  clients: "Clientes",
+  "clients/new": "Nuevo cliente",
+  more: "Más",
 };
 
 export function openHere(href: string) {

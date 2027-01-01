@@ -78,9 +78,9 @@ export async function changeMember(businessId: string, id: string, change: Membe
   });
 }
 
-export async function leaveBusiness(businessId: string, id: string): Promise<TeamResult> {
+export async function leaveBusiness(businessId: string, id: string, change: MemberChange): Promise<TeamResult> {
   return attempt(async (token) => {
-    const response = await sendChange(token, businessId, id, { status: "inactive" });
+    const response = await sendChange(token, businessId, id, change);
     if (response.ok || response.status === 404) return { status: "done", value: null };
     return refused(response.status);
   });

@@ -1,6 +1,7 @@
 import type { Product, Supplier } from "@bloque/api/types";
 import { createContext, useContext } from "react";
 import type { ActionResult } from "@/lib/attempt";
+import type { ClientsData } from "../clients/client";
 import type { Message } from "../notice";
 import type { ProductsView } from "../products/productsView";
 import type { Creation, OutboxItem, Receipt, Sent } from "./item";
@@ -10,6 +11,7 @@ export type Seen = {
   stock?: StockData;
   suppliers?: Supplier[];
   products?: Product[];
+  clients?: ClientsData;
   productsAt?: number;
   view?: ProductsView;
 };

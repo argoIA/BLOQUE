@@ -10,6 +10,7 @@ export type TeamMember = {
   email: string;
   role: Role;
   you: boolean;
+  clientCount: number | null;
 };
 
 export type SentInvitation = {
@@ -23,7 +24,7 @@ export type SentInvitation = {
 
 export type NewInvitation = { id: string; email: string; role: Role };
 export type InvitationResult = NewInvitation & { outcome: "sent" | "failed" | "already_member" | "already_invited" };
-export type MemberChange = { role: Role } | { status: "inactive" };
+export type MemberChange = { role: Role } | { status: "inactive"; clientsGoTo?: string };
 export type Notice = { tone: "success" | "warning"; title: string; text: string };
 
 export const roleNames: Record<Role, string> = { seller: "Vendedor", owner: "Dueño" };

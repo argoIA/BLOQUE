@@ -14,8 +14,8 @@ import { InnerView } from "../../../components/InnerView";
 import type { Stocked } from "../../../outbox/projected";
 import { LineNote } from "../../../inventory/components/LineNote";
 import { useErrors } from "../../../inventory/useErrors";
-import { checkProduct, draftCost, draftOf, emptyProduct, hasChanged, priceToKeepGain, type ProductDraft } from "../../product";
-import { useProductDraft } from "../../useProductDraft";
+import { checkProduct, draftCost, draftOf, emptyProduct, hasChanged, isProductStarted, parseProduct, priceToKeepGain, type ProductDraft } from "../../product";
+import { useKeptDraft } from "../../../useKeptDraft";
 import { useProductSave } from "../../useProductSave";
 import { Gain } from "../Gain";
 import { PriceAdvice } from "../PriceAdvice";
@@ -34,10 +34,12 @@ type ProductFormProps = {
 const notSaved = "No pudimos guardarlo. Lo que escribiste sigue aquí. Inténtalo otra vez.";
 
 export function ProductForm({ businessId, home, materials, product, previousCost, fix, draftKey }: ProductFormProps) {
-  const { draft, setDraft, isRestored, restart, finish } = useProductDraft(
+  const { draft, setDraft, isRestored, restart, finish } = useKeptDraft<ProductDraft>({
     draftKey,
-    () => fix?.draft ?? (product ? draftOf(product) : emptyProduct(materials)),
-  );
+    start: () => fix?.draft ?? (product ? draftOf(product) : emptyProduct(materials)),
+    parse: parseProduct,
+    isStarted: isProductStarted,
+  });
   const [isAsking, setIsAsking] = useState(false);
   const priceBox = useRef<HTMLDivElement>(null);
   const { errors, problem, show, clear, clearAll } = useErrors();

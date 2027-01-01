@@ -1,4 +1,5 @@
 import type { Material, Movement, PriceRecord, Product, Purchase, StockOutMovement, Supplier } from "@bloque/api/types";
+import type { ClientsData } from "./clients/client";
 import type { StockData } from "./outbox/projected";
 import type { SentInvitation, TeamMember } from "./team/team";
 
@@ -141,6 +142,21 @@ export const sampleProducts: Product[] = several((id) => ({
   })),
 }));
 
+export const sampleClients: ClientsData = {
+  clients: several((id) => ({
+    id,
+    name: blank(14),
+    creditDays: 15,
+    contactName: blank(8),
+    phone: blank(10),
+    sellerId: last,
+    sellerName: blank(11),
+    version: 1,
+  })),
+  sellers: [{ id: last, name: blank(11), you: false }],
+  at: 0,
+};
+
 export const sampleTeam = (role: TeamMember["role"]): { members: TeamMember[]; invitations: SentInvitation[] } => ({
   members: several((id) => ({
     id,
@@ -150,6 +166,7 @@ export const sampleTeam = (role: TeamMember["role"]): { members: TeamMember[]; i
     email: `${blank(8)}@${blank(8)}`,
     role: id === last ? role : "seller",
     you: id === last,
+    clientCount: null,
   })),
   invitations: [],
 });

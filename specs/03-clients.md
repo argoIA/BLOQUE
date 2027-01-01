@@ -27,7 +27,7 @@ El dueño los ve todos. Para un vendedor, el cliente de otro no existe: el servi
 Si el cliente es suyo, se ofrece abrirlo. Si lo atiende otra persona, al vendedor solo se le dice que ya está registrado y que hable con el dueño.
 
 ### CLI-07 · Al dar de baja a un vendedor se elige quién atiende a sus clientes
-Viene puesto el dueño que lo hace. La baja y el cambio ocurren juntos o no ocurren. Si un dueño se va, sus clientes pasan a otro dueño, que se elige. Quien recibe un cliente ve también sus pedidos anteriores.
+Viene puesto el dueño que lo hace. La baja y el cambio ocurren juntos o no ocurren. Si un dueño se va, elige a quién se los deja. Para repartirlos entre varios, se cambian antes en la ficha de cada cliente. Quien recibe un cliente ve también sus pedidos anteriores.
 
 ### CLI-08 · Crear un cliente aguanta un corte
 Queda "por enviar" en el dispositivo, como en INV-32. Lo escrito no se pierde al salir. Editarlo necesita conexión.
@@ -59,12 +59,14 @@ El buscador aparece con más de 10 clientes y no distingue mayúsculas ni acento
 ## Code
 | Regla | Archivos |
 |---|---|
-| CLI-01 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/` |
-| CLI-02 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/` |
-| CLI-04 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/` |
-| CLI-05 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/` |
-| CLI-06 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/lib/businessError.ts` |
-| CLI-07 | `supabase/migrations/20270101141000_hand_over_clients.sql`, `apps/api/src/modules/businesses/members.repository.ts` |
-| CLI-09 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/` |
-| CLI-10 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/` |
+| CLI-01 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/components/ClientForm/`, `apps/web/src/app/app/[businessId]/clients/client.ts` |
+| CLI-02 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/client.ts` |
+| CLI-04 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/client.ts`, `apps/web/src/app/app/[businessId]/clients/readClients.ts` |
+| CLI-05 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/(list)/`, `apps/web/src/app/app/[businessId]/clients/[clientId]/` |
+| CLI-06 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/lib/businessError.ts`, `apps/web/src/app/app/[businessId]/clients/useClientSave.ts`, `apps/web/src/app/app/[businessId]/outbox/words.ts` |
+| CLI-07 | `supabase/migrations/20270101141000_hand_over_clients.sql`, `apps/api/src/modules/businesses/members.repository.ts`, `apps/web/src/app/app/[businessId]/team/components/ChangeDialog/` |
+| CLI-08 | `apps/web/src/app/app/[businessId]/outbox/`, `apps/web/src/app/app/[businessId]/useKeptDraft.ts`, `apps/web/src/app/app/[businessId]/clients/components/NewClient/` |
+| CLI-09 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/useClientSave.ts` |
+| CLI-10 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/useClientSave.ts` |
 | CLI-11 | `supabase/migrations/20270101140000_create_clients.sql`, `supabase/migrations/20270101141000_hand_over_clients.sql` |
+| CLI-12 | `apps/web/src/app/app/[businessId]/clients/components/ClientsBoard/`, `apps/web/src/app/app/[businessId]/components/SearchField/` |

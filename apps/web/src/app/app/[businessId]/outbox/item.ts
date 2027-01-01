@@ -1,14 +1,16 @@
-import type { NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
+import type { NewClient, NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
 import type { ActionResult } from "@/lib/attempt";
 import type { CostChange } from "../inventory/savedMessages";
 import type { Load } from "../inventory/load";
 import type { StockOutDraft } from "../inventory/stockOut";
+import type { ClientDraft } from "../clients/client";
 import type { ProductDraft } from "../products/product";
 
 export type Creation =
   | { kind: "purchase"; content: NewPurchase; draft: Load }
   | { kind: "stock-out"; content: NewStockOut; draft: StockOutDraft }
-  | { kind: "product"; content: NewProduct; draft: ProductDraft };
+  | { kind: "product"; content: NewProduct; draft: ProductDraft }
+  | { kind: "client"; content: NewClient; draft: ClientDraft };
 
 export type Kind = Creation["kind"];
 export type Reason = { code: string; details: unknown };

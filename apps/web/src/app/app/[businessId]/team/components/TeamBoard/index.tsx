@@ -150,6 +150,7 @@ export function TeamBoard({ business, members, invitations }: TeamBoardProps) {
           {...shared}
           member={view.member}
           action={view.action}
+          others={members.filter(({ id }) => id !== view.member.id)}
           onBack={() => setView({ name: "manage", member: view.member })}
           onChanged={() => (view.action.notice ? finish(view.action.notice) : setView({ name: "left" }))}
         />

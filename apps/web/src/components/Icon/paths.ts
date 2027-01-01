@@ -29,6 +29,13 @@ export const iconPaths = {
   ],
   user: [{ d: "M8.5 4.5h7v7h-7Z" }, { d: "M4 20.5v-3l3-2.5h10l3 2.5v3" }],
   "sign-out": [{ d: "M12 4H4.5v16H12" }, { d: "M9.5 12H19", butt: true }, { d: "M15.5 7.5 20 12l-4.5 4.5" }],
+  shop: [
+    { d: "M3 10.5 5.25 4h13.5L21 10.5Z" },
+    { d: "M4.75 10.5v10h14.5v-10", butt: true },
+    { d: "M9.5 20v-5.5h5V20", butt: true },
+  ],
+  orders: [{ d: "M5 3.5h14v17H5Z" }, { d: "M8.5 8.5h7M8.5 12.5h7M8.5 16.5h3.5", butt: true }],
+  more: [{ d: "M4 10.75h2.5v2.5H4ZM10.75 10.75h2.5v2.5h-2.5ZM17.5 10.75H20v2.5h-2.5Z" }],
   plus: [{ d: "M12 4.5v15M4.5 12h15" }],
   minus: [{ d: "M4.5 12h15" }],
   "arrow-up": [{ d: "M12 20V6.5", butt: true }, { d: "M6.5 11 12 5.5l5.5 5.5" }],

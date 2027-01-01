@@ -2,6 +2,7 @@ import type { Material, NewPurchase, NewStockOut } from "@bloque/api/types";
 import { dayName } from "@/lib/days";
 import { quantity } from "@/lib/amounts";
 import { listed, lowerFirst } from "@/lib/text";
+import { attendedName, takenName } from "../clients/client";
 import { purchaseProblem, stockProblem } from "../inventory/refusals";
 import type { Message } from "../notice";
 import type { Kind, OutboxItem } from "./item";
@@ -22,6 +23,7 @@ export const fixPaths: Record<Kind, string> = {
   purchase: "inventory/new",
   "stock-out": "inventory/out",
   product: "products/new",
+  client: "clients/new",
 };
 
 export function purchaseLabel({ supplierName, lines }: NewPurchase) {
@@ -34,6 +36,7 @@ export const stockOutLabel = ({ quantity: taken }: NewStockOut, { name, measure 
 
 export function describeItem(item: OutboxItem, today: string) {
   if (item.kind === "product") return `Producto: ${item.content.name}`;
+  if (item.kind === "client") return `Cliente: ${item.content.name}`;
   return `${item.label}\n${dayName(item.kind === "purchase" ? item.content.purchasedOn : item.content.takenOn, today)}`;
 }
 
@@ -50,7 +53,9 @@ export function explainItem({ kind, refusal }: OutboxItem, today: string) {
   if (code === "failed") return "Lo intentamos varias veces y no pudimos guardarlo.";
   if (code === "outdated") return "Algo cambió desde que lo escribiste. Revísalo.";
   if (code === "id_reused") return "Se guardó antes con otros datos. Descarta este y revisa lo que ya está guardado.";
+  if (code === "name_taken" && kind === "client") return details ? takenName : attendedName;
   if (code === "name_taken") return repeatedName(details);
+  if (code === "seller_unavailable") return "Quien lo atendía ya no está en el equipo. Elige a otra persona.";
   if (code === "material_archived") return "Dejaste de usar uno de estos insumos.";
   if (code === "not_enough_stock") return stockProblem(details, { today, ending: "No alcanza." });
   if (kind !== "purchase") return "Revisa los datos.";

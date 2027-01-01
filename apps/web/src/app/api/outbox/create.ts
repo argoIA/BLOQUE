@@ -1,4 +1,4 @@
-import type { NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
+import type { NewClient, NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
 import type { Receipt } from "@/app/app/[businessId]/outbox/item";
 import { apiFor } from "@/lib/api";
 import { attempt, explainRefusal, type ActionResult } from "@/lib/attempt";
@@ -43,5 +43,13 @@ export function createProduct(businessId: string, product: NewProduct): Promise<
     const param = paramOf(businessId);
     const response = await apiFor(token).businesses[":businessId"].products.$post({ param, json: product });
     return response.ok ? created((await response.json()).product.version) : explainRefusal(response);
+  });
+}
+
+export function createClient(businessId: string, client: NewClient): Promise<ActionResult<Receipt>> {
+  return attempt<Receipt>(async (token) => {
+    const param = paramOf(businessId);
+    const response = await apiFor(token).businesses[":businessId"].clients.$post({ param, json: client });
+    return response.ok ? created((await response.json()).client.version) : explainRefusal(response);
   });
 }
