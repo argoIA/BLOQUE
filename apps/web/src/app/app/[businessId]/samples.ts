@@ -7,8 +7,8 @@ export const sampleDay = "2000-01-01";
 const ROWS = 3;
 
 const last = `sample-${ROWS - 1}`;
-const blank = (length: number) => "\u2007".repeat(length);
-const several = <Item>(make: (id: string) => Item) => Array.from({ length: ROWS }, (_, index) => make(`sample-${index}`));
+export const blank = (length: number) => "\u2007".repeat(length);
+export const several = <Item>(make: (id: string) => Item) => Array.from({ length: ROWS }, (_, index) => make(`sample-${index}`));
 
 export const sampleMaterials: Material[] = several((id) => ({
   id,

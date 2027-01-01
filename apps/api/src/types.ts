@@ -8,6 +8,6 @@ export type { Movement, OrderMovement, PurchaseMovement, StockOutMovement } from
 export type { Currency, NewPurchase, Purchase, PurchaseCorrection, RateKind } from "./modules/inventory/purchase.ts";
 export type { NewStockOut, StockOutReason } from "./modules/inventory/stockOut.ts";
 export type { PriceRecord, Supplier, SupplierMaterial } from "./modules/inventory/supplier.ts";
-export type { NewOrder, Order, OrderDetail, OrderEvent, OrderLine, OrderLines } from "./modules/orders/order.ts";
+export type { Delivery, NewOrder, Order, OrderDetail, OrderEvent, OrderLine, OrderLines } from "./modules/orders/order.ts";
 export type { NewPayment, Payment, PaymentMethod } from "./modules/payments/payment.ts";
 export type { NewProduct, Product, ProductChange, ProductMaterial, SellerProduct } from "./modules/products/product.ts";

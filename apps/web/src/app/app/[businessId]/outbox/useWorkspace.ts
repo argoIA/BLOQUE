@@ -3,7 +3,7 @@ import { useEffect, type MouseEvent } from "react";
 import { useLoadedPath } from "./useLoadedPath";
 import { useOutbox } from "./useOutbox";
 
-const forms = ["inventory/new", "inventory/out", "products/new", "clients/new"];
+const forms = ["inventory/new", "inventory/out", "products/new", "clients/new", "orders/new", "payments/new"];
 const titles: Record<string, string> = {
   "": "Inicio",
   inventory: "Inventario",
@@ -13,6 +13,10 @@ const titles: Record<string, string> = {
   "products/new": "Nuevo producto",
   clients: "Clientes",
   "clients/new": "Nuevo cliente",
+  orders: "Pedidos",
+  "orders/new": "Nuevo pedido",
+  payments: "Pagos",
+  "payments/new": "Registrar pago",
   more: "Más",
 };
 

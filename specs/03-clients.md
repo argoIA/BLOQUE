@@ -41,8 +41,11 @@ A la segunda se le pide recargar.
 ### CLI-11 · Cada cambio guarda quién, cuándo y qué decía antes
 Crear, editar y cambiar de vendedor. Todavía no se ve en ninguna pantalla.
 
-### CLI-12 · La lista se busca por nombre
-El buscador aparece con más de 10 clientes y no distingue mayúsculas ni acentos.
+### CLI-12 · La lista se busca por nombre y dice cuánto debe cada uno
+El buscador aparece con más de 10 clientes y no distingue mayúsculas ni acentos. Quien no debe nada muestra "$0". Lo vencido va aparte (PAY-10).
+
+### CLI-13 · La ficha junta lo que debe, sus pedidos y sus datos
+Desde ella se crea un pedido para ese cliente y se registra el pago de cada pedido por cobrar.
 
 ## Cuando sale mal
 | Situación | Qué pasa |
@@ -69,4 +72,5 @@ El buscador aparece con más de 10 clientes y no distingue mayúsculas ni acento
 | CLI-09 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/useClientSave.ts` |
 | CLI-10 | `supabase/migrations/20270101140000_create_clients.sql`, `apps/api/src/modules/clients/`, `apps/web/src/app/app/[businessId]/clients/useClientSave.ts` |
 | CLI-11 | `supabase/migrations/20270101140000_create_clients.sql`, `supabase/migrations/20270101141000_hand_over_clients.sql` |
-| CLI-12 | `apps/web/src/app/app/[businessId]/clients/components/ClientsBoard/`, `apps/web/src/app/app/[businessId]/components/SearchField/` |
+| CLI-12 | `apps/web/src/app/app/[businessId]/clients/components/ClientsBoard/`, `apps/web/src/app/app/[businessId]/clients/components/ClientTable/`, `apps/web/src/app/app/[businessId]/components/SearchField/` |
+| CLI-13 | `apps/web/src/app/app/[businessId]/clients/components/ClientBoard/`, `apps/web/src/app/app/[businessId]/clients/components/ClientOrders/` |

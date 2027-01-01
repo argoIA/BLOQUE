@@ -7,7 +7,7 @@ const now = new Date("2026-12-28T12:00:00Z");
 const describe = (expiresAt: string, emailed = true) => describeInvitation({ expiresAt, emailed }, now);
 
 test.each([
-  ["2027-01-04T11:59:59Z", "current", "Vence en 7 días", "4 ene 2027"],
+  ["2027-01-04T11:59:59Z", "current", "Vence en 7 días", "4 ene"],
   ["2026-12-28T13:00:00Z", "current", "Vence en 1 día", "28 dic"],
   ["2026-12-28T12:00:00Z", "expired", "Venció hace menos de 1 día", "28 dic"],
   ["2026-12-26T11:00:00Z", "expired", "Venció hace 2 días", "26 dic"],

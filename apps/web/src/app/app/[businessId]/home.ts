@@ -22,10 +22,13 @@ const problems = {
 const mostLow = 3;
 
 export const homeForSeller = (businessName: string): Home => ({
-  title: "Qué puedes ver",
+  title: "Qué puedes hacer",
   items: [
+    { id: "orders", title: "Pedidos", text: "Lo que vendiste y lo que falta por entregar.", to: "orders" },
+    { id: "clients", title: "Clientes", text: "A quién le vendes y cuánto debe.", to: "clients" },
+    { id: "payments", title: "Pagos", text: "Lo que falta por cobrar y lo que recibiste.", to: "payments" },
     { id: "products", title: "Productos", text: "Lo que vendes y a qué precio.", to: "products" },
-    { id: "inventory", title: "Inventario", text: "Lo que queda en el almacén.", to: "inventory" },
+    { id: "inventory", title: "Inventario", text: "Lo que puedes vender y lo que hay en el almacén.", to: "inventory" },
     { id: "team", title: "Equipo", text: `Con quién trabajas en ${businessName}.`, to: "team" },
   ],
 });

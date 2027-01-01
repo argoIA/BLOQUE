@@ -13,6 +13,7 @@ type RateFieldsProps = {
   rate: UsedRate | null;
   today: string;
   error: string | undefined;
+  customLabel?: string;
   onChange: (change: Partial<Payment>) => void;
 };
 
@@ -22,7 +23,7 @@ const options: Option<RateKind>[] = [
   { value: "custom", label: rateNames.custom, icon: "exchange" },
 ];
 
-export function RateFields({ payment, known, rate, today, error, onChange }: RateFieldsProps) {
+export function RateFields({ payment, known, rate, today, error, customLabel = "Tasa que te cobraron (Bs por dólar)", onChange }: RateFieldsProps) {
   const { rateKind, customRate } = payment;
   const isMissing = isRateMissing(payment, known, rate);
   const missing = "No tenemos la tasa del BCV de ese día. Elige «Otra tasa» y escríbela.";
@@ -39,7 +40,7 @@ export function RateFields({ payment, known, rate, today, error, onChange }: Rat
       {rateKind === "custom" ? (
         <div className="mt-7">
           <DecimalField
-            label="Tasa que te cobraron (Bs por dólar)"
+            label={customLabel}
             sign="Bs"
             value={customRate}
             error={error}

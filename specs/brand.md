@@ -120,7 +120,7 @@ Vertical, en múltiplos de 4 px. Con dos cifras: teléfono · escritorio.
 
 **Un dato por línea.** Nada de unir cantidad, fecha y persona con puntos, comas o guiones: primero qué, después cuándo y al final quién ("Por Andrés Argote", con `lib/shortName.ts`). Pueden seguir juntos dos datos que se leen como uno, como "5 sacos a $34,00". En los textos corridos lo hace `Lines`; en una tabla con sitio, cada dato va en su columna.
 
-**Tablas** (aprobado por Andrés el 2026-12-31). Pocas columnas: solo lo que ayuda a decidir. Lo demás, al abrir la fila. El nombre lleva debajo su dato secundario, y un estado lleva icono y color. Las fechas van en corto: "31 dic". Por debajo de `lg` (`isStacked` en `Table`) no hay cabecera: cada fila es una celda con un dato por línea y su botón al lado.
+**Tablas** (aprobado por Andrés el 2026-12-31). Pocas columnas: solo lo que ayuda a decidir. Lo demás, al abrir la fila. El nombre lleva debajo su dato secundario, y un estado lleva icono y color. Las fechas van en corto: "31 dic", con el año solo si es otro y queda a medio año o más. Por debajo de `lg` (`isStacked` en `Table`) no hay cabecera: cada fila es una celda con un dato por línea y su botón al lado.
 
 ## Botones
 | Botón | Para qué |

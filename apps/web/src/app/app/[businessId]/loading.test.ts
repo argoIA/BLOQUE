@@ -7,6 +7,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { NoticeProvider } from "./components/NoticeProvider";
 import { keepPage, type LastPage } from "./lastPages";
 import { OutboxContext, type Seen } from "./outbox/useOutbox";
+import { sampleOrders, samplePayments, sampleSale } from "./salesSamples";
 import { sampleClients, sampleHome, sampleProducts, sampleStock, sampleSuppliers, sampleTeam } from "./samples";
 import { ViewerContext } from "./useViewer";
 
@@ -14,7 +15,15 @@ const place = vi.hoisted(() => ({ path: "/app/b" }));
 vi.mock("next/navigation", () => ({
   usePathname: () => place.path,
   useRouter: () => ({}),
-  useParams: () => ({ materialId: "sample-0", supplierId: "sample-0", productId: "sample-0", clientId: "sample-0", stockOutId: "sample" }),
+  useParams: () => ({
+    materialId: "sample-0",
+    supplierId: "sample-0",
+    productId: "sample-0",
+    clientId: "sample-0",
+    orderId: "sample-0",
+    paymentId: "sample-0",
+    stockOutId: "sample",
+  }),
   useSearchParams: () => new URLSearchParams(),
   useSelectedLayoutSegments: () => [],
 }));
@@ -26,7 +35,15 @@ const read = (page: string, file: string) => readFileSync(join(root, page, file)
 const boardsIn = (code: string) =>
   [...code.matchAll(/components\/(\w+)";/g)].map(([, name]) => name).filter((name) => name !== "Remember");
 
-const parts: Seen[] = [{ stock: sampleStock }, { suppliers: sampleSuppliers }, { products: sampleProducts }, { clients: sampleClients }];
+const parts: Seen[] = [
+  { stock: sampleStock },
+  { suppliers: sampleSuppliers },
+  { products: sampleProducts },
+  { clients: sampleClients },
+  { orders: sampleOrders },
+  { sale: sampleSale },
+  { payments: samplePayments },
+];
 const seenBefore: Seen[] = [{}, ...parts, Object.assign({}, ...parts)];
 const team: LastPage = { name: "team", page: { business: { id: "b", name: "Bloque" }, ...sampleTeam("owner") } };
 const home: LastPage = { name: "home", page: { ...sampleHome, firstName: "Ana" } };

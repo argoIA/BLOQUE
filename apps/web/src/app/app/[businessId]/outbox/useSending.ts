@@ -37,7 +37,7 @@ export function useSending({ businessId, userId, connection }: SendingProps) {
   const mustRefresh = useRef(false);
   const receipts = useRef(new Map<string, Receipt>());
   const { isOffline, freshFrom, isDown, lose } = connection;
-  const isList = ["", "/inventory", "/products", "/clients"].includes(pathname.replace(`/app/${businessId}`, ""));
+  const isList = ["", "/inventory", "/products", "/clients", "/orders", "/payments"].includes(pathname.replace(`/app/${businessId}`, ""));
 
   if (held && held.path !== pathname) setHeld(null);
   if (news.messages.length > 0 && news.seenOn !== pathname) {

@@ -7,7 +7,11 @@ import { InventoryBoard } from "../../inventory/components/InventoryBoard";
 import { LoadBoard } from "../../inventory/components/LoadBoard";
 import { NewStockOut } from "../../inventory/components/NewStockOut";
 import { useLastPage } from "../../lastPages";
+import { NewOrder } from "../../orders/components/NewOrder";
+import { OrdersBoard } from "../../orders/components/OrdersBoard";
 import { useOutbox } from "../../outbox/useOutbox";
+import { NewPayment } from "../../payments/components/NewPayment";
+import { PaymentsBoard } from "../../payments/components/PaymentsBoard";
 import { NewProduct } from "../../products/components/NewProduct";
 import { ProductsBoard } from "../../products/components/ProductsBoard";
 import { useViewer } from "../../useViewer";
@@ -20,7 +24,7 @@ import { SellerHome } from "../SellerHome";
 
 export function OfflinePage({ place }: { place: string }) {
   const { businessId, seen, isOffline } = useOutbox();
-  const { stock, suppliers, products, clients, productsAt = 0, view = "cards" } = seen;
+  const { stock, suppliers, products, clients, orders, sale, payments, productsAt = 0, view = "cards" } = seen;
   const home = useLastPage("home");
   const { role } = useViewer();
   const today = venezuelaDay(new Date());
@@ -41,7 +45,13 @@ export function OfflinePage({ place }: { place: string }) {
   if (clients && place === "clients") return <ClientsBoard businessId={businessId} data={clients} />;
   if (clients && place === "clients/new") return <NewClient data={clients} />;
   const client = clients?.clients.find(({ id }) => place === `clients/${id}`);
-  if (client) return <ClientBoard businessId={businessId} client={client} />;
+  if (client && orders) return <ClientBoard {...{ businessId, client, today }} data={orders} />;
+  if (orders && place === "orders") return <OrdersBoard {...{ businessId, today }} data={orders} />;
+  if (clients && sale && place === "orders/new") return <NewOrder {...{ sale, today }} data={clients} />;
+  if (orders && payments && place === "payments") {
+    return <PaymentsBoard {...{ businessId, orders, today }} data={payments} />;
+  }
+  if (orders && place === "payments/new") return <NewPayment data={orders} today={today} />;
 
   if (!isOffline) {
     return (

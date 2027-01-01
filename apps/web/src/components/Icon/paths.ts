@@ -44,6 +44,8 @@ export const iconPaths = {
   tag: [{ d: "M3.5 3.5H12l8.5 8.5-8.5 8.5L3.5 12Z" }, { d: "M7.625 8.5h1.75", butt: true }],
   cards: [{ d: "M4 4h6.5v6.5H4ZM13.5 4H20v6.5h-6.5ZM4 13.5h6.5V20H4ZM13.5 13.5H20V20h-6.5Z" }],
   table: [{ d: "M3.5 5h17v14h-17ZM3.5 9.75h17M3.5 14.5h17M9.5 9.75V19" }],
+  list: [{ d: "M3.5 6h17M3.5 12h17M3.5 18h17" }],
+  columns: [{ d: "M3 4h4.5v16H3ZM9.75 4h4.5v11h-4.5ZM16.5 4H21v7h-4.5Z" }],
   dollar: [
     { d: "M17.5 8V7.25L15.5 5.25h-7l-2 2v2.75l2 2h7l2 2v2.75l-2 2h-7l-2-2V16M12 2.5v2.75M12 18.75v2.75" },
   ],

@@ -59,6 +59,8 @@ Vencidos, por vencer y recibidos, con su suma. En columnas, recibidos solo trae 
 
 ## Code
 
+- Pantallas: `apps/web/src/app/app/[businessId]/payments/`. Por cobrar, recibidos y columnas en `components/PaymentsBoard/`; registrar en `components/PaymentForm/`; anular en `components/VoidPayment/`. El pago al entregar (PAY-09), en `apps/web/src/app/app/[businessId]/orders/components/DeliverForm/`.
+- Sin conexión (PAY-06): `apps/web/src/app/app/[businessId]/outbox/` y `apps/web/src/app/app/[businessId]/payments/usePaymentSave.ts`.
 - API: `apps/api/src/modules/payments/`.
 - Base de datos: `supabase/migrations/20270101150500_create_payments.sql` y `20270101152500_register_payments.sql`.
-- Tests: `supabase/tests/payments.test.sql` y `supabase/tests/concurrency.sh`.
+- Tests: `apps/web/src/app/app/[businessId]/payments/*.test.ts`, `apps/api/src/modules/payments/*.test.ts`, `supabase/tests/payments.test.sql` y `supabase/tests/concurrency.sh`.

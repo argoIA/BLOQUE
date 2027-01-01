@@ -86,6 +86,8 @@ Si se dañó, ya no está. El pedido se conserva, y al entregar se comprueba que
 
 ## Code
 
+- Pantallas: `apps/web/src/app/app/[businessId]/orders/`. Lista y columnas en `components/OrdersBoard/`; crear y corregir en `components/OrderForm/`; entregar en `components/DeliverForm/`; cancelar en `components/CancelForm/`.
+- Sin conexión (ORD-08, ORD-09): `apps/web/src/app/app/[businessId]/outbox/` y `apps/web/src/app/app/[businessId]/orders/useSale.ts`.
 - API: `apps/api/src/modules/orders/`.
 - Base de datos: `supabase/migrations/20270101150000_create_orders.sql` a `20270101155000_sell_what_is_available.sql`.
-- Tests: `supabase/tests/orders.test.sql` y `supabase/tests/concurrency.sh`.
+- Tests: `apps/web/src/app/app/[businessId]/orders/*.test.ts`, `apps/api/src/modules/orders/*.test.ts`, `supabase/tests/orders.test.sql` y `supabase/tests/concurrency.sh`.

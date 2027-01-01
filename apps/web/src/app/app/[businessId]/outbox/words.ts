@@ -5,6 +5,8 @@ import { listed, lowerFirst } from "@/lib/text";
 import { attendedName, takenName } from "../clients/client";
 import { purchaseProblem, stockProblem } from "../inventory/refusals";
 import type { Message } from "../notice";
+import { priceText, shortText } from "../orders/orderDraft";
+import { owedText } from "../payments/payment";
 import type { Kind, OutboxItem } from "./item";
 
 export const pendingTitle = (count: number) => `${count} ${count === 1 ? "cambio" : "cambios"} por enviar.`;
@@ -24,6 +26,8 @@ export const fixPaths: Record<Kind, string> = {
   "stock-out": "inventory/out",
   product: "products/new",
   client: "clients/new",
+  order: "orders/new",
+  payment: "payments/new",
 };
 
 export function purchaseLabel({ supplierName, lines }: NewPurchase) {
@@ -37,6 +41,8 @@ export const stockOutLabel = ({ quantity: taken }: NewStockOut, { name, measure 
 export function describeItem(item: OutboxItem, today: string) {
   if (item.kind === "product") return `Producto: ${item.content.name}`;
   if (item.kind === "client") return `Cliente: ${item.content.name}`;
+  if (item.kind === "order") return item.label;
+  if (item.kind === "payment") return `${item.label}\n${dayName(item.content.paidOn, today)}`;
   return `${item.label}\n${dayName(item.kind === "purchase" ? item.content.purchasedOn : item.content.takenOn, today)}`;
 }
 
@@ -56,6 +62,12 @@ export function explainItem({ kind, refusal }: OutboxItem, today: string) {
   if (code === "name_taken" && kind === "client") return details ? takenName : attendedName;
   if (code === "name_taken") return repeatedName(details);
   if (code === "seller_unavailable") return "Quien lo atendía ya no está en el equipo. Elige a otra persona.";
+  if (code === "not_enough_for_order") return shortText(details);
+  if (code === "price_changed") return priceText(details);
+  if (code === "product_archived") return `${(details as { name: string }).name} ya no se vende.`;
+  if (code === "more_than_owed") return owedText(details);
+  if (kind === "payment" && code === "rate_missing") return "No tenemos la tasa de ese día. Escríbela.";
+  if (kind === "payment" && code === "future_date") return "Elige hoy o un día anterior.";
   if (code === "material_archived") return "Dejaste de usar uno de estos insumos.";
   if (code === "not_enough_stock") return stockProblem(details, { today, ending: "No alcanza." });
   if (kind !== "purchase") return "Revisa los datos.";

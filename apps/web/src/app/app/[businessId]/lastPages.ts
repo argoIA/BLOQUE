@@ -6,6 +6,7 @@ import type { PurchaseFix } from "./inventory/components/PurchaseFix";
 import type { SellerInventory } from "./inventory/components/SellerInventory";
 import type { SupplierBoard } from "./inventory/components/SupplierBoard";
 import type { SupplierList } from "./inventory/components/SupplierList";
+import type { OrderBoard } from "./orders/components/OrderBoard";
 import { useOutbox } from "./outbox/useOutbox";
 import type { ProductForm } from "./products/components/ProductForm";
 import type { SellerProducts } from "./products/components/SellerProducts";
@@ -18,6 +19,7 @@ export type Pages = {
   purchase: ComponentProps<typeof PurchaseFix>;
   suppliers: ComponentProps<typeof SupplierList>;
   supplier: ComponentProps<typeof SupplierBoard>;
+  order: ComponentProps<typeof OrderBoard>;
   product: ComponentProps<typeof ProductForm>;
   sellerInventory: ComponentProps<typeof SellerInventory>;
   sellerProducts: ComponentProps<typeof SellerProducts>;

@@ -13,14 +13,16 @@ type InnerViewProps = {
   notices?: ReactNode;
   action?: ReactNode;
   isDirty?: boolean;
+  leaveTo?: string;
   children: ReactNode;
 };
 
 const backLook =
   "-ml-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm px-2 text-base/[22px] font-medium hover:bg-surface-muted active:bg-line lg:-mt-2";
 
-export function InnerView({ title, subtitle, back, notices, action, isDirty = false, children }: InnerViewProps) {
+export function InnerView({ title, subtitle, back, notices, action, isDirty = false, leaveTo, children }: InnerViewProps) {
   const isLoading = useIsLoading();
+  const exit = leaveTo ?? (typeof back === "string" ? back : null);
   const backContent = (
     <>
       <Icon name="arrow-left" size={18} />
@@ -61,7 +63,7 @@ export function InnerView({ title, subtitle, back, notices, action, isDirty = fa
         </p>
       )}
       {notices}
-      {isDirty && typeof back === "string" && <LeaveGuard back={back} />}
+      {isDirty && exit && <LeaveGuard back={exit} />}
       <div inert={isLoading} className="mt-8 flex grow flex-col lg:mt-10">{children}</div>
     </div>
   );

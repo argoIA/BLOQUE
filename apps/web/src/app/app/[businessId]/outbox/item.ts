@@ -1,16 +1,20 @@
-import type { NewClient, NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
+import type { NewClient, NewOrder, NewPayment, NewProduct, NewPurchase, NewStockOut } from "@bloque/api/types";
 import type { ActionResult } from "@/lib/attempt";
 import type { CostChange } from "../inventory/savedMessages";
 import type { Load } from "../inventory/load";
 import type { StockOutDraft } from "../inventory/stockOut";
 import type { ClientDraft } from "../clients/client";
+import type { OrderDraft } from "../orders/orderDraft";
+import type { PaymentDraft } from "../payments/payment";
 import type { ProductDraft } from "../products/product";
 
 export type Creation =
   | { kind: "purchase"; content: NewPurchase; draft: Load }
   | { kind: "stock-out"; content: NewStockOut; draft: StockOutDraft }
   | { kind: "product"; content: NewProduct; draft: ProductDraft }
-  | { kind: "client"; content: NewClient; draft: ClientDraft };
+  | { kind: "client"; content: NewClient; draft: ClientDraft }
+  | { kind: "order"; content: NewOrder; draft: OrderDraft }
+  | { kind: "payment"; content: NewPayment; draft: PaymentDraft };
 
 export type Kind = Creation["kind"];
 export type Reason = { code: string; details: unknown };
@@ -24,7 +28,15 @@ export type OutboxItem = Creation & {
 };
 
 export type Rename = { sentId: string; id: string };
-export type Receipt = { version: number; materials: Rename[]; costRises: CostChange[]; savedAt: number };
+export type Receipt = {
+  version: number;
+  materials: Rename[];
+  costRises: CostChange[];
+  savedAt: number;
+  code?: string;
+  owed?: string;
+  value?: string;
+};
 export type Sent = { item: OutboxItem; savedAt: number };
 export type SendResult = ActionResult<Receipt> | { status: "unsent" };
 

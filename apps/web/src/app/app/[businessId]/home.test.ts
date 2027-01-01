@@ -62,8 +62,8 @@ test.each([
   expect(homeForOwner(team, full)).toEqual({ title: "Todo en orden", text: "No tienes nada por atender." });
 });
 
-test("TEAM-36: a seller sees the products, the inventory and the team", () => {
-  expect(idsOf(homeForSeller("Distribuidora Caracas"))).toEqual(["products > products", "inventory > inventory", "team > team"]);
+test("TEAM-36: a seller sees the orders, the clients, the payments, the products, the inventory and the team", () => {
+  expect(idsOf(homeForSeller("Distribuidora Caracas"))).toEqual(["orders > orders", "clients > clients", "payments > payments", "products > products", "inventory > inventory", "team > team"]);
 });
 
 test("INV-32: what is waiting to be sent counts for the materials running low", () => {
