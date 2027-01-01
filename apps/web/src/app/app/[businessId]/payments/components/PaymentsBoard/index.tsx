@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { FilterSwitch } from "@/components/FilterSwitch";
 import { useIsLoading } from "@/components/Loading/useBones";
+import { SwitchGroup } from "@/components/SwitchGroup";
 import { Tiles } from "@/components/Tiles";
-import { ViewSwitch } from "@/components/ViewSwitch";
 import { money } from "@/lib/amounts";
 import { LastSeen } from "../../../components/LastSeen";
 import { Notices } from "../../../components/Notices";
@@ -66,13 +65,10 @@ export function PaymentsBoard({ businessId, orders, data, today, initialView = "
         <SearchField {...search} label="Buscar por cliente o número" none="No hay nada así. Borra la búsqueda." />
         <div inert={isLoading} className="mb-8 flex flex-wrap items-end justify-between gap-6">
           <div className={isList ? "" : "lg:hidden"}>
-            <FilterSwitch isLabelHidden label="Ver" options={tabs} value={tab} onChange={setTab} />
+            <SwitchGroup isLabelHidden label="Ver" options={tabs} value={tab} onChange={setTab} />
           </div>
           <div className="ml-auto max-lg:hidden">
-            <p aria-hidden className="mb-2 text-[15px]/5 font-medium">
-              Vista:
-            </p>
-            <ViewSwitch label="Vista" views={listViews("pago")} value={view} onChange={choose} />
+            <SwitchGroup label="Vista" options={listViews("pago")} value={view} onChange={choose} />
           </div>
         </div>
         <div className={`flex flex-col gap-8 ${isList ? "" : "lg:hidden"}`}>
@@ -96,7 +92,7 @@ export function PaymentsBoard({ businessId, orders, data, today, initialView = "
             </>
           ) : (
             <>
-              <FilterSwitch label="Método" options={methodFilters} value={method} onChange={setMethod} />
+              <SwitchGroup label="Método" options={methodFilters} value={method} onChange={setMethod} />
               <div aria-live="polite" className="lg:max-w-100">
                 <Tiles
                   tiles={[

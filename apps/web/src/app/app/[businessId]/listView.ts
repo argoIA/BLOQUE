@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from "react";
-import type { View } from "@/components/ViewSwitch";
+import type { SwitchOption } from "@/components/SwitchGroup";
 import { type ListView, toListView } from "./listViewCookie";
 
 const YEAR = 60 * 60 * 24 * 365;
@@ -19,7 +19,7 @@ export function useListView(cookie: string, first: ListView) {
   };
 }
 
-export const listViews = (what: string): View<ListView>[] => [
+export const listViews = (what: string): SwitchOption<ListView>[] => [
   { value: "list", label: "Lista", hint: `Lista: un ${what} por fila.`, icon: "list" },
   { value: "columns", label: "Columnas", hint: `Columnas: cada ${what} en la columna de su estado.`, icon: "columns" },
 ];

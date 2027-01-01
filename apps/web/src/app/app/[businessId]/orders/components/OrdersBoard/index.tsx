@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
-import { FilterSwitch } from "@/components/FilterSwitch";
 import { useIsLoading } from "@/components/Loading/useBones";
-import { ViewSwitch } from "@/components/ViewSwitch";
+import { SwitchGroup } from "@/components/SwitchGroup";
 import { EmptyState } from "../../../components/EmptyState";
 import { LastSeen } from "../../../components/LastSeen";
 import { Notices } from "../../../components/Notices";
@@ -62,13 +61,10 @@ export function OrdersBoard({ businessId, data: { orders, at }, today, initialVi
             />
             <div inert={isLoading} className="mb-8 flex flex-wrap items-end justify-between gap-6">
               <div className={isList ? "" : "lg:hidden"}>
-                <FilterSwitch label="Ver" options={filters} value={filter} onChange={setFilter} />
+                <SwitchGroup label="Ver" options={filters} value={filter} onChange={setFilter} />
               </div>
               <div className="ml-auto max-lg:hidden">
-                <p aria-hidden className="mb-2 text-[15px]/5 font-medium">
-                  Vista:
-                </p>
-                <ViewSwitch label="Vista" views={listViews("pedido")} value={view} onChange={choose} />
+                <SwitchGroup label="Vista" options={listViews("pedido")} value={view} onChange={choose} />
               </div>
             </div>
             <div className={isList ? "" : "lg:hidden"}>

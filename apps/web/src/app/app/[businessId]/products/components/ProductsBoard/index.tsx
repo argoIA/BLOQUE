@@ -4,7 +4,7 @@ import type { Product } from "@bloque/api/types";
 import { useState } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
 import { useIsLoading } from "@/components/Loading/useBones";
-import { type View, ViewSwitch } from "@/components/ViewSwitch";
+import { SwitchGroup, type SwitchOption } from "@/components/SwitchGroup";
 import { EmptyState } from "../../../components/EmptyState";
 import { LastSeen } from "../../../components/LastSeen";
 import { Notices } from "../../../components/Notices";
@@ -29,7 +29,7 @@ type ProductsBoardProps = {
   initialView: ProductsView;
 };
 
-const views: View<ProductsView>[] = [
+const views: SwitchOption<ProductsView>[] = [
   {
     value: "cards",
     label: "Tarjetas",
@@ -94,10 +94,7 @@ export function ProductsBoard({ businessId, products, stock, at, initialView }: 
         <>
           <div className="mt-6 lg:hidden">{create}</div>
           <div inert={isLoading} className="mt-8 hidden lg:block">
-            <p aria-hidden className="mb-2 text-[15px]/5 font-medium">
-              Vista:
-            </p>
-            <ViewSwitch label="Vista" views={views} value={view} onChange={choose} />
+            <SwitchGroup label="Vista" options={views} value={view} onChange={choose} />
           </div>
           <div className={`mt-8 lg:mt-6 ${isCounting ? "invisible" : ""}`}>
             <SearchField {...search} label="Buscar producto" none="No hay ningún producto con ese nombre." />
