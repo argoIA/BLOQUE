@@ -1,9 +1,10 @@
 import type { Material, Product } from "@bloque/api/types";
-import { positive, positiveNumber, typedMoney, typedNumber } from "@/lib/amounts";
+import { count, positive, positiveNumber, quantity, typedMoney, typedNumber } from "@/lib/amounts";
 
 export type Unit = "g" | "kg" | "unit";
 export type Use = { key: string; materialId: string; amount: string; unit: Unit };
 export type ProductDraft = { name: string; price: string; uses: Use[] };
+export type CostLine = { key: string; name: string; amount: string | null; cost: number | null };
 type Priced = Pick<Material, "id" | "averageCost">;
 
 const GRAMS = 1000;
@@ -94,13 +95,20 @@ export const toContent = ({ name, price, uses }: ProductDraft) => ({
 export const hasChanged = (draft: ProductDraft, product: Product) =>
   JSON.stringify(toContent(draft)) !== JSON.stringify(toContent(draftOf(product)));
 
-export function draftCost(uses: Use[], materials: Priced[]): number | null {
-  const costs = uses.flatMap((use) => {
+const amountText = ({ amount, unit }: Use) =>
+  unit === "g" ? `${count(positiveNumber(amount))}\u00a0g` : quantity(positiveNumber(amount), unit);
+
+export const costLines = (uses: Use[], materials: (Priced & Pick<Material, "name">)[]): CostLine[] =>
+  uses.flatMap((use) => {
     const material = materials.find(({ id }) => id === use.materialId);
-    const quantity = toQuantity(use);
-    if (!material || !quantity) return [];
-    return [material.averageCost === null ? null : Number(quantity) * Number(material.averageCost)];
+    if (!material) return [];
+    const needed = toQuantity(use);
+    const cost = needed && material.averageCost !== null ? Number(needed) * Number(material.averageCost) : null;
+    return [{ key: use.key, name: material.name, amount: needed ? amountText(use) : null, cost }];
   });
+
+export function totalCost(lines: CostLine[]): number | null {
+  const costs = lines.filter(({ amount }) => amount !== null).map(({ cost }) => cost);
   if (costs.length === 0 || costs.includes(null)) return null;
   return costs.reduce<number>((sum, cost) => sum + (cost ?? 0), 0);
 }

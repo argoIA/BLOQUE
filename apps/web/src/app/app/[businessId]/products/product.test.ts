@@ -2,7 +2,7 @@ import type { Product } from "@bloque/api/types";
 import { expect, test } from "vitest";
 import {
   checkProduct,
-  draftCost,
+  costLines,
   draftOf,
   gramsToKilos,
   hasChanged,
@@ -10,12 +10,14 @@ import {
   priceToKeepGain,
   productCost,
   toContent,
+  totalCost,
   type Use,
 } from "./product";
 
-const garlic = { id: "garlic", averageCost: "4.2" };
-const mesh = { id: "mesh", averageCost: "0.02" };
+const garlic = { id: "garlic", name: "Ajo", averageCost: "4.2" };
+const mesh = { id: "mesh", name: "Malla", averageCost: "0.02" };
 const use = (change: Partial<Use> = {}): Use => ({ key: "a", materialId: "garlic", amount: "105", unit: "g", ...change });
+const cost = (...given: Parameters<typeof costLines>) => totalCost(costLines(...given));
 const material = { materialId: "garlic", name: "Ajo", measure: "kg" as const, suppliers: [] };
 const product: Product = {
   id: "p",
@@ -66,9 +68,21 @@ test("says what is missing", () => {
 
 test("adds up what it costs", () => {
   const meshUse = use({ key: "b", materialId: "mesh", amount: "1", unit: "unit" });
-  expect(draftCost([use(), meshUse], [garlic, mesh])).toBeCloseTo(0.461);
-  expect(draftCost([use({ amount: "" })], [garlic])).toBeNull();
-  expect(draftCost([use(), meshUse], [garlic, { ...mesh, averageCost: null }])).toBeNull();
+  expect(cost([use(), meshUse], [garlic, mesh])).toBeCloseTo(0.461);
+  expect(cost([use({ amount: "" })], [garlic])).toBeNull();
+  expect(cost([use(), meshUse], [garlic, { ...mesh, averageCost: null }])).toBeNull();
+});
+
+test("tells what each material adds to the cost", () => {
+  const meshUse = use({ key: "b", materialId: "mesh", amount: "1", unit: "unit" });
+  const unfinished = use({ key: "c", materialId: "mesh", amount: "" });
+  const unchosen = use({ key: "d", materialId: "" });
+  expect(costLines([use(), meshUse, unfinished, unchosen], [garlic, mesh])).toEqual([
+    { key: "a", name: "Ajo", amount: "105\u00a0g", cost: expect.closeTo(0.441) },
+    { key: "b", name: "Malla", amount: "1 unidad", cost: 0.02 },
+    { key: "c", name: "Malla", amount: null, cost: null },
+  ]);
+  expect(costLines([use()], [{ ...garlic, averageCost: null }])).toMatchObject([{ amount: "105\u00a0g", cost: null }]);
 });
 
 test("does not show half a cost", () => {

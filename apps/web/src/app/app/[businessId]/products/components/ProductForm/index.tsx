@@ -14,9 +14,10 @@ import { InnerView } from "../../../components/InnerView";
 import type { Stocked } from "../../../outbox/projected";
 import { LineNote } from "../../../inventory/components/LineNote";
 import { useErrors } from "../../../inventory/useErrors";
-import { checkProduct, draftCost, draftOf, emptyProduct, hasChanged, isProductStarted, parseProduct, priceToKeepGain, type ProductDraft } from "../../product";
+import { checkProduct, costLines, draftOf, emptyProduct, hasChanged, isProductStarted, parseProduct, priceToKeepGain, type ProductDraft, totalCost } from "../../product";
 import { useKeptDraft } from "../../../useKeptDraft";
 import { useProductSave } from "../../useProductSave";
+import { CostLines } from "../CostLines";
 import { Gain } from "../Gain";
 import { PriceAdvice } from "../PriceAdvice";
 import { UseFields } from "../UseFields";
@@ -44,7 +45,8 @@ export function ProductForm({ businessId, home, materials, product, previousCost
   const priceBox = useRef<HTMLDivElement>(null);
   const { errors, problem, show, clear, clearAll } = useErrors();
   const saving = useProductSave({ businessId, home, product, fixing: fix?.id, onCreated: finish, onProblem: show });
-  const cost = draftCost(draft.uses, materials);
+  const lines = costLines(draft.uses, materials);
+  const cost = totalCost(lines);
   const isCostLate = materials.some((one) => one.isCostLate && draft.uses.some((use) => use.materialId === one.id));
   const price = positiveNumber(draft.price);
   const gain = cost === null || Number.isNaN(price) ? null : price - cost;
@@ -67,9 +69,10 @@ export function ProductForm({ businessId, home, materials, product, previousCost
 
   const summary = (
     <>
+      <CostLines lines={lines} />
       <Summary
         rows={[
-          { name: "Te cuesta", value: cost === null ? "—" : money(cost) },
+          { name: "Te cuesta en total", value: cost === null ? "—" : money(cost) },
           { name: isLoss ? "Pierdes en cada uno" : "Ganas, antes de gastos", value: <Gain gain={gain} /> },
         ]}
       />

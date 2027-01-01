@@ -15,7 +15,7 @@ El precio está en dólares y es mayor que cero. Dos productos del mismo negocio
 En gramos o kilos si se pesa, en unidades si se cuenta. Es mayor que cero e incluye lo que siempre se pierde, como la cáscara. Un insumo no se repite en el mismo producto. No se elige un insumo que ya no se usa.
 
 ### PROD-03 · El costo se calcula con el costo promedio de sus insumos
-Cambia solo cuando cambia el inventario. No se guarda.
+Cambia solo cuando cambia el inventario. No se guarda. Al crear o editar un producto se ve cada insumo con su cantidad y lo que cuesta, y debajo el total. Cada línea se redondea al céntimo por separado, y el total se calcula sin redondear: pueden diferir en algún céntimo.
 
 ### PROD-04 · La ganancia es el precio menos el costo
 Se dice que es antes de gastos. Si se vende por menos de lo que cuesta, se avisa y se deja guardar.
@@ -62,7 +62,7 @@ Crear, editar, dejar de vender y recuperar. Todavía no se ve en ninguna pantall
 |---|---|
 | PROD-01 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/new/`, `apps/web/src/app/app/[businessId]/products/components/ProductForm/`, `apps/web/src/app/app/[businessId]/products/product.ts` |
 | PROD-02 | `supabase/migrations/20261229200500_create_products.sql`, `supabase/migrations/20261229204000_save_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/UseFields/`, `apps/web/src/app/app/[businessId]/products/product.ts` |
-| PROD-03 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/products/productFacts.ts` |
+| PROD-03 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/product.ts`, `apps/web/src/app/app/[businessId]/products/productFacts.ts`, `apps/web/src/app/app/[businessId]/products/components/CostLines/`, `apps/web/src/app/app/[businessId]/products/components/ProductForm/` |
 | PROD-04 | `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/Gain/`, `apps/web/src/app/app/[businessId]/products/components/ProductForm/` |
 | PROD-05 | `apps/web/src/app/app/[businessId]/products/(list)/page.tsx`, `apps/web/src/app/app/[businessId]/products/productsView.ts`, `apps/web/src/app/app/[businessId]/products/components/ProductsBoard/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/`, `apps/web/src/app/app/[businessId]/products/components/GainText/` |
 | PROD-06 | `apps/web/src/app/app/[businessId]/products/stockedProducts.ts`, `supabase/migrations/20261229210500_read_products.sql`, `apps/api/src/modules/products/`, `apps/web/src/app/app/[businessId]/products/components/ProductCards/`, `apps/web/src/app/app/[businessId]/products/components/ProductTable/`, `apps/web/src/app/app/[businessId]/products/components/SellerProducts/` |
