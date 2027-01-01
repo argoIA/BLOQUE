@@ -15,6 +15,9 @@
 | Vendedor | rol `seller` | | Miembro que vende para el negocio | `Client` |
 | Invitación | `Invitation` | `invitations` | Propuesta a un correo para unirse a un negocio con un rol. Guarda quién la envió | `Member`: solo existe cuando se acepta |
 | Cliente | `Client` | `clients` | La empresa que compra al negocio: un supermercado o un restaurante | `Business`: nuestro cliente |
+| Vendedor asignado | `seller` | | El miembro que atiende a un cliente. También puede ser un dueño | Rol `seller`. El autor de un pedido, que no cambia |
+| Plazo | `creditDays` | | Días que tiene el cliente para pagar desde la entrega. Vacío: paga al entregar | |
+| Cambio de cliente | `ClientChange` | `client_changes` | Quién registró o editó un cliente, o cambió quién lo atiende, cuándo y qué decía antes | Cambio de producto |
 | Producto | `Product` | `products` | Lo que vende el negocio, con su precio actual en dólares | `Material`: lo que compra para hacerlo. La línea del pedido, que guarda el precio de ese día |
 | Insumo de un producto | `ProductMaterial` | `product_materials` | Cuánto lleva una unidad del producto de un insumo | `PurchaseLine`: cuánto se compró |
 | Insumo | `Material` | `materials` | Lo que el negocio compra para hacer sus productos: ajo, mallas, etiquetas | `Product`: lo que vende. No se llama `Supply` porque se parece a `Supplier` |
@@ -43,4 +46,4 @@
 | `Invitation` | `pending`, `accepted`, `cancelled`. No se guardan `expired`, que se calcula con `expires_at`, ni `failed`, que es una `pending` sin `emailed_at`: su correo no se pudo enviar |
 | `Order` | `pending`, `delivered`, `cancelled` |
 | `Purchase`, `StockOut` | `active`, `cancelled` (anulada, se ve tachada), `undone` (deshecha, no se ve) |
-| `Product`, `Material`, `Client` | `active`, `archived`. Un `Material` también puede estar `undone`: nació en una compra que se deshizo, no se ve y su nombre queda libre |
+| `Product`, `Material` | `active`, `archived`. Un `Material` también puede estar `undone`: nació en una compra que se deshizo, no se ve y su nombre queda libre |

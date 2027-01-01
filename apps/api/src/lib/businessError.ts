@@ -19,6 +19,7 @@ const known: Record<string, Known> = {
   BQ020: { code: "lines_required", status: 400, message: "At least one material is required" },
   BQ021: { code: "repeated_material", status: 400, message: "A material is repeated" },
   BQ022: { code: "id_reused", status: 409, message: "The id was already used with other content" },
+  BQ023: { code: "seller_unavailable", status: 409, message: "Choose an active member of the business" },
 };
 const invalidData: Known = { code: "invalid_data", status: 400, message: "Invalid data" };
 const invalidValues = ["22003", "22007", "22008", "22P02", "23502", "23514"];

@@ -75,10 +75,10 @@ select ok(not has_function_privilege('authenticated', 'public.save_exchange_rate
 select ok(has_function_privilege('service_role', 'public.save_exchange_rate(public.rate_kind, date, numeric, text)', 'execute'),
   'INV-10: the server can write the rate');
 select is(array_agg(proname::text order by proname::text), array['add_purchase', 'archive_material', 'archive_product',
-  'cancel_purchase', 'cancel_stock_out', 'correct_purchase', 'correct_stock_out', 'create_product', 'find_cost_rises',
-  'find_exchange_rates', 'find_material_movements', 'find_materials', 'find_price_history', 'find_products', 'find_purchase',
+  'cancel_purchase', 'cancel_stock_out', 'correct_purchase', 'correct_stock_out', 'create_client', 'create_product', 'find_clients',
+  'find_cost_rises', 'find_exchange_rates', 'find_material_movements', 'find_materials', 'find_price_history', 'find_products', 'find_purchase',
   'find_saved_changes', 'find_suppliers', 'restore_material', 'restore_product', 'take_out_stock', 'undo_purchase', 'undo_stock_out',
-  'update_material', 'update_product'], 'only the public operations of inventory and products are callable')
+  'update_client', 'update_material', 'update_product'], 'only the public operations are callable')
 from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('authenticated', oid, 'execute')
   and proname not in ('create_business', 'cancel_invitation', 'find_received_invitations', 'accept_invitation',
     'preview_invitation', 'find_members', 'find_invitations', 'invite_members', 'mark_invitations_emailed',

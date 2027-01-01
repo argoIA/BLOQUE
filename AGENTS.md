@@ -24,7 +24,7 @@ Sistema administrativo inteligente para negocios. Empieza por las distribuidoras
 - Método: skill `spec-first`. Spec → plan → OK → código.
 - Las specs mandan. Si cambia un comportamiento, cambia su spec en el mismo commit.
 - Una spec por sesión. Un componente o página a la vez.
-- Ahora: Negocio y equipo, Productos e Inventario. Después, Clientes. Pedidos y Entregas esperan las respuestas de All Fresco. Andrés confirmó el 2026-12-29 que Inventario ya no las espera y que con ellos toca evaluar la interfaz.
+- Ahora: Clientes, Pedidos y Pagos, en ese orden. Andrés aprobó el plan el 2027-01-01, sin esperar las respuestas de All Fresco: con ellos toca evaluar la interfaz.
 - Crear datos aguanta cortes de luz y de internet (`specs/architecture.md`).
 - Componentes y pantallas se diseñan y aprueban en Claude Design. En este proyecto no se usa Paper.
 - Accesibilidad siempre: cada componente y cada pantalla se diseñan y se programan pensando en ella (teclado, foco, lector de pantalla, contraste, zoom, alto contraste y movimiento reducido). Objetivo: WCAG 2.2 nivel AA. Antes de programar, se revisa y se corrige el diseño si hace falta.

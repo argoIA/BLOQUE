@@ -58,4 +58,16 @@ together "select 'saved ' || tests.take('s4', 'ajo', 5)" \
   "select 'saved ' || public.cancel_purchase(tests.id('caracas'), tests.id('p1'), 1)"
 expect second 'not_enough_stock' "INV-19: a purchase is not cancelled while someone takes out of it"
 
+client() { echo "select 'saved ' || public.create_client(tests.id('caracas'), tests.id('$1'), 'El Ávila')"; }
+together "$(client c1)" "$(client c2)"
+expect first '^saved 1' "CLI-06: the first of two equal names is saved"
+expect second 'name_taken' "CLI-06: the second one is refused"
+together "$(client c1)" "$(client c1)"
+expect second '^saved 1' "CLI-09: the same send twice at once is accepted"
+
+psql_in -U postgres -d "$database" -c "create function tests.luis() returns uuid language sql security definer as \$\$select id from public.members where user_id = tests.id('luis')\$\$" -c "grant execute on function tests.luis to public"
+together "select public.change_member(tests.id('caracas'), tests.luis(), null, 'inactive')" \
+  "select 'saved ' || public.create_client(tests.id('caracas'), tests.id('c3'), 'Otro', null, null, null, tests.luis())"
+expect second 'seller_unavailable' "CLI-07: nobody receives a client while leaving"
+
 exit "$failed"

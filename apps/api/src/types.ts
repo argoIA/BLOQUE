@@ -1,5 +1,6 @@
 export type { PendingInvitation } from "./modules/businesses/invitation.ts";
 export type { Member } from "./modules/businesses/member.ts";
+export type { Client, ClientChange, NewClient } from "./modules/clients/client.ts";
 export type { CostRise } from "./modules/inventory/cost-rises.repository.ts";
 export type { ExchangeRate } from "./modules/inventory/exchangeRate.ts";
 export type { Material, Measure, Packaging, SellerMaterial } from "./modules/inventory/material.ts";

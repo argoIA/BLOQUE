@@ -1,6 +1,6 @@
 # Producto
 
-> **Provisional** (2026-12-29). La parte de cobro espera respuestas de All Fresco. Investigación en [research.md](research.md).
+> **Provisional** (2027-01-01). Lo supuesto sobre plazos y deudas se confirma con All Fresco. Investigación en [research.md](research.md).
 > **A** = acordado con Andrés · **P** = propuesta sin confirmar · **H** = hipótesis por validar con un cliente real.
 
 ## TL;DR
@@ -33,16 +33,16 @@ Todo es **H** hasta hablar con All Fresco:
 - **Quién lo usa:** el dueño y sus vendedores. All Fresco tiene vendedores. Un negocio sin ellos funciona igual: vende el dueño (**A**). Falta saber si chofer y administración necesitan entrar.
 
 ## Solución (primera versión)
-Se construye por módulos. Ahora se hacen Negocio y equipo, Productos e Inventario. Después, Clientes. Pedidos y Entregas esperan las respuestas de All Fresco. Inventario ya no las espera: con ellos toca evaluar la interfaz. Inventario y Productos salen a los clientes junto con Pedidos. (**A**, 2026-12-29)
+Se construye por módulos. Hechos Negocio y equipo, Productos e Inventario. Ahora, Clientes, Pedidos y Pagos, sin esperar a All Fresco: con ellos toca evaluar la interfaz. Inventario y Productos salen a los clientes junto con Pedidos. (**A**, 2027-01-01)
 
 | # | Módulo | Qué resuelve | Estado |
 |---|---|---|---|
 | 1 | Negocio y equipo | El dueño registra su negocio e invita a sus vendedores | Spec aprobada |
 | 2 | Productos | Qué vende el negocio, a qué precio, qué insumos lleva y cuánto gana con cada uno. Crear productos aguanta cortes de luz y de internet | Spec aprobada |
-| 3 | Clientes | Supermercados y restaurantes, con sus sucursales | Por definir. Va después de Inventario |
+| 3 | Clientes | A quién le vende el negocio, quién lo atiende y a qué plazo paga. Después, sucursales | Spec aprobada |
 | 4 | Inventario | Qué insumos se compran, a qué proveedor, cuánto queda y cuánto cuesta. Cargar y sacar aguantan cortes. Después, lotes y vencimientos | Spec aprobada |
-| 5 | Pedidos | Qué vendedor vendió qué y a quién. Se confirma solo si hay inventario, y aguanta cortes de internet | Espera a All Fresco |
-| 6 | Entregas, devoluciones y cobros | Qué se recibió, qué se debe y qué no cuadra | Espera a All Fresco |
+| 5 | Pedidos | Qué vendedor vendió qué y a quién. Se confirma solo si hay inventario, y aguanta cortes de internet. Entregar lo descuenta | Diseño y plan aprobados |
+| 6 | Pagos | Qué se debe, qué venció y qué se recibió, pedido a pedido | Diseño y plan aprobados |
 
 ### Módulo 1: negocio y equipo
 **Modelo (A)**
@@ -114,6 +114,7 @@ Provisional hasta elegir stack y arquitectura.
 |---|---|---|
 | [`01-business-and-team.md`](01-business-and-team.md) | TEAM | |
 | [`02-products.md`](02-products.md) | PROD | 01, 04 |
-| `03-clients.md` | CLI | 01 |
+| [`03-clients.md`](03-clients.md) | CLI | 01 |
 | [`04-inventory.md`](04-inventory.md) | INV | 01 |
 | `05-orders.md` | ORD | 02, 03, 04 |
+| `06-payments.md` | PAY | 05 |

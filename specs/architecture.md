@@ -22,9 +22,9 @@
 |---|---|---|
 | El dueño ve y hace todo | Es su negocio | A |
 | El vendedor ve solo sus clientes y los pedidos de esos clientes | Cada uno lleva su cartera | A |
-| Cada cliente tiene un vendedor asignado. La lista del vendedor se calcula | Un solo sitio que actualizar | P |
-| Si un vendedor se va, sus clientes pasan a otro. Si el dueño no elige, pasan a él | Ningún cliente queda sin atender | A, y P el reparto por defecto |
-| Quien recibe un cliente ve sus pedidos anteriores. El autor de cada pedido no cambia | Necesita el historial, y lo vendido es historia | P |
+| Cada cliente tiene un vendedor asignado. La lista del vendedor se calcula | Un solo sitio que actualizar | A |
+| Si un vendedor se va, sus clientes pasan a otro. Si el dueño no elige, pasan a él | Ningún cliente queda sin atender | A |
+| Quien recibe un cliente ve sus pedidos anteriores. El autor de cada pedido no cambia | Necesita el historial, y lo vendido es historia | A |
 | El vendedor no recibe costos, ganancias ni proveedores. El servidor no se los envía, ni consultando las tablas | Son datos del dueño, y esconderlos solo en la pantalla no los protege | A |
 | El vendedor no cambia precios ni hace descuentos | Descuentos fuera de la primera versión | P los precios, A los descuentos |
 
@@ -54,7 +54,7 @@
 | Decisión | Por qué | |
 |---|---|---|
 | Bloque necesita conexión. No es offline-first | Varios vendedores venden del mismo inventario a la vez | A |
-| Crear productos, compras, salidas, clientes y pedidos aguanta cortes: lo creado se guarda en el dispositivo como "por enviar" y se sincroniza al volver la conexión | En Venezuela la luz y la señal fallan a menudo | A, y P los clientes |
+| Crear productos, compras, salidas, clientes y pedidos aguanta cortes: lo creado se guarda en el dispositivo como "por enviar" y se sincroniza al volver la conexión | En Venezuela la luz y la señal fallan a menudo | A |
 | Corregir, anular, deshacer, editar y archivar necesitan conexión | Cambian algo que otra persona pudo tocar | A |
 | Lo "por enviar" se guarda en disco, no en memoria. Si se apaga el equipo, sigue ahí al volver a abrir la app | Un corte de luz apaga el ordenador | P |
 | La sincronización ocurre con la app abierta | Es lo que funciona en todos los dispositivos sin una app nativa (por comprobar) | P |

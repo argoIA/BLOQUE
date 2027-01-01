@@ -133,7 +133,7 @@ Solo el propio dueño, desde su sesión, puede pasar a vendedor o darse de baja.
 ## Reglas: irse y volver
 
 ### TEAM-21 · Dar de baja deja al miembro inactivo
-Pierde el acceso desde su siguiente petición. No se borra, y sigue como autor de lo que hizo.
+Pierde el acceso desde su siguiente petición. No se borra, y sigue como autor de lo que hizo. Si atiende clientes, antes se elige quién los recibe (CLI-07).
 
 ### TEAM-22 · La baja afecta solo a ese negocio
 Si Luis está también en Distribuidora Valencia, allí sigue activo.
@@ -153,7 +153,6 @@ El único dueño activo no puede darse de baja ni pasar a vendedor. Antes tiene 
 - Rechazar una invitación. Quien no la quiere no la acepta, y caduca sola.
 - Emitir facturas: va después de la primera versión. Entonces los datos fiscales serán necesarios para facturar.
 - Comprobar el RIF con el SENIAT o impedir que dos negocios usen el mismo.
-- Reasignar los clientes de un vendedor que se va: va en `03-clients.md`.
 - Más roles, como contable. Se prevé añadirlos después de la primera versión.
 - Cambiar el correo de un usuario o eliminar su cuenta. Por ahora, solo se da de baja en un negocio.
 - Quitar a un dueño que perdió su correo o no quiere irse. Se resuelve a mano con soporte.

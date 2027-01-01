@@ -12,6 +12,7 @@ const luis = {
   email: "luis@example.com",
   role: "seller" as const,
   you: false,
+  clientCount: 2,
 };
 const membersPath = `/businesses/${businessId}/members`;
 
@@ -68,6 +69,7 @@ test.each([
   ["TEAM-27: an owner promotes a seller", { role: "owner" }],
   ["TEAM-28: an owner steps down", { role: "seller" }],
   ["TEAM-21: an owner removes a member", { status: "inactive" }],
+  ["CLI-07: and says who receives the clients", { status: "inactive", clientsGoTo: businessId }],
 ])("%s", async (_, body) => {
   const response = await change(body);
 
@@ -80,6 +82,7 @@ test.each([
   ["TEAM-09: a seller changing the team", "owner-required", 403, "owner_required"],
   ["TEAM-28: changing another owner", "owner-protected", 403, "owner_protected"],
   ["TEAM-24: losing the last owner", "last-owner", 409, "last_owner"],
+  ["CLI-07: giving the clients to who cannot receive them", "seller-unavailable", 409, "seller_unavailable"],
   ["a member from another business", "not-found", 404, "not_found"],
 ] as const)("%s is rejected", async (_, result, status, code) => {
   vi.mocked(changeMember).mockResolvedValue(result);
@@ -91,6 +94,7 @@ test.each([
 
 test.each([
   ["an empty change", {}],
+  ["CLI-07: giving the clients away without leaving", { role: "seller", clientsGoTo: businessId }],
   ["an unknown role", { role: "driver" }],
   ["TEAM-23: bringing someone back without an invitation", { status: "active" }],
   ["two changes at once", { role: "owner", status: "inactive" }],

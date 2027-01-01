@@ -9,6 +9,7 @@ const notFound = { error: { code: "not_found", message: "Not found" } };
 const ownerRequired = { error: { code: "owner_required", message: "Only an owner can do this" } };
 const ownerProtected = { error: { code: "owner_protected", message: "Only that owner can change their own access" } };
 const lastOwner = { error: { code: "last_owner", message: "The business needs at least one owner" } };
+const sellerUnavailable = { error: { code: "seller_unavailable", message: "Choose an active member of the business" } };
 const invalidData = { error: { code: "invalid_data", message: "Invalid change" } };
 
 const validBusinessId = zValidator("param", z.object({ businessId: z.uuid() }), (result, c) => {
@@ -37,5 +38,6 @@ export const membersRoutes = new Hono()
     if (result === "owner-required") return c.json(ownerRequired, 403);
     if (result === "owner-protected") return c.json(ownerProtected, 403);
     if (result === "last-owner") return c.json(lastOwner, 409);
+    if (result === "seller-unavailable") return c.json(sellerUnavailable, 409);
     return c.json({ member: { id, ...change } }, 200);
   });
