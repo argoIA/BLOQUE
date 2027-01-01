@@ -39,7 +39,12 @@
   --color-on-profile: #ffffff;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
+  min-height: 100dvh;
   background: var(--color-surface);
   color: var(--color-content);
 }
@@ -54,8 +59,15 @@ html:has(nav[data-floating]) {
   }
 }
 
+@media (width >= 64rem) {
+  html:has(.dot-grid) {
+    background: var(--color-surface-muted);
+  }
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
+  background: color-mix(in srgb, var(--color-content) 56%, var(--color-surface));
 }
 
 :focus-visible {
