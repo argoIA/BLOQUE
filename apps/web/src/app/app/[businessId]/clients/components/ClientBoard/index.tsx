@@ -79,7 +79,7 @@ export function ClientBoard({ businessId, client, data: { orders, at }, today }:
                 {
                   name: "Teléfono",
                   value: phone ? (
-                    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="underline underline-offset-4">
+                    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="inline-flex min-h-6 items-center underline underline-offset-4">
                       {phone}
                     </a>
                   ) : (
