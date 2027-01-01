@@ -25,7 +25,7 @@ export default async function MaterialEditPage({
     <MaterialForm
       businessId={businessId}
       home={home}
-      productsHref={`/app/${businessId}/products`}
+      businessHref={`/app/${businessId}`}
       material={material}
       user={user ? { productId: user.id, name: user.name } : null}
     />

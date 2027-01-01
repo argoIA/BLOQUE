@@ -9,6 +9,7 @@ import { DialogPreview } from "./components/DialogPreview";
 import { EmailTextPreview } from "./components/EmailTextPreview";
 import { IconPreview } from "./components/IconPreview";
 import { IconButtonPreview } from "./components/IconButtonPreview";
+import { InfoTipPreview } from "./components/InfoTipPreview";
 import { InlineMessagePreview } from "./components/InlineMessagePreview";
 import { LoadingPreview } from "./components/LoadingPreview";
 import { NavigationPreview } from "./components/NavigationPreview";
@@ -35,6 +36,7 @@ export const previews = {
   EmailText: EmailTextPreview,
   Icon: IconPreview,
   IconButton: IconButtonPreview,
+  InfoTip: InfoTipPreview,
   InlineMessage: InlineMessagePreview,
   Loading: LoadingPreview,
   Navigation: NavigationPreview,

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Movement, PriceRecord, Supplier } from "@bloque/api/types";
+import type { Movement, PriceRecord, Reservation, Supplier } from "@bloque/api/types";
 import { ButtonLink } from "@/components/ButtonLink";
 import { useBones } from "@/components/Loading/useBones";
 import { Summary } from "@/components/Summary";
@@ -17,6 +17,7 @@ import { lowText } from "../../lowText";
 import { materialFacts } from "../../materialFacts";
 import { costNote } from "../../unsentText";
 import { MovementList } from "../MovementList";
+import { Reservations } from "../Reservations";
 import { SupplierPrices } from "../SupplierPrices";
 
 type MaterialBoardProps = {
@@ -25,12 +26,13 @@ type MaterialBoardProps = {
   stock: StockData;
   movements: Movement[];
   prices: PriceRecord[];
+  reservations: Reservation[];
   suppliers: Supplier[];
   today: string;
 };
 
 export function MaterialBoard(props: MaterialBoardProps) {
-  const { businessId, home, stock, movements, prices, suppliers, today } = props;
+  const { businessId, home, stock, movements, prices, reservations, suppliers, today } = props;
   const bones = useBones();
   const { isCounting } = useOutbox();
   const material = useStock(stock)[0]!;
@@ -72,8 +74,9 @@ export function MaterialBoard(props: MaterialBoardProps) {
           </>
         }
       >
+        <Reservations {...{ material, reservations, today }} orders={`/app/${businessId}/orders`} />
         <SupplierPrices home={home} prices={prices} today={today} />
-        <MovementList home={home} material={material} movements={movements} prices={prices} today={today} />
+        <MovementList {...{ home, material, movements, prices, today }} orders={`/app/${businessId}/orders`} />
       </WithPanel>
       <BottomBar>{takeOut}</BottomBar>
     </InnerView>

@@ -3,17 +3,19 @@
 import type { Material, Movement, PriceRecord } from "@bloque/api/types";
 import { useState } from "react";
 import { Button } from "@/components/Button";
+import { ButtonLink } from "@/components/ButtonLink";
 import { Icon } from "@/components/Icon";
 import { Table } from "@/components/Table";
 import { actionCell, cellDetail, headCell, wideCell } from "@/components/Table/cell";
 import { shortDay } from "@/lib/days";
 import { lowerFirst } from "@/lib/text";
 import { SectionTitle } from "../../../components/SectionTitle";
-import { lookOf, movedQuantity, movementLabel } from "../../movementText";
+import { lookOf, movedQuantity, movementLabel, type StockMovement } from "../../movementText";
 import { MovementDialog } from "../MovementDialog";
 
 type MovementListProps = {
   home: string;
+  orders: string;
   material: Material;
   movements: Movement[];
   prices: PriceRecord[];
@@ -27,8 +29,8 @@ const columns = [
   { name: <span className="sr-only">Detalle</span>, className: "w-26", align: "right" as const },
 ];
 
-export function MovementList({ home, material, movements, prices, today }: MovementListProps) {
-  const [open, setOpen] = useState<Movement | null>(null);
+export function MovementList({ home, orders, material, movements, prices, today }: MovementListProps) {
+  const [open, setOpen] = useState<StockMovement | null>(null);
 
   return (
     <section>
@@ -57,13 +59,23 @@ export function MovementList({ home, material, movements, prices, today }: Movem
                   </th>
                   <td className={`${wideCell} text-right font-semibold! tabular-nums`}>{amount}</td>
                   <td className={actionCell}>
-                    <Button
-                      mobileIcon="eye"
-                      aria-label={movementLabel("Ver", movement, today)}
-                      onClick={() => setOpen(movement)}
-                    >
-                      Ver
-                    </Button>
+                    {movement.kind === "order" ? (
+                      <ButtonLink
+                        mobileIcon="eye"
+                        href={`${orders}/${movement.id}`}
+                        aria-label={movementLabel("Ver", movement, today)}
+                      >
+                        Ver
+                      </ButtonLink>
+                    ) : (
+                      <Button
+                        mobileIcon="eye"
+                        aria-label={movementLabel("Ver", movement, today)}
+                        onClick={() => setOpen(movement)}
+                      >
+                        Ver
+                      </Button>
+                    )}
                   </td>
                 </tr>
               </tbody>

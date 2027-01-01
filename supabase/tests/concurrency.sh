@@ -71,6 +71,7 @@ together "select public.change_member(tests.id('caracas'), tests.luis(), null, '
 expect second 'seller_unavailable' "CLI-07: nobody receives a client while leaving"
 
 as_maria "select public.create_product(tests.id('caracas'), tests.id('malla'), 'Malla', 5, jsonb_build_array(jsonb_build_object('material_id', tests.id('ajo'), 'quantity', 1)))" 0 >/dev/null
+as_maria "select public.update_client(tests.id('caracas'), tests.id('c1'), (select version from public.find_clients(tests.id('caracas')) where id = tests.id('c1')), 'El Avila', 15)" 0 >/dev/null
 sell() { echo "select 'saved ' || (public.create_order(tests.id('caracas'), tests.id('$1'), tests.id('c1'), jsonb_build_array(jsonb_build_object('product_id', tests.id('malla'), 'quantity', 50, 'price', 5))) ->> 'code')"; }
 together "$(sell v1)" "$(sell v2)"
 expect first '^saved EA-1' "ORD-06: the first of two orders is saved"
@@ -81,5 +82,12 @@ together "select 'saved ' || public.deliver_order(tests.id('caracas'), tests.id(
   "select 'saved ' || public.cancel_order(tests.id('caracas'), tests.id('v1'), 1, 'No lo quiso')"
 expect first '^saved 2' "ORD-14: the first of two changes is saved"
 expect second 'stale_version' "ORD-14: the second one is refused"
+
+pay() { echo "select 'saved ' || (public.register_payment(tests.id('caracas'), tests.id('$1'), tests.id('v1'), false, 200, 'USD', 'cash', tests.today()) ->> 'owed')"; }
+together "$(pay y1)" "$(pay y2)"
+expect first '^saved 50' "PAY-02: the first of two payments is saved"
+expect second 'more_than_owed' "PAY-02: the second one waits and is refused"
+together "$(pay y1)" "$(pay y1)"
+expect second '^saved 50' "PAY-06: the same payment twice at once is accepted"
 
 exit "$failed"

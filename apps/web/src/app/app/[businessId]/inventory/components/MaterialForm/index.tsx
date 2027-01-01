@@ -18,12 +18,12 @@ import { RetireDialog, type User } from "../RetireDialog";
 type MaterialFormProps = {
   businessId: string;
   home: string;
-  productsHref: string;
+  businessHref: string;
   material: Material;
   user: User | null;
 };
 
-export function MaterialForm({ businessId, home, productsHref, material, user }: MaterialFormProps) {
+export function MaterialForm({ businessId, home, businessHref, material, user }: MaterialFormProps) {
   const { id, measure, lowStockAt } = material;
   const back = `${home}/${id}`;
   const savedLowAt = lowStockAt === null ? "" : typedNumber(lowStockAt);
@@ -107,7 +107,7 @@ export function MaterialForm({ businessId, home, productsHref, material, user }:
         <RetireDialog
           material={material}
           user={usedBy}
-          productsHref={productsHref}
+          businessHref={businessHref}
           pending={isRetiring}
           failed={hasFailedRetiring}
           onConfirm={retire}

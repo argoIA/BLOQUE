@@ -11,6 +11,9 @@ const columns: Columns = {
   seller_id: "plain",
   seller_name: "plain",
   version: "plain",
+  owed: "decimal",
+  overdue: "decimal",
+  overdue_count: "plain",
   last_order: "json",
 };
 

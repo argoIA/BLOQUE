@@ -13,22 +13,32 @@ as $$
     total_before, nullif(btrim(event_note), ''), event_before, auth.uid());
 $$;
 
+create function find_own_order(caller public.members, target_order_id uuid) returns public.orders
+language plpgsql
+set search_path = ''
+as $$
+declare
+  target public.orders;
+begin
+  select orders.* into target from public.orders
+  join public.clients on clients.business_id = orders.business_id and clients.id = orders.client_id
+  where orders.business_id = caller.business_id and orders.id = target_order_id
+    and (caller.role = 'owner' or clients.seller_id = caller.id);
+  if not found then
+    raise exception 'order_not_found' using errcode = 'BQ002';
+  end if;
+  return target;
+end;
+$$;
+
 create function lock_order(target_business_id uuid, target_order_id uuid, expected_version integer)
 returns public.orders
 language plpgsql
 set search_path = ''
 as $$
 declare
-  caller public.members := public.lock_as_member(target_business_id);
-  target public.orders;
+  target public.orders := public.find_own_order(public.lock_as_member(target_business_id), target_order_id);
 begin
-  select orders.* into target from public.orders
-  join public.clients on clients.business_id = orders.business_id and clients.id = orders.client_id
-  where orders.business_id = target_business_id and orders.id = target_order_id
-    and (caller.role = 'owner' or clients.seller_id = caller.id);
-  if not found then
-    raise exception 'order_not_found' using errcode = 'BQ002';
-  end if;
   if target.version is distinct from expected_version or target.status <> 'pending' then
     raise exception 'stale_version' using errcode = 'BQ011';
   end if;
@@ -153,6 +163,6 @@ begin
 end;
 $$;
 
-revoke all on function record_order_event, lock_order, write_order_lines, create_order, update_order
+revoke all on function record_order_event, find_own_order, lock_order, write_order_lines, create_order, update_order
   from public, anon, authenticated;
 grant execute on function create_order, update_order to authenticated;

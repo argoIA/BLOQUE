@@ -12,7 +12,7 @@ const notFound = { error: { code: "not_found", message: "Not found" } };
 export const purchasesRoutes = new Hono()
   .post(path, requireSession, validBusinessId, validBody(newPurchaseSchema), async (c) => {
     const purchase = c.req.valid("json");
-    await prepareRate(c.get("session"), purchase);
+    await prepareRate(c.get("session"), purchase.rateKind, purchase.purchasedOn);
     const receipt = await addPurchase(c.get("session"), c.req.valid("param").businessId, purchase);
     return c.json({ purchase: { id: purchase.id, ...receipt } }, 201);
   })
@@ -24,7 +24,7 @@ export const purchasesRoutes = new Hono()
   .put(`${path}/:id`, requireSession, validIds, validBody(purchaseCorrectionSchema), async (c) => {
     const { businessId, id } = c.req.valid("param");
     const purchase = c.req.valid("json");
-    await prepareRate(c.get("session"), purchase);
+    await prepareRate(c.get("session"), purchase.rateKind, purchase.purchasedOn);
     const version = await correctPurchase(c.get("session"), businessId, id, purchase);
     return c.json({ purchase: { id, version } }, 200);
   })

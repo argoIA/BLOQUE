@@ -27,7 +27,7 @@
 | Medida | `measure` | | En qué se cuenta un insumo: kilos (`kg`) o unidades (`unit`) | Cómo viene |
 | Cómo viene | `packaging` | | Saco (`sack`), caja (`box`), suelto (`loose`) o paquete (`pack`) | Medida |
 | Contenido | `content` | | Cuántos kilos o unidades trae cada saco, caja o paquete. Suelto es 1 | `packages`: cuántos sacos, cajas o paquetes llegaron |
-| Salida, sacar | `StockOut` | `stock_outs` | Insumo que se fue sin venderse, con su motivo | Una venta: la restará el pedido |
+| Salida, sacar | `StockOut` | `stock_outs` | Insumo que se fue sin venderse, con su motivo | Una venta: la resta el pedido al entregarse |
 | Cambio de inventario | `StockChange` | `stock_changes` | Quién guardó, corrigió, anuló o deshizo algo del inventario, cuándo y qué decía antes | El movimiento: la compra o la salida |
 | Cambio de producto | `ProductChange` | `product_changes` | Quién creó, editó, dejó de vender o recuperó un producto, cuándo y qué decía antes | Cambio de inventario |
 | Tasa | `ExchangeRate` | `exchange_rates` | Bolívares por dólar o por euro que publica el BCV un día | La tasa de una compra, que se copia y no cambia |
@@ -36,6 +36,9 @@
 | Número del pedido | `code` | | Iniciales del cliente y un contador de todo el negocio: `MLC-122` | `number`: solo el contador |
 | Apartado | `reserved` | | Lo que llevan los pedidos sin entregar. Se calcula y no tiene tabla | Lo que ya salió |
 | Disponible para vender | `available` | | Lo que queda menos lo apartado | `Stock`: lo que hay en el almacén |
+| Pago | `Payment` | `payments` | Lo que un cliente paga de un solo pedido entregado, con su moneda, su tasa, su método y su día | Un cobro general del cliente: no existe |
+| Método de pago | `method` | | Efectivo (`cash`), transferencia (`transfer`), pago móvil (`mobile_payment`) o Zelle (`zelle`) | La moneda del pago |
+| Falta, debe | `owed` | | Lo entregado menos lo pagado. Se calcula y no tiene tabla | El total del pedido |
 | Insumo de una línea | `OrderLineMaterial` | `order_line_materials` | Lo que llevaba el producto al venderse. Copia que no cambia | `ProductMaterial`: lo que lleva hoy |
 | Ajuste | `OrderAdjustment` | `order_adjustments` | Corrige un pedido ya entregado, con nota | Editar el pedido |
 | Devolución | ajuste `return` | | Volvió mercancía | `correction`: se anotó mal y no volvió nada |
@@ -50,4 +53,5 @@
 | `Invitation` | `pending`, `accepted`, `cancelled`. No se guardan `expired`, que se calcula con `expires_at`, ni `failed`, que es una `pending` sin `emailed_at`: su correo no se pudo enviar |
 | `Order` | `pending`, `delivered`, `cancelled` |
 | `Purchase`, `StockOut` | `active`, `cancelled` (anulada, se ve tachada), `undone` (deshecha, no se ve) |
+| `Payment` | `active`, `cancelled` (anulado, se ve tachado y no suma) |
 | `Product`, `Material` | `active`, `archived`. Un `Material` también puede estar `undone`: nació en una compra que se deshizo, no se ve y su nombre queda libre |

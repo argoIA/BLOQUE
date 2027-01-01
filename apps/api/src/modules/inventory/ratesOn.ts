@@ -2,7 +2,7 @@ import type { Session } from "../../lib/session.ts";
 import { type ExchangeRate, kinds, venezuelaDay } from "./exchangeRate.ts";
 import { findExchangeRates } from "./exchange-rates.repository.ts";
 import { savePastRates } from "./pastRates.ts";
-import type { NewPurchase } from "./purchase.ts";
+import type { RateKind } from "./purchase.ts";
 import { updateRates } from "./updateRates.ts";
 
 export async function ratesOn(session: Session, on: string, now: Date): Promise<ExchangeRate[]> {
@@ -13,11 +13,8 @@ export async function ratesOn(session: Session, on: string, now: Date): Promise<
   return updated ? findExchangeRates(session, on) : rates;
 }
 
-export async function prepareRate(
-  session: Session,
-  { rateKind, purchasedOn }: Pick<NewPurchase, "rateKind" | "purchasedOn">,
-) {
+export async function prepareRate(session: Session, rateKind: RateKind | null, day: string) {
   const now = new Date();
-  if (rateKind === null || rateKind === "custom" || purchasedOn > venezuelaDay(now)) return;
-  await ratesOn(session, purchasedOn, now);
+  if (rateKind === null || rateKind === "custom" || day > venezuelaDay(now)) return;
+  await ratesOn(session, day, now);
 }

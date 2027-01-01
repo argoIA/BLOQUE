@@ -74,7 +74,11 @@ test("ORD-14: a change sends the version it saw", async () => {
 });
 
 test("ORD-12: a product can be left without delivering", async () => {
-  const delivery = { version: 1, lines: [{ productId: clientId, quantity: 0 }] };
+  const delivery = {
+    version: 1,
+    lines: [{ productId: clientId, quantity: 0 }],
+    method: null,
+  };
   expect((await send("POST", `/${id}/delivery`, delivery)).status).toBe(200);
   expect(deliverOrder).toHaveBeenCalledWith(session, businessId, id, delivery);
 });

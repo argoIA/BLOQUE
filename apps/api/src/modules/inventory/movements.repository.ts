@@ -26,6 +26,7 @@ const columns: Columns = {
   last_name: "plain",
   created_at: "plain",
   last_change: "json",
+  client_name: "plain",
 };
 
 export function findMovements(session: Session, businessId: string, materialId: string) {

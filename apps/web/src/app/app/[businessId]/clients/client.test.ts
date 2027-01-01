@@ -15,6 +15,9 @@ const avila: Client = {
   sellerId: "luis",
   sellerName: "Luis Pérez",
   version: 1,
+  owed: "0",
+  overdue: "0",
+  overdueCount: 0,
   lastOrder: null,
 };
 const draft = { ...emptyClient(sellers), name: " La Colina " };

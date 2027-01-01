@@ -14,6 +14,7 @@ const garlic: Material = {
   stock: "10",
   stockAfterPurchase: "10",
   isLow: false,
+  reserved: "0",
   version: 1,
   lowStockAt: null,
   averageCost: "4",

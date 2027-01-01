@@ -1,5 +1,13 @@
 import { cache } from "react";
-import type { Material, Movement, PriceRecord, Purchase, SellerMaterial, Supplier } from "@bloque/api/types";
+import type {
+  Material,
+  Movement,
+  PriceRecord,
+  Purchase,
+  Reservation,
+  SellerMaterial,
+  Supplier,
+} from "@bloque/api/types";
 import { pathTo } from "@/lib/pathTo";
 import { businessApi, readBody } from "../businessApi";
 import type { StockData } from "../outbox/projected";
@@ -34,6 +42,14 @@ export async function readMovements(businessId: string, materialId: string): Pro
   const { api } = await businessApi(businessId);
   const response = await api.materials[":id"].movements.$get({ param: pathTo(businessId, materialId) });
   return (await readBody<{ movements: Movement[] }>(response, "movements")).movements;
+}
+
+export async function readReservations(businessId: string, materialId: string): Promise<Reservation[]> {
+  const { api } = await businessApi(businessId);
+  const response = await api.materials[":id"].reservations.$get({
+    param: pathTo(businessId, materialId),
+  });
+  return (await readBody<{ reservations: Reservation[] }>(response, "reservations")).reservations;
 }
 
 export async function readPrices(

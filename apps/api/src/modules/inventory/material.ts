@@ -20,6 +20,14 @@ export type SellerMaterial = {
   stock: string;
   stockAfterPurchase: string | null;
   isLow: boolean;
+  reserved: string;
+};
+export type Reservation = {
+  orderId: string;
+  code: string;
+  clientName: string;
+  createdOn: string;
+  quantity: string;
 };
 export type Material = SellerMaterial & {
   version: number;

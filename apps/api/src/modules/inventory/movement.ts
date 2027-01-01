@@ -43,5 +43,14 @@ export type PurchaseMovement = MovementBase & {
   supplierName: string | null;
 };
 
-export type StockOutMovement = MovementBase & { kind: "stock_out"; reason: StockOutReason; note: string | null };
-export type Movement = PurchaseMovement | StockOutMovement;
+export type StockOutMovement = MovementBase & {
+  kind: "stock_out";
+  reason: StockOutReason;
+  note: string | null;
+};
+export type OrderMovement = MovementBase & {
+  kind: "order";
+  note: string;
+  clientName: string;
+};
+export type Movement = PurchaseMovement | StockOutMovement | OrderMovement;

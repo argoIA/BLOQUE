@@ -13,6 +13,9 @@ const columns: Columns = {
   due_on: "plain",
   cancelled_on: "plain",
   total: "decimal",
+  paid: "decimal",
+  owed: "decimal",
+  paid_on: "plain",
   version: "plain",
 };
 
@@ -60,12 +63,13 @@ export function updateOrder(session: Session, businessId: string, id: string, { 
   });
 }
 
-export function deliverOrder(session: Session, businessId: string, id: string, { version, lines }: Delivery) {
+export function deliverOrder(session: Session, businessId: string, id: string, { version, lines, method }: Delivery) {
   return change(session, "deliver_order", {
     target_business_id: businessId,
     target_order_id: id,
     expected_version: version,
     received: sent(lines),
+    paid_with: method,
   });
 }
 

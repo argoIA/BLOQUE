@@ -1,14 +1,22 @@
-import type { Material, Movement, PriceRecord } from "@bloque/api/types";
+import type { Material, PriceRecord } from "@bloque/api/types";
 import { Lines } from "@/components/Lines";
 import { PriceChange } from "@/components/PriceChange";
-import { detailsOf, lookOf, movedQuantity, movementLabel, titleOf, traceLines } from "../../movementText";
+import {
+  detailsOf,
+  lookOf,
+  movedQuantity,
+  movementLabel,
+  type StockMovement,
+  titleOf,
+  traceLines,
+} from "../../movementText";
 import { changeOf } from "../../priceNote";
 import { DetailDialog } from "../DetailDialog";
 
 type MovementDialogProps = {
   home: string;
   material: Material;
-  movement: Movement;
+  movement: StockMovement;
   prices: PriceRecord[];
   today: string;
   onClose: () => void;
@@ -41,5 +49,5 @@ export function MovementDialog({ home, material, movement, prices, today, onClos
   );
 }
 
-const reasonOrSupplier = (movement: Movement) =>
+const reasonOrSupplier = (movement: StockMovement) =>
   movement.kind === "purchase" ? (movement.supplierName ?? "Sin proveedor") : titleOf(movement);

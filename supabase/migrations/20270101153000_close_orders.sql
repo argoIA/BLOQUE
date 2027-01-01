@@ -2,7 +2,8 @@ create function deliver_order(
   target_business_id uuid,
   target_order_id uuid,
   expected_version integer,
-  received jsonb
+  received jsonb,
+  paid_with public.payment_method default null
 ) returns integer
 language plpgsql
 security definer
@@ -11,7 +12,14 @@ as $$
 declare
   target public.orders := public.lock_order(target_business_id, target_order_id, expected_version);
   total_before numeric := public.order_total(target_business_id, target_order_id);
+  term smallint;
+  new_payment public.payments;
 begin
+  select credit_days into term from public.clients where business_id = target_business_id and id = target.client_id;
+  if (term is null) <> (paid_with is not null) then
+    raise exception 'stale_version' using errcode = 'BQ011';
+  end if;
+
   update public.order_lines as lines set delivered = coalesce((
     select (value ->> 'quantity')::integer from jsonb_array_elements(received)
     where (value ->> 'product_id')::uuid = lines.product_id
@@ -25,9 +33,22 @@ begin
 
   update public.orders
   set status = 'delivered', delivered_on = public.venezuela_today(), version = version + 1,
-    credit_days = (select credit_days from public.clients where business_id = target_business_id and id = target.client_id)
+    credit_days = term
   where business_id = target_business_id and id = target_order_id;
   perform public.record_order_event(target, 'delivered', total_before);
+
+  if paid_with is not null then
+    new_payment.business_id := target_business_id;
+    new_payment.id := gen_random_uuid();
+    new_payment.order_id := target_order_id;
+    new_payment.value := public.order_total(target_business_id, target_order_id);
+    new_payment.amount := new_payment.value;
+    new_payment.currency := 'USD';
+    new_payment.method := paid_with;
+    new_payment.paid_on := public.venezuela_today();
+    new_payment.created_with := jsonb_build_object('delivered', target.version);
+    perform public.save_payment(new_payment);
+  end if;
   return target.version + 1;
 end;
 $$;

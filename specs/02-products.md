@@ -56,7 +56,6 @@ Crear, editar, dejar de vender y recuperar. Todavía no se ve en ninguna pantall
 ## Fuera de alcance
 - Descuentos y precios por cliente.
 - Precio en bolívares: se calculará con la tasa del día al vender.
-- Restar los insumos al vender: va en `05-orders.md`.
 
 ## Code
 | Regla | Archivos |

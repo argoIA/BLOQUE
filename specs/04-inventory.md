@@ -89,10 +89,10 @@ A la segunda se le pide recargar.
 ## Reglas: ver
 
 ### INV-24 · Un insumo avisa cuando queda poco
-En la cantidad que elija el dueño. Si no la elige, cuando queda la quinta parte de lo que había tras la última compra. Los que tienen poco salen primero. La lista muestra el insumo con su proveedor y cuánto queda. El costo promedio y el valor de cada uno están en su ficha. Arriba van el total en mercancía y, en la computadora, de cuántos insumos queda poco.
+En la cantidad que elija el dueño. Si no la elige, cuando queda la quinta parte de lo que había tras la última compra. Los que tienen poco salen primero. La lista muestra el insumo con su proveedor, cuánto está disponible para vender y cuánto hay en el almacén, con lo apartado (INV-36). El costo promedio y el valor de cada uno están en su ficha. Arriba van el total en mercancía y, en la computadora, de cuántos insumos queda poco.
 
 ### INV-25 · La ficha de un insumo muestra sus movimientos
-Cuánto queda, costo promedio, valor, último precio de cada proveedor, del más barato al más caro, y los movimientos. Cada movimiento dice en la tabla la fecha, qué fue y la cantidad. "Ver" abre el resto: precio, tasa, persona, nota, qué decía antes y "Corregir".
+Cuánto hay disponible, apartado y en el almacén, costo promedio, valor, los pedidos que lo tienen apartado, último precio de cada proveedor, del más barato al más caro, y los movimientos. Cada movimiento dice en la tabla la fecha, qué fue y la cantidad. "Ver" abre el resto: precio, tasa, persona, nota, qué decía antes y "Corregir". En un pedido entregado, abre el pedido.
 
 ### INV-26 · Cada proveedor tiene su historial de precios
 Por insumo, con el precio de cada compra por kilo o unidad y cuánto cambió frente a la anterior del mismo proveedor. No cuentan las compras anuladas. La lista de proveedores dice la última compra y cuántos de sus últimos precios subieron o bajaron. En su ficha, "Ver" abre cada compra, con "Corregir".
@@ -101,10 +101,13 @@ Por insumo, con el precio de cada compra por kilo o unidad y cuánto cambió fre
 Al escribirlo y al guardar. Si con el costo nuevo un producto deja menos ganancia, se dice cuánto y se ofrece revisar su precio (PROD-07).
 
 ### INV-28 · Un insumo se puede dejar de usar
-Sale de las listas y del total, conserva su historial y se puede recuperar. No se puede mientras lo use un producto activo. Volver a comprarlo lo recupera.
+Sale de las listas y del total, conserva su historial y se puede recuperar. No se puede mientras lo use un producto activo ni mientras lo tenga apartado un pedido. Volver a comprarlo lo recupera.
 
 ### INV-29 · Con más de 10 insumos o proveedores aparece un buscador
 No distingue mayúsculas ni acentos.
+
+### INV-36 · Lo apartado está en el almacén, pero no se vende
+Lo apartado es lo que llevan los pedidos sin entregar. Disponible para vender es lo que hay en el almacén menos lo apartado, y nunca menos de cero. Un icono de información explica qué es lo apartado. La ficha dice qué pedidos lo tienen, con su cliente, solo al dueño.
 
 ## Reglas: permisos
 
@@ -112,7 +115,7 @@ No distingue mayúsculas ni acentos.
 Cargar, sacar, corregir, anular, deshacer y dejar de usar. A un vendedor, el servidor se lo rechaza.
 
 ### INV-31 · El vendedor ve cuánto queda, sin costos
-Ve el insumo, la cantidad, cuánto había tras la última compra y si queda poco. El servidor no le envía costos, valores, proveedores ni movimientos.
+Ve el insumo, cuánto está disponible y apartado, cuánto hay en el almacén y si queda poco. El servidor no le envía costos, valores, proveedores ni movimientos.
 
 ## Reglas: sin conexión
 
@@ -141,7 +144,6 @@ Al sacar, corregir una compra o una salida y editar un insumo o un producto, si 
 | No hay tasa para la fecha | Se pide escribirla |
 
 ## Fuera de alcance
-- Las ventas: las resta `05-orders.md` cuando exista.
 - Lotes, vencimientos y varios almacenes.
 - Teléfono y RIF del proveedor.
 - Foto de la factura.
@@ -185,3 +187,4 @@ Al sacar, corregir una compra o una salida y editar un insumo o un producto, si 
 | INV-33 | `apps/web/src/app/app/[businessId]/inventory/correctionActions.ts`, `apps/web/src/app/app/[businessId]/inventory/materialActions.ts`, `apps/web/src/app/app/[businessId]/undoChange.ts` |
 | INV-34 | `apps/web/src/app/app/[businessId]/components/LeaveGuard/`, `apps/web/src/app/app/[businessId]/components/InnerView/` |
 | INV-35 | `apps/web/src/app/app/[businessId]/inventory/openLoad.ts`, `apps/web/src/app/app/[businessId]/inventory/components/LoadBoard/`, `apps/web/src/app/app/[businessId]/inventory/components/LoadFlow/` |
+| INV-36 | `supabase/migrations/20270101156000_show_reserved_stock.sql`, `apps/api/src/modules/inventory/`, `apps/web/src/app/app/[businessId]/inventory/stockParts.ts`, `apps/web/src/app/app/[businessId]/inventory/components/StockLeft/`, `apps/web/src/app/app/[businessId]/inventory/components/Reservations/`, `apps/web/src/components/InfoTip/` |

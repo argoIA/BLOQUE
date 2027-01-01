@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { amount, versionSchema } from "../../lib/validate.ts";
+import { type PaymentMethod, paymentMethodSchema } from "../payments/payment.ts";
 
 const most = 1_000_000;
 const isUnique = (lines: { productId: string }[]) => new Set(lines.map(({ productId }) => productId)).size === lines.length;
@@ -15,10 +16,24 @@ const receivedSchema = z
   .max(200)
   .refine(isUnique);
 
-export const newOrderSchema = z.object({ id: z.uuid(), clientId: z.uuid(), lines: linesSchema });
-export const orderChangeSchema = z.object({ version: versionSchema, lines: linesSchema });
-export const deliverySchema = z.object({ version: versionSchema, lines: receivedSchema });
-export const cancellationSchema = z.object({ version: versionSchema, note: z.string().trim().min(1).max(500) });
+export const newOrderSchema = z.object({
+  id: z.uuid(),
+  clientId: z.uuid(),
+  lines: linesSchema,
+});
+export const orderChangeSchema = z.object({
+  version: versionSchema,
+  lines: linesSchema,
+});
+export const deliverySchema = z.object({
+  version: versionSchema,
+  lines: receivedSchema,
+  method: paymentMethodSchema.nullable(),
+});
+export const cancellationSchema = z.object({
+  version: versionSchema,
+  note: z.string().trim().min(1).max(500),
+});
 
 export type NewOrder = z.output<typeof newOrderSchema>;
 export type OrderLines = NewOrder["lines"];
@@ -36,6 +51,9 @@ export type Order = {
   dueOn: string | null;
   cancelledOn: string | null;
   total: string;
+  paid: string;
+  owed: string;
+  paidOn: string | null;
   version: number;
 };
 export type OrderLine = {
@@ -47,9 +65,11 @@ export type OrderLine = {
 };
 export type OrderEvent = {
   id: number;
-  kind: "created" | "edited" | "delivered" | "cancelled";
+  kind: "created" | "edited" | "delivered" | "cancelled" | "paid" | "payment_cancelled";
   total: string;
   previousTotal: string | null;
+  owed: string | null;
+  method: PaymentMethod | null;
   note: string | null;
   happenedAt: string;
   by: string;

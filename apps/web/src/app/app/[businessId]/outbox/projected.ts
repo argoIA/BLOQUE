@@ -40,6 +40,7 @@ const fresh = ({ materialId: id, name, measure, packaging, content }: Line, supp
     stock: "0",
     stockAfterPurchase: null,
     isLow: false,
+    reserved: "0",
     version: 1,
     lowStockAt: null,
     averageCost: null,

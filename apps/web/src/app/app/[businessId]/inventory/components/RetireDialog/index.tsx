@@ -3,32 +3,37 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { money, quantity } from "@/lib/amounts";
-import { lowerFirst } from "@/lib/text";
+import { listed, lowerFirst } from "@/lib/text";
 import { ConfirmDialog } from "../../../components/ConfirmDialog";
 
-export type User = { productId: string; name: string };
+export type User = { productId: string; name: string } | { orders: string[] };
 type RetireDialogProps = {
   material: Material;
   user: User | null;
-  productsHref: string;
+  businessHref: string;
   pending: boolean;
   failed: boolean;
   onConfirm: () => void;
   onClose: () => void;
 };
 
-export function RetireDialog({ material, user, productsHref, failed, ...props }: RetireDialogProps) {
+export function RetireDialog({ material, user, businessHref, failed, ...props }: RetireDialogProps) {
   const { name, stock, stockValue, measure } = material;
 
   if (user) {
+    const isReserved = "orders" in user;
+
     return (
       <Dialog
-        title="Todavía lo usa un producto"
+        title={isReserved ? "Está apartado para un pedido" : "Todavía lo usa un producto"}
         onClose={props.onClose}
         footer={
           <>
-            <ButtonLink href={`${productsHref}/${user.productId}`} className="sm:w-auto sm:px-6">
-              Abrir producto
+            <ButtonLink
+              href={isReserved ? `${businessHref}/orders` : `${businessHref}/products/${user.productId}`}
+              className="sm:w-auto sm:px-6"
+            >
+              {isReserved ? "Ver pedidos" : "Abrir producto"}
             </ButtonLink>
             <Button variant="secondary" size="lg" onClick={props.onClose} className="sm:w-auto sm:px-6">
               Volver al insumo
@@ -37,10 +42,16 @@ export function RetireDialog({ material, user, productsHref, failed, ...props }:
         }
       >
         <p className="mt-4 text-base/6 font-semibold">
-          {user.name} lleva {lowerFirst(name)}.
+          {isReserved
+            ? `Lo ${user.orders.length === 1 ? "espera el pedido" : "esperan los pedidos"} ${listed(user.orders)}.`
+            : `${user.name} lleva ${lowerFirst(name)}.`}
         </p>
         <p className="mt-2 text-base/6 text-content-muted">
-          Cámbiale el insumo o deja de usar ese producto primero.
+          {isReserved
+            ? user.orders.length === 1
+              ? "Entrégalo o cancélalo primero."
+              : "Entrégalos o cancélalos primero."
+            : "Cámbiale el insumo o deja de usar ese producto primero."}
         </p>
       </Dialog>
     );

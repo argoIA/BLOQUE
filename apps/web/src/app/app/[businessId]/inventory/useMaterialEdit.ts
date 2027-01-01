@@ -46,6 +46,7 @@ export function useMaterialEdit({ businessId, home, material, onProblem, onInUse
     onRefused: ({ code, details }) => {
       if (code === "name_taken") return onProblem({ name: nameProblem(details as { status: string }) }, null);
       if (code === "material_in_use") return onInUse((details as { products: [User] }).products[0]);
+      if (code === "material_reserved") return onInUse(details as { orders: string[] });
       onProblem({}, "Revisa los datos e inténtalo otra vez.");
     },
   });

@@ -24,7 +24,7 @@ select tests.act_as('maria');
 select tests.buy('p1', tests.today() - 5, jsonb_build_array(tests.line('ajo', 10, 10, 40)));
 select public.create_product(tests.id('caracas'), tests.id('chica'), 'Malla chica', 1.2, jsonb_build_array(jsonb_build_object('material_id', tests.id('ajo'), 'quantity', 0.1)));
 select public.create_product(tests.id('caracas'), tests.id('grande'), 'Malla grande', 5, jsonb_build_array(jsonb_build_object('material_id', tests.id('ajo'), 'quantity', 0.5)));
-select public.create_client(tests.id('caracas'), tests.id('colina'), 'Mercado La Colina');
+select public.create_client(tests.id('caracas'), tests.id('colina'), 'Mercado La Colina', 8);
 select tests.act_as('luis');
 select public.create_client(tests.id('caracas'), tests.id('avila'), 'Supermercado El Ávila', 15);
 

@@ -1,5 +1,5 @@
 create type order_status as enum ('pending', 'delivered', 'cancelled');
-create type order_event_kind as enum ('created', 'edited', 'delivered', 'cancelled');
+create type order_event_kind as enum ('created', 'edited', 'delivered', 'cancelled', 'paid', 'payment_cancelled');
 
 create domain unit_count as integer check (value between 1 and 1000000);
 
@@ -65,12 +65,15 @@ create table order_events (
   kind order_event_kind not null,
   total numeric not null,
   previous_total numeric,
+  owed numeric,
+  payment_id uuid,
   note text check (btrim(note) <> '' and length(note) <= 500),
   before jsonb,
   happened_by uuid not null references users (id),
   happened_at timestamptz not null default now(),
   foreign key (business_id, order_id) references orders (business_id, id),
-  check (kind <> 'cancelled' or note is not null)
+  check (kind <> 'cancelled' or note is not null),
+  check ((kind in ('paid', 'payment_cancelled')) = (payment_id is not null and owed is not null))
 );
 
 create index order_events_by_order on order_events (business_id, order_id, id);

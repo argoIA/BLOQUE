@@ -17,7 +17,12 @@ export default function MaterialLoading() {
   return (
     <Loading>
       <MaterialBoard
-        {...(last ?? { movements: sampleMovements, prices: samplePrices, suppliers })}
+        {...(last ?? {
+          movements: sampleMovements,
+          prices: samplePrices,
+          reservations: [],
+          suppliers,
+        })}
         businessId={businessId}
         home={`/app/${businessId}/inventory`}
         stock={last?.stock ?? { ...stock, materials: [material] }}

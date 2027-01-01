@@ -1,6 +1,7 @@
 import type { Supplier } from "@bloque/api/types";
 import { money, perMeasure, quantity } from "@/lib/amounts";
 import type { Stocked } from "../outbox/projected";
+import { availableText, isReserved, reservedText } from "./stockParts";
 import { lowLimit } from "./lowText";
 import { supplierNames, suppliersOf } from "./suppliersOf";
 
@@ -11,7 +12,12 @@ export function materialFacts(material: Stocked, suppliers: Supplier[]) {
   const lowAt = lowLimit(material);
 
   return [
-    { name: "Queda", value: Number(stock) < loaded ? `${left} de ${quantity(loaded, measure)}` : left },
+    { name: "Disponible para vender", value: availableText(material) },
+    ...(isReserved(material) ? [{ name: "Apartado", value: reservedText(material) }] : []),
+    {
+      name: "En el almacén",
+      value: Number(stock) < loaded ? `${left} de ${quantity(loaded, measure)}` : left,
+    },
     ...(coming > 0 ? [{ name: "Entra, sin enviar", value: `+${quantity(coming, measure)}` }] : []),
     ...(leaving > 0 ? [{ name: "Sale, sin enviar", value: `−${quantity(leaving, measure)}` }] : []),
     { name: "Aviso al quedar", value: lowAt > 0 ? quantity(lowAt, measure) : "—" },

@@ -17,7 +17,7 @@ export default function MaterialEditLoading() {
       <MaterialForm
         businessId={businessId}
         home={`${base}/inventory`}
-        productsHref={`${base}/products`}
+        businessHref={base}
         material={material}
         user={null}
       />

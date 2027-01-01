@@ -1,6 +1,6 @@
 import { change, type Columns, readRows } from "../../lib/database.ts";
 import type { Session } from "../../lib/session.ts";
-import type { Material, MaterialChange, SellerMaterial } from "./material.ts";
+import type { Material, MaterialChange, Reservation, SellerMaterial } from "./material.ts";
 
 const columns: Columns = {
   id: "plain",
@@ -10,6 +10,7 @@ const columns: Columns = {
   stock: "decimal",
   stock_after_purchase: "decimal",
   is_low: "plain",
+  reserved: "decimal",
   version: "plain",
   low_stock_at: "decimal",
   average_cost: "decimal",
@@ -19,13 +20,37 @@ const columns: Columns = {
 };
 
 function forSeller(material: SellerMaterial): SellerMaterial {
-  const { id, name, measure, status, stock, stockAfterPurchase, isLow } = material;
-  return { id, name, measure, status, stock, stockAfterPurchase, isLow };
+  const { id, name, measure, status, stock, stockAfterPurchase, isLow, reserved } = material;
+  return {
+    id,
+    name,
+    measure,
+    status,
+    stock,
+    stockAfterPurchase,
+    isLow,
+    reserved,
+  };
 }
 
 export async function findMaterials(session: Session, businessId: string): Promise<(Material | SellerMaterial)[]> {
   const rows = await readRows<Material>(session, "find_materials", { target_business_id: businessId }, columns);
   return rows.map((row) => (row.version === null ? forSeller(row) : row));
+}
+
+export function findReservations(session: Session, businessId: string, id: string) {
+  return readRows<Reservation>(
+    session,
+    "find_reservations",
+    { target_business_id: businessId, target_material_id: id },
+    {
+      order_id: "plain",
+      code: "plain",
+      client_name: "plain",
+      created_on: "plain",
+      quantity: "decimal",
+    },
+  );
 }
 
 export async function findSavedChanges(session: Session, businessId: string): Promise<string[]> {
